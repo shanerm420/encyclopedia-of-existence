@@ -4,9 +4,23 @@
 | --- | --- |
 | Kind | Research note. Not a framework record. Not project doctrine. |
 | Status | `PROVISIONAL — UNDER DEVELOPMENT`. Unverified. For Shane Marshall's judgement. |
+| Revision | 2. The four proposals now carry their standing. |
 | Analysis by | Freebuff, 12 December 2026, at Shane Marshall's request. |
 | Authority | None. Nothing here binds the framework. Where this note and a framework record differ, the record wins. |
 | Question source | `framework/unintentional-consequences.md` and `framework/thirteenth-principality.md` (revision 2). |
+
+## Standing of the four proposals
+
+This note contains four proposals that Freebuff made. None of them is architecture. Their standing is recorded here so that a later reader does not mistake a suggestion for a decision.
+
+| Proposal | Where | Standing |
+| --- | --- | --- |
+| The twelve categories are properties of one consequence, not twelve types | A | **Not approved.** Retained as a research proposal. |
+| The expectation ledger | B | **Not approved.** Retained as a research proposal. |
+| The condition-changing marker | C | **Approved for further investigation.** |
+| Four record fields: next record, happened-at, recognised-at, open-or-closed | D | **Not approved.** Retained as a research proposal. |
+
+The analysis and the findings stay as written. Only their standing is fixed here.
 
 The instruction was to investigate, not to finalise. No taxonomy is proposed as settled, and no new category is added to any record.
 
@@ -39,7 +53,7 @@ The seven proposed fields are the right minimum. Two are easy to get wrong:
 
 **Distinction the record must carry: *did not occur* is not *was not detected*.** The second is a fact about the observer. The first is a fact about the world. Only the second is safe to claim from a missing signal.
 
-**Proposal for later consideration, not adopted:** an *expectation ledger*. One line per expectation, written before the outcome is known: what was expected, why, under what conditions, until when, how it would be detected, and later whether it happened. Unresolved lines stay open, and are never closed by silence.
+**Proposal, not adopted:** an *expectation ledger*. One line per expectation, written before the outcome is known: what was expected, why, under what conditions, until when, how it would be detected, and later whether it happened. Unresolved lines stay open, and are never closed by silence.
 
 ## C. Do condition-changing outcomes need their own category?
 
@@ -47,9 +61,9 @@ The seven proposed fields are the right minimum. Two are easy to get wrong:
 
 Almost anything can change conditions if the scale is wide enough. A rule that says "add a category when the conditions change" risks swallowing the whole list, because every irreversible consequence does exactly that.
 
-**Working proposal, not adopted:** add a *marker*, not a category. One flag on a consequence record: **does this change what is now possible?** Then the framework can count those cases and decide later, from evidence, whether a category is warranted.
+**Proposal, approved for further investigation:** add a *marker*, not a category. One flag on a consequence record: **does this change what is now possible?** Then the framework can count those cases and decide later, from evidence, whether a category is warranted.
 
-**What is genuinely distinct:** item 7 of revision 2 describes a change to the space of possible outcomes, not one outcome. That is a different object, and it may need a different record shape — a record of *conditions*, not of *events*. This is the strongest case in the four questions for a separate structure.
+**What is genuinely distinct:** item 7 of revision 2 describes a change to the space of possible outcomes, not one outcome. That is a different object, and it may need a different record shape — a record of *conditions*, not of *events*. This is the strongest case in the four questions for a separate structure. It stays open.
 
 ## D. How can recursion, unrealised potential and late recognition be represented without multiplying categories?
 
@@ -60,8 +74,15 @@ Almost anything can change conditions if the scale is wide enough. A rule that s
 - **Unrealised potential** is the absence case of question B, recorded once in the same ledger, with the same fields.
 - **Delayed effects with no recognition yet** are the only case that needs a standing state: recorded as *outcome not yet known*, left open, and reviewed on a stated date.
 
-**Working proposal, not adopted:** no new categories. Add four fields to whatever record shape is finally chosen — next record, happened-at, recognised-at, and open-or-closed. The number of categories stays at twelve, and the complexity moves into fields that can be filled or left blank.
+**Proposal, not adopted:** no new categories. Add four fields to whatever record shape is finally chosen — next record, happened-at, recognised-at, and open-or-closed. The number of categories stays at twelve, and the complexity moves into fields that can be filled or left blank.
 
 ## What would settle these
 
-Only worked cases. Each of the four proposals above makes a testable claim that a real, recorded consequence either fits or breaks. No case is invented here, and none is supplied yet. Until cases arrive, all four answers are proposals, and the twelve categories remain a working list.
+Only worked cases. Each of the four proposals above makes a testable claim that a real, recorded consequence either fits or breaks. No case is invented here, and none is supplied yet. Until cases arrive, all four answers remain proposals, and the twelve categories remain a working list.
+
+## Revision history
+
+| Revision | Commit | Date | What changed |
+| --- | --- | --- | --- |
+| 1 | `dc7f022` | 12 December 2026 | First note: four questions, a working analysis of each, four proposals. |
+| 2 | this commit | 12 December 2026 | Adds the standing of each proposal. The condition-changing marker is approved for further investigation; the other three are not approved and stay research proposals. The analysis is unchanged. |
