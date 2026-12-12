@@ -4,11 +4,12 @@
 | --- | --- |
 | Kind | Source record for one concept. **Not** a definition, and not a chapter. |
 | Identifier | `FRC-01`, **proposed**. Not entered in `framework/registry.md` yet. |
-| Status | `UNRESOLVED SOURCE — NAME HELD, DEFINITION ABSENT`. |
+| Status | `NOT YET TRANSFERRED — DEFINITION HELD OUTSIDE THE REPOSITORY`. |
+| Evidence class | `UNRESOLVED SOURCE` — the name is held, and no definition is in this repository. Corrected field, revision 2; the meaning is unchanged. |
 | Origin | Shane Marshall. Named in his instruction of 12 December 2026. |
 | Wording by | Atlas (Freebuff). He supplied the name and the instruction to preserve it; he did not supply a definition in this session. |
 | Source material available | This conversation and the committed repository. **Nothing else.** No earlier conversation and no project note is readable here. |
-| Revision | 1. |
+| Revision | 2. |
 
 ## 1. What is held, exactly
 
@@ -68,6 +69,7 @@ A specification of the gap, so that the material can be placed when it arrives. 
 | Established definition versus working definition | Neither exists, so neither is claimed |
 | Missing source material versus undeveloped concept | This is **missing source material**: he says a provisional definition exists. The concept is not undeveloped |
 | A name versus a definition | The record holds a name and says so |
+| A status versus an evidence class | Since revision 2, in two separate fields |
 
 **The fourth distinction is the one this record exists to protect.** A term that has a definition somewhere is a recovery task. A term that has none is a development task. The instruction says the former, and the evidence is absent for both.
 
@@ -93,3 +95,4 @@ Until one arrives, `FRC-01` is a name with a place to go.
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | this commit | 12 December 2026 | First record: the one sentence that names the concept, the six absences, the three stem readings marked as non-definitions, five questions a definition must answer, and the recovery condition. |
+| 2 | this commit | 12 December 2026 | **Field correction, no change of meaning.** `UNRESOLVED SOURCE` was a claim class occupying the Status field. Status is now the authorised value `NOT YET TRANSFERRED`, and the claim class has its own row. |
