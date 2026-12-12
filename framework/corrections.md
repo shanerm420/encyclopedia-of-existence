@@ -5,7 +5,7 @@
 | Kind | Process record. It keeps the correction, not only the corrected text. |
 | Status | Recorded on the development branch. Pending approval. Not merged. |
 | Rule | Earlier reports are never erased. A correction is appended, so a later reader sees what was said, what was found, and what changed. |
-| Revision | 1. |
+| Revision | 3. Entries C-01 to C-06. |
 
 ## Why this file exists
 
@@ -61,3 +61,13 @@ A record that only shows the final version hides how the project learned. These 
 | Discovered | On review after the alignment directive, 12 December 2026. |
 | Corrected in | `framework/life-as-exploration.md` revision 2; `research/hypotheses/consequence-questions.md` revision 2. |
 | Status | Corrected. The material is kept, and each part is attributed. |
+
+## C-06 — Provenance of the seven steps, the cycle and the list of relationships in F-004
+
+| | |
+| --- | --- |
+| Originally reported | `framework/life-as-exploration.md` revision 2 attributed the seven-step sequence, the twelve-step cycle and the list of relationships to Shane Marshall, and described their wording as his. |
+| What was wrong | Those parts were conveyed inside an instruction that ChatGPT drafted from his ideas at his direction. The ideas are his. The formulation of the wording is shared. Revision 2 named one side of that and hid the other. |
+| Discovered | From Shane Marshall's direction of 12 December 2026: preserve his conceptual authorship and record the wording work accurately. |
+| Corrected in | `framework/life-as-exploration.md` revision 3, whose provenance table now splits origin from formulation. `framework/roles-and-authorship.md` states the rule for every record in this repository. |
+| Status | Corrected. Origin: Shane Marshall. Formulation: with ChatGPT. File text: Freebuff. |
