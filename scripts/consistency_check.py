@@ -22,7 +22,7 @@ import sys
 STATUSES = {"VERIFIED", "QUOTED", "ESTIMATE", "CONTESTED",
             "SUPERSEDED", "WITHDRAWN", "UNRESOLVED", "ANALYTIC"}
 STATUS_HEAD = re.compile("^(VERIFIED|QUOTED|ESTIMATE|CONTESTED|SUPERSEDED|"
-                        "WITHDRAWN|UNRESOLVED|ANALYTIC)\b")
+                        "WITHDRAWN|UNRESOLVED|ANALYTIC)\\b")
 
 FORBIDDEN = [
     (r"factor of two", "C-ENERGY-005",
