@@ -31,6 +31,8 @@ the tab. No file, no cookie, no server. This matters because the answers can ide
 | Copy clears the draft | 0 keys, "Saved session cleared." |
 | Page errors | none |
 
+Measured 20:29–20:31Z, before the check run at 20:31:51Z.
+
 **Test:** 10 new assertions in `prototype/screen-tests.js`; 53/53 pass.
 
 **Residual:** a shared device with the tab left open would still show the previous session. The note and the

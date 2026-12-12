@@ -1,6 +1,6 @@
 # 09. Final regenerative completion assessment
 
-**Time of assessment:** 2026-12-12T20:45Z.
+**Time of assessment:** 2026-12-12T20:32Z.
 
 ## 1. What is complete now
 
@@ -60,14 +60,17 @@ of them.
 
 | Interval | Duration | Work |
 | --- | --- | --- |
-| 20:20:19–20:22 | 2 min | state check, 19 framework files and 8 research files searched |
-| 20:22–20:28 | 6 min | read core records; N9/N10 design |
-| 20:28–20:36 | 8 min | both fixes applied; 53/53 tests; browser restore and timing |
-| 20:36–20:40 | 4 min | perspective module |
-| 20:40–20:46 | 6 min | recovery records |
+| 20:20:19–20:26 | 6 min | state check; search and read 27 records; N9/N10 design |
+| 20:26–20:29 | 3 min | both fixes applied; 53/53 tests; browser restore and timing |
+| 20:29–20:31 | 2 min | perspective module, viewed at 390 px |
+| 20:31–20:32:32 | 1.5 min | recovery records; checks; commit |
 
-**About 26 minutes of recorded action.** Two test rounds failed first (a wrong cap expectation and a
-20,000-character run that locked an old tab); both are included. No parallel agents.
+**Wall clock 20:20:19–20:32:32 = 12 min 13 s**, which is the figure of record. Two test rounds failed first
+(a wrong cap expectation, and a 20,000-character run that locked a tab opened with the old cached script);
+both are included. No parallel agents.
+
+An earlier draft of this section carried estimated phase times that ran ahead of the clock. They were
+replaced with these, taken from tool output.
 
 ## 6. The next three actions, in order
 

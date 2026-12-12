@@ -38,9 +38,9 @@ NEW = [
      "Browser measurement 19:45Z", "min-height 84 to 140 px in both screens; re-measured 138/138 at 1440 and 390",
      "CLOSED (verified in browser 20:02Z)"),
     ("N9", "MEDIUM", "both screens", "A refresh destroys the whole session: no draft, no warning, no resume",
-     "Browser reload at 20:02Z: pred, why0 and result empty", "sessionStorage draft saved per step and on unload; restore and copy-clear measured in browser; 53/53 tests", "CLOSED (verified in browser 20:33Z)"),
+     "Browser reload at 20:02Z: pred, why0 and result empty", "sessionStorage draft saved per step and on unload; restore and copy-clear measured in browser; 53/53 tests", "CLOSED (verified in browser 20:31Z)"),
     ("N10", "LOW", "both screens", "No input cap; finish took 847 ms at 10,000 characters in each field and grows faster than linear",
-     "Browser timing 20:02Z", "indexed longestRun with a 25-word early stop; 40,000 characters per field in 50 ms", "CLOSED (measured 20:35Z)"),
+     "Browser timing 20:02Z", "indexed longestRun with a 25-word early stop; 40,000 characters per field in 50 ms", "CLOSED (measured 20:31Z)"),
 ]
 
 
