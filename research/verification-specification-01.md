@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's architectural ruling, 12 December 2026, decisions 1 to 3 |
 | What it is not | Not a registry entry. Not a new identifier series. Not an approval of the result vocabulary in §5 |
 | Identifiers | **None assigned.** Records are addressed by path |
-| Revision | 1 |
+| Revision | 2 |
 
 ## 1. What was authorized
 
@@ -89,6 +89,19 @@
 
 ## 7. Worked records
 
+**Every record below declares its kind, because a plausible example is not an investigation.**
+
+| Record | Kind | Counted as a performed verification? |
+| --- | --- | --- |
+| `V-01` | Actual investigation | **Yes** |
+| `V-02` | Actual investigation | **Yes** |
+| `V-03` | Actual investigation | **Yes** |
+| `V-04` | Actual source search | No — a search, not a verification |
+| `V-05` | Hypothetical claim | No |
+| `V-06` | **Illustration** | **No** |
+
+**Count of performed verifications in this document: three.** Only `V-01`, `V-02` and `V-03` are counted.
+
 ### 7.1 `V-01` — mathematics, successful
 
 | Field | Content |
@@ -116,6 +129,8 @@
 | Limitations | The intended meaning — "filled regular polygon" — is recoverable, and the repair is a qualifier, not a retraction |
 
 **The failure is named at a specific word.** That is what `INVALID` should produce.
+
+**This record has since been acted on.** The sentence was corrected at commit `dbf92a6`: two lines changed, blob `d57dd6e6`, verified against baseline `3c437d22`.
 
 ### 7.3 `V-03` — history, documentary, pending
 
@@ -151,6 +166,7 @@
 
 | Field | Content |
 | --- | --- |
+| Kind | **Hypothetical.** The claim is stated to show a refusal, not to be tested |
 | Claim | A tradition holds that a text was revealed |
 | Method | **None of the six applies to the claim as stated** |
 | Procedure | Record what the tradition holds, and by what transmission |
@@ -159,14 +175,22 @@
 
 **This is the refusal the domain table requires.** Applying "replication" here would manufacture a finding.
 
-### 7.6 `V-06` — engineering, partially replicated
+### 7.6 `V-06` — engineering, **ILLUSTRATION, not a verification**
 
 | Field | Content |
 | --- | --- |
+| Kind | **`ILLUSTRATION`. Not an actual investigation.** |
 | Claim | A cable sized by current capacity also satisfies the voltage-drop limit |
-| Method | Reproduction of the calculation, then comparison with the stated rule |
-| Result | **`PARTIAL`** — capacity alone does not guarantee the drop limit, and the design must check both |
-| Limitations | Applies to the stated load and length, not in general |
+| Method | **None performed.** Reproduction of the calculation would be the method |
+| Procedure | **Not performed.** No calculation was run |
+| Evidence used | **None.** No table, standard or design document was opened |
+| Result | **None. No result was produced.** Revision 1 showed `PARTIAL`, and that value was not computed |
+| What it illustrates | The shape of a `PARTIAL` record, and how a limitation is stated |
+| Limitations | **It is not evidence about cables.** It must not be counted among performed verifications |
+
+**This record was mislabelled in revision 1.** It showed a `PARTIAL` result for a calculation that was never run. The error is corrected here and the record is kept, not deleted, so that the mistake stays visible.
+
+**A plausible result is not a measured result.** That is the rule this record exists to enforce, and revision 1 broke it.
 
 ## 8. The relationship model
 
@@ -174,10 +198,11 @@
 CLAIM  (identity, class, source, history — never rewritten by a verification)
   |
   +-- V-01  reproduction      -> REPRODUCED
-  +-- V-02  reproduction      -> INVALID
-  +-- S-04  source search     -> NOT LOCATED
+  +-- V-02  reproduction      -> INVALID  (acted on: dbf92a6)
   +-- V-03  documentary       -> INCONCLUSIVE
-  +-- V-06  reproduction      -> PARTIAL
+  +-- S-04  source search     -> NOT LOCATED
+  +-- V-05  hypothetical      -> no verification performed
+  +-- V-06  ILLUSTRATION      -> no result, not counted
 
 Every record carries: method, procedure, evidence used, evidence not used,
 shared dependencies, prior conclusions, result, limitations, author, date.
@@ -198,11 +223,14 @@ Each is independently readable. None overwrites another.
 
 - The result vocabulary in §5 is not applied anywhere.
 - No verification record has been created as a separate repository file yet. The six in §7 are examples inside this specification.
-- The 42 correction is still not applied.
 - Seven stale-output audits and ten artifacts remain.
+- The Fractoid and Fulcrumoid definitions are still not located. The proposed status correction to `UNKNOWN` is not prepared for authorization.
+
+**Done since revision 1:** the 42 correction was applied at commit `dbf92a6`, blob `d57dd6e6`, two changed lines verified against baseline `3c437d22`. The earlier note here that it was "still not applied" was correct when written and is now stale; it is replaced rather than removed.
 
 ## 11. Revision history
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | First specification under authorization: three record types, the field set, four independence fields, ten proposed result values, the three negative distinctions, and six worked records including one failed verification and one failed source search |
+| 1 | `e0c0b0b` | 12 December 2026 | First specification under authorization: three record types, the field set, four independence fields, ten proposed result values, the three negative distinctions, and six worked records including one failed verification and one failed source search |
+| 2 | this commit | 12 December 2026 | `V-06` relabelled `ILLUSTRATION` and excluded from the count of performed verifications; a kind table added to §7; `V-05` marked hypothetical; `V-04` numbered as a source search in §8; the stale 42 note replaced with its verified commit |
