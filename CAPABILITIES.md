@@ -9,12 +9,12 @@ Checked on 12 December 2026 against the account that is connected to this chat. 
 | Connected account handle | `github_preday-hub` |
 | GitHub user | `shanerm420` |
 | GitHub plan | Free |
-| Public repositories | 5 |
-| Private repositories | 0 |
+| Public repositories | 5 (before this repository) |
+| Private repositories | 1 (`encyclopedia-of-existence`) |
 | Organizations | none |
-| Your permission on all 5 repositories | admin, maintain, push, triage, pull |
+| Your permission on the repositories | admin, maintain, push, triage, pull |
 
-The 5 repositories are `OpenOrbis-ARM64-Kit`, `ps4-media-player`, `ps4-os-builder`, `ps4-linux-desktop` and `ps4-linux-kernel`. All are public, all on `main`, all last changed between 17 and 26 November 2026.
+The original 5 repositories are `OpenOrbis-ARM64-Kit`, `ps4-media-player`, `ps4-os-builder`, `ps4-linux-desktop` and `ps4-linux-kernel`. All are public, all on `main`, all last changed between 17 and 26 November 2026.
 
 I did not open, change or delete any of them.
 
@@ -35,9 +35,11 @@ I did not open, change or delete any of them.
 | GitHub Actions | Read only in this connection | List workflows, runs, jobs, logs and artifacts. No tool starts a run. |
 | Gists | Yes | Create and update. Not needed for a book. |
 | Markdown to HTML | Yes | Renders Markdown the way GitHub does. Useful for a quick page check. |
+| **Branch protection** | **No, in practice** | The tool exists, but the token is refused: *Permission denied to update branch protection ... You may not have admin access.* Tested on 12 December 2026. |
 
 ### What the connection cannot do
 
+- **Branch protection cannot be set from here.** Tried and refused on `main` of this repository. The cause is the permission of the connected token, not the repository: it can commit, but it cannot change settings that need administration rights. Add the rule by hand once: repository → **Settings** → **Branches** → **Add branch protection rule** → branch name `main` → tick *Do not allow force pushes* and *Do not allow deletions*.
 - **GitHub Pages cannot be switched on from here.** There is no tool for the Pages settings or for Pages deploys. You would have to enable Pages by hand in the repository settings, and the build would depend on GitHub. The Freebuff site host in section 2 is the simpler path.
 - **A workflow cannot be started by this connection.** Everything that builds or deploys happens on a commit, or in a Freebuff site deploy.
 - **Git LFS cannot be set up from here.** Keep big files out of the repository instead (section 4).
@@ -95,7 +97,7 @@ I did not test an upload near any of these limits, because that would have writt
 
 The shortest path that needs no code from you:
 
-1. **One new GitHub repository** for the Encyclopedia, public, with a license file. Every chapter, figure and licence note lives there. The history of the book is the commit history.
+1. **One GitHub repository** for the Encyclopedia. Every chapter, figure and licence note lives there. The history of the book is the commit history.
 2. **Write in Markdown**, one file per chapter, in `content/`. You write in a Freebuff chat in plain words, or you type directly on github.com.
 3. **Every change on a branch, then a pull request.** You read the diff. You merge. `main` is always the version readers see. Nothing reaches `main` unseen.
 4. **Figures beside the text** in `assets/`, as SVG for diagrams and small JPEG for photographs. One commit per chapter keeps the text and its figures together.
@@ -110,19 +112,17 @@ Why this is the simplest: one account, one storage place, one history, no server
 - **GitHub Pages instead of a site**: needs Pages switched on by hand, and gives no search, no contents page and no design without extra work.
 - **A hosted content system** (a service that gives a browser editor on top of Markdown in GitHub) would remove this chat from the editing loop, but it adds an account, a subscription and a second place where your text lives. It is worth it only if you want to edit with no assistant present.
 
-## 6. What I did not do
+## 6. What I did not do before this report
 
 - I did not create a repository.
 - I did not create or publish a site.
-- I did not touch the 5 existing repositories.
+- I did not touch the existing repositories.
 - I did not write any chapter, outline or placeholder text.
 - I did not choose a license, a book title or an address for you.
-
-Tell me the repository name and the visibility, and I will create it with the folder structure and a licence file. Tell me to hold, and nothing is created.
 
 ## 7. Status after this report, same day
 
 - The repository `shanerm420/encyclopedia-of-existence` was created on 12 December 2026. It is **private**. Its default branch is `main`. No licence file was added, by your instruction.
-- The folder structure in this repository exists. `main` is protected: no force push, no deletion. Branch protection is available through this connection, so the rule can be enforced rather than only written down.
-- Section 5 step 1 said "public, with a license file". The repository is private and has no licence, as you decided. Everything else in that workflow still stands.
-- Section 6 above describes the state **before** the repository existed.
+- The folder structure exists on `main`, in commit `a968cc6`. It holds 3 documents and 31 `.gitkeep` markers. **No encyclopedia content.**
+- **`main` is not protected.** The attempt was refused, as the table above records. Until you add the rule by hand, the protection is a written rule in `CONTRIBUTING.md`, not a GitHub setting. A force push on `main` would succeed today.
+- Section 5 step 1 once said "public, with a license file". The repository is private and has no licence, as you decided. Everything else in that workflow still stands.
