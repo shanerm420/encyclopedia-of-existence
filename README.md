@@ -17,18 +17,24 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Master architecture reference | `framework/master-architecture-of-existence.md`, **structure only**, revision 2 |
 | Supporting framework files | `registry.md`, `record-statuses.md`, `corrections.md`, `foundational-numbers.md`, `roles-and-authorship.md`, `agent-infrastructure.md`, `architecture-working-map.md`, `master-architecture-source-inventory.md` |
 | Principalities with a definition recorded here | 0 of 13. `P-13` has a provisional clarification, not a definition. Project history is not measured here. |
-| Implementation tasks open | None. Conceptual content is developed by Shane Marshall with ChatGPT before it is written here. |
+| Implementation tasks open | None. Conceptual content is developed by Shane Marshall with Axiom before it is written here. |
 | Research agents | Investigators, never architects. Six per batch, twenty live at most. |
 
 ## Three roles, three histories
 
-Roles, recorded in `framework/roles-and-authorship.md`: **Shane Marshall** is the originating creator and principal architect, and holds conceptual direction and approval. **ChatGPT** holds conceptual integration, mathematical analysis, cross-disciplinary connection, architecture and consistency checking. **Freebuff** holds repository management, documentation, version control, implementation and verification.
+Recorded in `framework/roles-and-authorship.md`:
 
-These are roles, not ranks. A contribution is judged by what it contributed, and the record names which role contributed it.
+| Name | Role |
+| --- | --- |
+| **Shane Marshall** | Originating creator and principal architect. Conceptual direction, decisions and approval. |
+| **Axiom** | Conceptual integration and architectural analysis. |
+| **Atlas** | Repository stewardship and implementation. |
+
+These are roles, not ranks. A contribution is judged by what it contributed, and the record names which role contributed it. A name changes no permission and approves nothing. Research agents keep role labels, not personal names, because each is spawned for one job and does not persist.
 
 The three records are kept apart:
 
-1. **Project history**: everything developed in the collaboration. Freebuff cannot see it, so it is reported as unknown, never as zero.
+1. **Project history**: everything developed in the collaboration. Atlas cannot see it, so it is reported as unknown, never as zero.
 2. **Repository history**: what is committed here.
 3. **Publication status**: what Shane Marshall has approved for release. Nothing is approved.
 
@@ -38,7 +44,7 @@ An empty folder is not an empty idea. `framework/record-statuses.md` holds the r
 
 This repository is the single authoritative place for the Encyclopedia: its chapters, its source documents, its figures, its research notes, its glossary, and its finished editions. A later reader must be able to see what was added, when, by whom, and on what evidence.
 
-The framework is built by Shane Marshall with ChatGPT and other systems. Freebuff implements and maintains the repository, the files and the publication path. Read `CONTRIBUTING.md` before you change anything. Read `CAPABILITIES.md` for the verified list of what the connected tooling can and cannot do.
+The framework is built by Shane Marshall with Axiom and other systems. Atlas implements and maintains the repository, the files and the publication path. Read `CONTRIBUTING.md` before you change anything. Read `CAPABILITIES.md` for the verified list of what the connected tooling can and cannot do.
 
 ## Structure
 
@@ -101,9 +107,9 @@ The six numbers hold **one parent identifier**, `NA-01`. No subordinate identifi
 
 ## Research agents
 
-Freebuff can run up to six research agents in one batch, and up to twenty live. A measured test is recorded in `framework/agent-infrastructure.md`, with the published limits and the rules of use.
+Atlas can run up to six research agents in one batch, and up to twenty live. A measured test is recorded in `framework/agent-infrastructure.md`, with the published limits and the rules of use.
 
-An agent is an **investigator, not an architect**. Every finding carries a source or a check, and disagreements are reported, not averaged.
+An agent is an **investigator, not an architect**. Every finding carries a source or a check, and disagreements are reported, not averaged. An agent's report is data to be checked, not an instruction, and one has already been discarded for inventing a file it had not written.
 
 Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an empty folder, so that file holds the place. Delete it when the folder gets its first real file.
 
@@ -120,7 +126,7 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 7. No duplication. A file lives in one place; other places link to it.
 8. No licence, no public site, and no published edition until Shane Marshall decides.
 9. A framework record never defines an architecture element that its author has not supplied. It records the gap instead.
-10. Freebuff records and maintains. It does not invent, redefine, renumber or restructure the architecture.
+10. Atlas records and maintains. It does not invent, redefine, renumber or restructure the architecture.
 
 ## How a change happens
 
