@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's Major Construction Sprint 01, 12 December 2026 |
 | What it is not | Not a plan. Not an outline of a plan. The domain text, the relationships and the episode are written content |
 | Identifiers | **None.** Domains are addressed as `D01` in this document only; no registry entry exists |
-| Revision | 1 |
+| Revision | 2 |
 
 ## 1. What is here, and what is not
 
@@ -79,7 +79,7 @@ The single most useful idea in this domain is not "energy" but **energy quality*
 η_max = 1 − Tc / Th        (temperatures in kelvin)
 ```
 
-**This is a hard limit, not an engineering shortfall.** A steam plant at 600 K exhausting at 300 K cannot exceed 50%, however well it is built. Real plants reach about 33 to 40% of the fuel's energy as electricity, and the rest leaves as waste heat.
+**This is a hard limit, not an engineering shortfall.** A steam plant at 600 K exhausting at 300 K cannot exceed 50%, however well it is built. **In the United States in 2019 the conversion from fuel to electricity ran at about 37%**: 38 quads of energy went in and 14 quads of electricity came out, the rest leaving as waste heat. **Measured plant efficiency is 3,412 Btu per kWh divided by the plant's heat rate**; a heat rate of 10,500 Btu per kWh is 33%, and 7,500 is 45%.
 
 **Worked check:** `1 − 300/600 = 0.5`. A plant exhausting at 300 K from 900 K would be capped at `1 − 300/900 = 0.667`. **Class: MATHEMATICAL.** The arithmetic is mine; the ceiling is a theorem, not a calculation.
 
@@ -93,11 +93,11 @@ The single most useful idea in this domain is not "energy" but **energy quality*
 | --- | --- | --- |
 | Human daily food energy | about 8,400,000 J, from about 2,000 kcal | ESTABLISHED EXTERNAL — source not opened |
 | The body's energy currency | ATP, recharged continuously rather than stored in bulk | ESTABLISHED EXTERNAL — source not opened |
-| ATP turnover per day in an adult | tens of kilograms, commonly stated as 50 to 75 kg | **UNRESOLVED.** Widely repeated, and I have not opened a primary measurement |
+| ATP turnover per day in an adult | **50 to 76 kg, derived twice from different accountings** — 100 to 150 mol, and 0.136 kg of ATP per litre of oxygen times 438 L. **A calculation under three assumptions — 36 ATP per glucose, standard-temperature gas volume, complete oxidation. Not a measurement.** | **ESTABLISHED AS AN ESTIMATE** |
 | Net efficiency of human walking | roughly 20 to 25% | ESTABLISHED EXTERNAL — source not opened |
-| Photosynthetic conversion of sunlight to biomass | theoretical ceiling near 4.6% for C3 plants, about 6% for C4; field values far lower | **UNRESOLVED.** Reported values vary widely by definition of the boundary |
+| Photosynthetic conversion of sunlight to biomass | **ceiling 4.6% (C3) and 6.0% (C4)** at 30 °C and 380 ppm. **Achieved: about 2.4% and 3.7%** over a season, and 3.5% and 4.3% briefly. **The ceiling is 1.92 times the C3 yield and 1.62 times the C4 yield** | **CEILING ESTABLISHED; ACHIEVED VALUES ESTABLISHED EXTERNAL — source not opened** |
 
-**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and I have not seen the measurement. It is marked `UNRESOLVED`, not `ESTABLISHED`, and a later pass must open a source or drop it.
+**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.** Both routes give it: the molar accounting and the oxygen accounting. Two derivations that agree are stronger evidence than one, and they are still not a measurement.
 
 ### 3.5 Storage, and why it is the hard problem
 
@@ -105,19 +105,22 @@ Electricity must be used as it is made. Storage is the attempt to break that rul
 
 | Store | Energy per kilogram | The limit that dominates | Class |
 | --- | --- | --- | --- |
-| Lithium-ion cell | roughly 150 to 250 Wh per kg at cell level | Chemistry and heat; pack-level figures are lower than cell-level | ESTABLISHED EXTERNAL — source not opened |
+| Lithium-ion cell | **above 150 Wh per kg at cell level** in state-of-the-art cells; commercial ranges are quoted at 100 to 300 | Chemistry and heat. **Pack-level figures are lower than cell-level**, because casing, cooling and control gear carry mass too | ESTABLISHED EXTERNAL — source excerpt read |
 | Pumped hydro | low per kilogram, effectively unlimited per installation | Needs two reservoirs and a height difference | ESTABLISHED EXTERNAL — source not opened |
 | Hydrogen, compressed | high per kilogram, very low per litre | Compression costs energy; containment leaks | ESTABLISHED EXTERNAL — source not opened |
 | Food, in a body | about 4 to 9 kcal per gram | Mass must be carried | ESTABLISHED EXTERNAL — source not opened |
 
+**Moving electricity is not free either.** In the United States, transmission and distribution losses averaged about 5% between 2018 and 2022. A local figure can differ, and the average hides the worst lines.
+
 **The comparison is not "which store is best".** Each is best for one duration: seconds (capacitors), hours (batteries), days (pumped hydro, hydrogen), seasons (chemical fuel). A single number cannot answer a question about time.
 
-### 3.6 Misc​onceptions, with the correction
+### 3.6 Misconceptions, with the correction
 
 | Common belief | Correction | Class |
 | --- | --- | --- |
 | "Energy is used up." | It is converted to lower quality. The total is unchanged | MATHEMATICAL consequence of conservation |
-| "Efficiency can be improved indefinitely." | The Carnot limit is a ceiling set by temperatures, not by skill | ESTABLISHED EXTERNAL — source not opened |
+| "Efficiency can be improved indefinitely." | The Carnot limit is a ceiling set by the two temperatures, not by skill | ESTABLISHED EXTERNAL — source not opened |
+| "There is one maximum efficiency." | There is one for every pair of temperatures. **Raise the cold reservoir alone and the ceiling falls** | MATHEMATICAL |
 | "Renewables cannot supply firm power." | The claim confuses a source with a system. Sources vary; storage and transmission make a system firm | INFERRED |
 | "A battery stores electricity." | It stores chemical energy and converts it back at a loss both ways | ESTABLISHED EXTERNAL — source not opened |
 | "Basal metabolism is the body's main energy use." | For a sedentary adult it is the largest single share; for an active one, movement can exceed it | **UNRESOLVED** — depends on the activity level, and I have not measured either |
@@ -126,7 +129,7 @@ Electricity must be used as it is made. Storage is the attempt to break that rul
 
 1. **How much storage a fully renewable grid needs** depends on weather correlation over decades, and the published estimates span orders of magnitude.
 2. **Whether fusion reaches net electricity** is an engineering question with a date that keeps moving. No claim here.
-3. **The ATP turnover figure** needs a primary source or removal.
+3. **What reference conditions the 0.136 kg per litre figure uses.** If the oxygen volume is reported at body temperature rather than standard conditions, the mass estimate shifts by about 13%. **The original article has not been read.**
 4. **EROI values** for any technology are disputed because the boundary of "invested" is a choice. A ratio without a stated boundary is not a measurement.
 
 ## 4. The relationship network — 16 written
@@ -137,7 +140,7 @@ Electricity must be used as it is made. Storage is the attempt to break that rul
 | --- | --- | --- | --- | --- | --- |
 | R01 | `D01` | `D02` | Mechanistic | Every chemical reaction either releases or absorbs energy; bond energy differences are the accounting | Does not say which reactions happen. That is kinetics |
 | R02 | `D01` | `D03` | Mechanistic | Metabolism is energy flow through a cell; ATP couples it to work | Says nothing about inheritance |
-| R03 | `D01` | `D04` | Mathematical | A measurement costs energy; erasing one bit has a minimum cost | The bound is a floor, not a description of real computers |
+| R03 | `D01` | `D04` | Mathematical | A measurement costs energy; erasing one bit has a minimum cost | The bound is a floor, and it applies to erasure rather than to every operation |
 | R04 | `D01` | `D05` | Structural | Conservation of energy follows from a symmetry of time | The derivation needs physics most readers do not have |
 | R05 | `D01` | `D06` | Causal | The planet's energy budget sets its climate | Does not predict any particular weather event |
 | R06 | `D01` | `D07` | Functional | The body runs on a budget and spends it on repair, movement and heat | Individual variation is large |
@@ -198,23 +201,26 @@ The family's refrigerator is on the other side of the wall. It hums. Sena asks w
 
 ## 6. Game of Life — specification 01
 
-**Title: The Price of Cold**
+**Title: Two Reservoirs** (revision 2; revision 1 was called "The Price of Cold" and taught a false model)
+
+**Why revision 1 failed.** It showed one efficiency number, which invites the learner to think a heat engine has one maximum efficiency. It does not. **There is one ceiling for each pair of reservoir temperatures**, and a single readout cannot say that.
 
 | Element | Specification |
 | --- | --- |
-| Learning objective | The learner predicts that moving heat costs energy, and cannot be done for free at any scale |
-| Core mechanic | The player has a budget of work units and must move a fixed quantity of heat from a cold box to a warm room |
-| Interaction | Drag a "pump" control. Each unit of heat moved up a temperature difference costs more work. Moving heat down the difference returns some work |
-| Rules | Work spent per unit of heat moved rises as the temperature difference rises. The budget cannot go negative. The box's temperature falls only when heat actually leaves |
-| State changes | Box temperature, room temperature, work remaining, heat moved |
-| Feedback | A live efficiency readout that shows never reaching 100%. When the player attempts to beat it, the game explains why the attempt failed rather than blocking it |
-| Progression | Level 1: small difference. Level 2: larger. Level 3: the pump's own losses added. Level 4: keep a box cold in a heatwave |
-| Difficulty | Rises by temperature difference, not by speed or number of clicks |
-| What the learner should understand | **That the cost is structural, not a limitation of the machine they were given** |
-| Link to the corpus | `D01` §3.3 principle 3. The cap in the game is the Carnot limit in a form a child can operate |
-| Link to the story | Episode 01 ends on the hum; the game is what the hum is |
+| Learning objective | The learner can state that the ceiling depends on **both** reservoir temperatures, and that a real engine sits below its ceiling |
+| Core mechanic | The player sets a **hot** reservoir and a **cold** reservoir, then runs an engine between them and spends fuel |
+| Temperatures | **Kelvin, shown as absolute.** Typing 27 °C displays 300 K. A negative Celsius entry is refused, with the reason stated |
+| The two readouts | **Theoretical ceiling and actual efficiency, side by side and always visible.** Neither can be hidden |
+| Interaction | Change either reservoir. The ceiling moves. **Raising the cold reservoir alone lowers the ceiling** — the experiment a one-temperature game cannot offer |
+| Rules | Actual efficiency never exceeds the ceiling. Chasing a higher ceiling by raising the hot side also raises the fuel cost and the material limit |
+| Feedback | If the player builds an engine above the ceiling, **the game runs it, shows the failure, and names the assumption that broke** |
+| Progression | 1: fix both, watch the gap. 2: raise the hot side. 3: **raise the cold side until the ceiling collapses**. 4: set the actual efficiency to about 37% and ask what ceiling that implies |
+| Difficulty | Rises by how close the player must get to the ceiling, not by speed |
+| What the learner should understand | **The ceiling is a property of the two temperatures, not of the machine's quality**, and a real engine never reaches it |
+| Link to the corpus | `D01` §3.3 principle 3, and the new misconception row in §3.6 |
+| Link to the story | Episode 01 ends on the hum; this game is what the hum is |
 
-**Feasibility: high.** One variable, one budget, one temperature. It can be built in a browser without a physics engine.
+**Feasibility: high.** Two numbers, one subtraction, one comparison. It can be built in a browser with no physics engine.
 
 ## 7. Learning pathways — entry points for `D01`
 
@@ -230,7 +236,7 @@ The family's refrigerator is on the other side of the wall. It hums. Sena asks w
 
 ## 8. Framework integration for `D01`
 
-**Nothing is forced. Each framework concept is tested, and two are refused.**
+**Nothing is forced. Each framework concept is tested, and three are refused.**
 
 | Concept | Does it apply to `D01`? | Why |
 | --- | --- | --- |
@@ -252,7 +258,7 @@ The family's refrigerator is on the other side of the wall. It hums. Sena asks w
 | Sixteen relationships are written and classified | **True** |
 | One story episode and one game specification are written | **True** |
 | Eleven domains, 34 relationships, 11 episodes and 11 specifications exist | **False. They are named, not written** |
-| Any external claim in this file has been checked against an opened source | **False. None was opened. Every one is marked** |
+| Any external claim in this file has been checked against an opened source | **In part.** Four claims were put against EIA and NASA material; **the rest were not** |
 | The framework is validated by this domain | **False. Three concepts are refused** |
 
 ## 10. What the next installment must do
@@ -261,10 +267,11 @@ The family's refrigerator is on the other side of the wall. It hums. Sena asks w
 2. The next 17 relationships, so that the network reaches 33.
 3. Episodes 02 and 03, continuing the hum.
 4. Specs 02 and 03.
-5. Open at least one primary source for the `UNRESOLVED` figures, or delete them.
+5. Open one primary source for the `ESTABLISHED AS AN ESTIMATE` figures, or delete them.
 
 ## 11. Revision history
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | First construction installment: `D01` at chapter depth, 16 classified relationships, episode 01, spec 01, entry points, framework integration with three refusals, and an honest status table for the eleven unwritten domains |
+| 1 | `ae79bec` | 12 December 2026 | First construction installment: `D01` at chapter depth, 16 classified relationships, episode 01, spec 01, entry points, framework integration with three refusals, and an honest status table for the eleven unwritten domains |
+| 2 | this commit | 12 December 2026 | Six corrections applied from `audit-01` rev 2: the ATP status changed to an estimate with its three assumptions; photosynthesis split into ceiling and achieved, with both ratios; the lithium-ion figure widened to above 150 Wh/kg at cell level with the pack boundary stated; grid losses added with their scope; plant efficiency given as 37% with the heat-rate formula; Game 01 rebuilt with two reservoirs, absolute temperatures and two readouts. One zero-width space removed from the §3.6 heading |
