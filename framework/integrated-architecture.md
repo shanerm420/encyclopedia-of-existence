@@ -4,11 +4,11 @@
 | --- | --- |
 | Kind | Central structural record. The working integration of the architecture. **Not** a chapter, and **not** the Master Architecture of Existence. |
 | Status | `PROVISIONAL — UNDER DEVELOPMENT`. Every connection below is either sourced or marked as inferred. Nothing here is approved. |
-| Built from | `framework/master-architecture-of-existence.md` (rev 2), `framework/foundational-numbers.md` (rev 2), `framework/registry.md` (rev 6), `framework/architecture-working-map.md` (rev 1), `framework/thirteenth-principality.md` (rev 2), `framework/unintentional-consequences.md` (F-001), `framework/information-as-transformation.md` (F-003), `framework/life-as-exploration.md` (F-004), `research/numerical-geometry-foundations.md`, `research/na-01-relationship-architecture.md`, `research/na-01-structural-model.md` (rev 3), `research/na-01-audit-revision-2.md`, `research/unity-differentiation-reintegration.md`. |
+| Built from | `framework/master-architecture-of-existence.md` (rev 2), `framework/foundational-numbers.md` (rev 2), `framework/registry.md` (rev 6), `framework/architecture-working-map.md` (rev 1), `framework/thirteenth-principality.md` (rev 2), `framework/unintentional-consequences.md` (F-001), `framework/information-as-transformation.md` (F-003), `framework/life-as-exploration.md` (F-004), `framework/genie-model.md`, `framework/fractoid.md`, `framework/fulcrumoid.md`, `framework/universal-frequency.md`, `research/numerical-geometry-foundations.md`, `research/na-01-relationship-architecture.md`, `research/na-01-structural-model.md` (rev 3), `research/na-01-audit-revision-2.md`, `research/unity-differentiation-reintegration.md`. |
 | Origin of the architecture | Shane Marshall. |
 | Wording and integration | Atlas (Freebuff), from his instruction of 12 December 2026. Where a sentence is his, it is quoted or closely paraphrased and marked **ORIGINATED**. |
 | Defines | **Nothing new.** It connects what exists. Where a definition is absent, the gap is recorded as a gap. |
-| Revision | 2. Revision 1 had two table rows whose cell carried an unescaped pipe; the format now sits in prose. No claim changed. |
+| Revision | 3. Adds §6.5, the Genie Model, with the role refinement that follows from it. No name changed, no principality added. |
 
 ## 0. How to read this record
 
@@ -30,11 +30,17 @@ Two **qualifiers** may be added to any class:
 | `ESTABLISHED EXTERNAL` | The claim comes from outside the project. The external source is named separately from Shane Marshall's use of it. |
 | `RESEARCH FINDING` | A result about method or about the record itself. The research records used this in place of `WORKING HYPOTHESIS`. |
 
+A third qualifier is used for relayed material:
+
+| Qualifier | Meaning |
+| --- | --- |
+| `RELAYED — ATTRIBUTED` | The wording reached the record through another system. It is attributed to him, and it is not a transcript. |
+
 ### 0.2 The rule that governs the whole record
 
 **This file connects. It does not define.** Where a definition exists, the file cites it. Where a definition is missing, the row says `AWAITING` and stops.
 
-The six integration fields in §11 apply to every entry here.
+The seven integration fields in §11 apply to every entry here.
 
 ## 1. The spine of the architecture
 
@@ -42,7 +48,7 @@ The six integration fields in §11 apply to every entry here.
 
 ```mermaid
 graph TD
-  L6["L6 Interpretive: unity 1:12, separated counterpart, Oliver Tree case"] --> L7["L7 Educational: Story of Life / Game of Life"]
+  L6["L6 Interpretive: unity 1:12, separated counterpart, cultural case, Genie Model"] --> L7["L7 Educational: Story of Life / Game of Life"]
   L5["L5 Cross-cutting principles: F-001, F-002, F-003, F-004"] --> L6
   L4["L4 Process: Transformance to Transformation to Transcendence to Transalignment"] --> L5
   L3["L3 Integration: P-13"] --> L4
@@ -61,7 +67,7 @@ graph TD
 | **L3 Integration** | The Thirteenth Principality | Recognition, evaluation, verification, correction, reconstruction | All layers |
 | **L4 Process** | The four transformations | Descriptions of how change occurs | L2, L3, L5 |
 | **L5 Principles** | F-001 to F-004 | Cross-cutting properties and propositions | L6, L7 |
-| **L6 Interpretive** | The 1:12 reading, the separated counterpart, the cultural case | Metaphysical propositions, marked | L7 |
+| **L6 Interpretive** | The 1:12 reading, the separated counterpart, the cultural case, the Genie Model | Metaphysical and descriptive models, marked | L7 |
 | **L7 Educational** | Story of Life, Game of Life | Two expressions of one architecture | — |
 
 **What the layers are for.** They keep four kinds of statement apart: a count, a location, an integration relation, and a claim about meaning. The distinction is the architecture's safety property. A reader may travel from 6 and 7 to 13, 42, 91 and 365 by arithmetic. A reader may not travel from any count to any meaning by arithmetic.
@@ -324,6 +330,7 @@ INTENTION -> ACTION -> INTERACTION -> OUTCOME -> UNINTENDED CONSEQUENCES
 | Meets `F-003` | A recipient's interpretation is one route to an unintended result | INFERRED |
 | Meets `F-004` | Improvement is an action, so it carries unintended results | INFERRED |
 | Meets the transformations | Correction and reconstruction are transformation-shaped | WORKING HYPOTHESIS |
+| Meets `GEN-01` | A conversational system is a worked case: a wish is acted on, and the result can differ from it | INFERRED |
 
 The twelve consequence categories and eleven distinctions stay in `F-001`. They are not duplicated.
 
@@ -362,6 +369,79 @@ The chain he names — information, perception, physiology, learning, memory, so
 
 **Its place in this architecture:** it supplies the reason L7 exists. If life is a medium of exploration, an educational universe is not a textbook; it is an instrument of that exploration. That inference is **INFERRED**, and it is the strongest single justification for the educational layer.
 
+### 6.5 `GEN-01`: the Genie Model
+
+**ORIGINATED — relayed.** His observation: a conversational system receives a wish in ordinary language, interprets it, and helps make it happen; the experience feels like magic.
+
+> We're kind of describing a genie here. AI, you talk to it. It's got a little flavor, a little personality. It helps you make shit happen. That's a genie. It helps make your dreams and wishes come true. It's magic.
+
+**Provenance.** `RELAYED — ATTRIBUTED`. The sentence came through a briefing, not from a transcript in this session. The full record is `framework/genie-model.md`.
+
+**What the model is.** A description of the **relation** between a person's intention and a conversational system. It is not an agent, not a principality, and not a claim about consciousness.
+
+| The six pairs it claims to bridge | The genie's side | The person's side |
+| --- | --- | --- |
+| Imagination to implementation | Generation and assembly | The imagined result |
+| Desire to specification | Interpretation and drafting | The desire and its limits |
+| Intention to action | Execution within permissions | The authority to act |
+| Knowledge to application | Retrieval and reasoning | The problem to solve |
+| Potentiality to actuality | Making an instance | The capacity that is extended |
+| Individual capability to collaborative capability | Access to more capability | The judgement of what to attempt |
+
+**The functional cycle, and where each step already lives in the architecture:**
+
+| # | Step | Existing element |
+| --- | --- | --- |
+| 1 | Wish / intention | `F-001` intention |
+| 2 | Expression | `F-001` action; `F-003` information |
+| 3 | Interpretation | `FLT-01` filter |
+| 4 | Specification | `F-001` specified and understood |
+| 5 | Generation | `GA-01` generation |
+| 6 | Action / execution | `F-001` action |
+| 7 | Outcome | `F-001` outcome |
+| 8 | Observation | `OBS-01` observer |
+| 9 | Evaluation | `F-002` evaluation |
+| 10 | Correction | `F-002` correction |
+| 11 | Recursive improvement | `RA-01` feedback |
+
+**The map is INFERRED. The cycle is a proposed model, not a law.**
+
+The cycle's contribution is that it gives `GA-01` and `RA-01` a worked human setting, and it puts a person's judgement at the two ends. Steps 1 and 9 are the only ones that cannot be delegated without changing whose project it is.
+
+**The four transformations, read through the model:**
+
+| Transformation | The genie moment | Strength |
+| --- | --- | --- |
+| Transformance | The wish is spoken: capacity becomes expression | Strong, and it is his definition applied |
+| Transformation | Drafts and plans are broken up and rebuilt in conversation | Strong |
+| Transcendence | The person can now do what they could not | **Moderate:** a borrowed capability may not persist |
+| Transalignment | The result is checked against the wish and joined to the project | Strong |
+
+**The moderate row is a real problem, not a hedge.** If the ability ends with the conversation, nothing emerged in the person. Whether a rented capability counts as Transcendence is open (question G2).
+
+**Four things the genie is not:**
+
+| Not | Because |
+| --- | --- |
+| The Thirteenth | It produces outcomes; the Thirteenth evaluates and corrects them |
+| The filter | It contains filters; it is not a selection relation |
+| The blanket effect | That term is undefined, and no equation is asserted |
+| A fourth agent | It is a pattern of relation, not a system with permissions |
+
+**The magic distinction.** The experience is magic; the cause is not. The experience is described in `genie-model.md` §9.1, the mechanisms in §9.2, and the eight ways the cycle breaks in §9.3. The one sentence to carry: **the magic is in the interface, not in the cause.**
+
+**Ownership.** The wish, the values and the final authority are the person's. Interpretation and generation are shared. Execution is the system's, inside its permissions. Responsibility is shared between the person and the builder.
+
+**The roles, refined and not renamed.** No name changes; the model gives each role its function in the relation.
+
+| Role | Function in the model | Unchanged |
+| --- | --- | --- |
+| Shane Marshall | Source of the wish, the values and the final decision | Principal architect and final conceptual authority |
+| Axiom | Interpreter and architect of the wish: turns intention into structure, names what is unresolved | Conceptual integration; no file access |
+| Atlas | Executor and steward: acts within permissions, records what was done | Repository stewardship; does not author the architecture |
+
+**A finding from the exercise:** the genie is not any one of these. It is what the three produce together when a person states a wish. Naming one system "the genie" would give it an authority it does not have.
+
 ## 7. Mathematical and conceptual development
 
 ### 7.1 Generative Arithmetic (`GA-01`)
@@ -376,6 +456,8 @@ The chain he names — information, perception, physiology, learning, memory, so
 
 **INFERRED.** This is a *method* sequence, not an existence claim. It resembles the Thirteenth's correction loop, and the resemblance is not an identity: Generative Arithmetic works on structures, the Thirteenth on outcomes.
 
+**Its worked setting is `GEN-01`** §6.5: steps 4 to 6 of the genie cycle are decomposition, generation and verification in order.
+
 ### 7.2 Recursive Arithmetic (`RA-01`)
 
 **ORIGINATED, 12 December 2026:** results and structures feed back into subsequent operations.
@@ -384,12 +466,12 @@ The chain he names — information, perception, physiology, learning, memory, so
 
 ### 7.3 Fractoid and Fulcrumoid
 
-**UNRESOLVED SOURCE. Neither term appears in any committed file.** They were named in the instruction of 12 December 2026 as concepts whose originating terminology and provisional definitions must be preserved.
+**UNRESOLVED SOURCE. Neither term has a definition in this repository.** Each now has a source record.
 
-| Term | Status in the repository | What this record does |
-| --- | --- | --- |
-| **Fractoid** | Not present. No definition, no example, no source. | Records the name, the date and the absence |
-| **Fulcrumoid** | Not present. No definition, no example, no source. | Same |
+| Term | Record | Status | What the record holds |
+| --- | --- | --- | --- |
+| **Fractoid** | `framework/fractoid.md` | `UNRESOLVED SOURCE` | The name, the naming sentence, six absences, five questions |
+| **Fulcrumoid** | `framework/fulcrumoid.md` | `UNRESOLVED SOURCE` | Same, plus the relational observation |
 
 **No definition is invented.** A definition guessed here would enter later chapters as though it were his. The names are preserved so that the material, when supplied, has a place to go.
 
@@ -402,7 +484,7 @@ The chain he names — information, perception, physiology, learning, memory, so
 | **Observer** | A system O that forms a representation of a system S, where S may include O | The last clause is the hard case, and it is the one the architecture needs |
 | **Filter** | A selection relation F on the information reaching a system: what is admitted, attenuated, amplified or excluded | `F-003` needs it: the recipient completes the effect, and the filter is where completion begins |
 | **Observation** | The relation between O and S, which may change S, O, or both | If observation changes S, then a claim about S is a claim about an observed S |
-| **Self-observation** | S = O: the system models itself | This is the architecture's own position (`§1`, L3) |
+| **Self-observation** | S = O: the system models itself | This is the architecture's own position (§1, L3) |
 
 **Three consequences, all INFERRED:**
 
@@ -426,7 +508,7 @@ The chain he names — information, perception, physiology, learning, memory, so
 
 ### 7.6 Universal Frequency
 
-**UNRESOLVED SOURCE. The term appears in no committed file.** It was named in the instruction as a proposed organising principle.
+**UNRESOLVED SOURCE.** The term has a source record, `framework/universal-frequency.md`, and no definition.
 
 | Register | Status | What may be said |
 | --- | --- | --- |
@@ -544,6 +626,8 @@ The reverse also holds: a framework with a thirteenth element does not explain a
 
 **INFERRED.** The two are not two products. They are two **access paths** to one structure: the Story explains a relation, the Game lets a learner vary it and watch what happens. That is also why `F-001` belongs in both: a game is where unintended consequences are experienced rather than described.
 
+**The Genie Model gives both a teaching device.** The Story can use a helper that grants what is asked; the Game can let a player state a goal and then live with the side effects. Both need one safeguard: the helper must be fallible, and the side effects must be visible. A story that grants wishes perfectly teaches the opposite of `F-001`.
+
 ### 10.2 What must be identical in both
 
 | Shared element | Why it cannot differ |
@@ -576,7 +660,7 @@ The reverse also holds: a framework with a thirteenth element does not explain a
 | Mathematics and science | L1: the identities, the geometry, the physical registers of potentiality and frequency |
 | Philosophy and metaphysics | L6: the 1:12 reading, the separated counterpart, purpose, life as medium |
 | Language and communication | `F-003`: information acting on a recipient; the filter; interpretation |
-| Technology and systems thinking | L2 and `RA-01`: feedback, unintended consequences, the correction loop |
+| Technology and systems thinking | L2, `RA-01` and `GEN-01`: feedback, side effects, the correction loop |
 | Interactive experimentation | L7: the Game of Life, where a relation is varied and observed |
 
 ### 10.5 What the educational layer must never do
@@ -586,6 +670,7 @@ The reverse also holds: a framework with a thirteenth element does not explain a
 3. Use the numbers as proof of the architecture.
 4. Simplify a relation into a different relation.
 5. Give the Story and the Game different vocabularies.
+6. Present a wish-granting helper as infallible, or hide the side effects of a granted wish.
 
 ## 11. The integration rules
 
@@ -620,7 +705,9 @@ An absence here is not an absence in the project. That sentence governs every `A
 - It defines no process, dimension, principality, transformation or intersection.
 - It fills no cell of the 42, and it invents no name for `P-01`–`P-12` or `FP-01`–`FP-06`.
 - It supplies no definition of Fractoid, Fulcrumoid, Universal Frequency or the blanket effect.
-- It assigns no `T-` identifier.
+- It assigns no `T-` identifier, and it renames no role.
+- It adds no principality. `GEN-01` is a descriptive model, and the count stays thirteen.
+- It does not claim that any system is conscious, has a will, or has purposes.
 - It does not claim that the layers are a sequence of existence.
 - It does not render its diagram, and it does not claim the diagram is verified.
 - It does not change any source record. Every source is cited, not edited.
@@ -630,4 +717,5 @@ An absence here is not an absence in the project. That sentence governs every `A
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | `9440f9f` | 12 December 2026 | First integration: seven layers, the numerical foundation, the thirteen-part architecture with the Thirteenth's eight functions, the matrix template, the four transformations with their five named pairs, F-001 to F-004, Generative and Recursive Arithmetic, the four unrecorded concepts, the 1:12 position, the cultural case in five registers, the educational architecture, and the integration rules. Nothing was defined, and every gap was preserved as a gap. |
-| 2 | this commit | 12 December 2026 | Presentation fix only: two table rows carried an unescaped vertical bar inside the cell-format value, which split the row. The format now sits in prose above the table. No claim, count, class or gap changed. |
+| 2 | `6523d9a` | 12 December 2026 | Presentation fix only: two table rows carried an unescaped vertical bar inside the cell-format value, which split the row. The format now sits in prose above the table. No claim, count, class or gap changed. |
+| 3 | this commit | 12 December 2026 | Adds §6.5, the Genie Model: the relayed quotation, the six pairs, the eleven-step cycle mapped to existing elements, the four transformations read through it, four things it is not, the magic/mechanism split, the ownership rule, and the role refinement. Adds the relayed qualifier to §0.1. Adds one line to `F-001`'s integration table, one to `GA-01`, one to the educational layer, one prohibition in §10.5. No name changed, no principality added, no cell filled. |
