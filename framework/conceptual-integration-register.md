@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's assignment of 12 December 2026, deliverable D: preserve the provenance of new concepts |
 | What it is not | Not a glossary. Not a definition source. Not an approval mechanism |
 | Identifiers | **None.** Rows are keyed by a slug, not by a `P-` number. A `P-` number is Shane Marshall's to give |
-| Revision | 1 |
+| Revision | 2 |
 
 ## 1. Why this register exists
 
@@ -68,13 +68,15 @@ These are recorded, not created here. Where a definition is absent, the row says
 
 | Slug | The concept | Origin | Formulation | Status | Approval | Note |
 | --- | --- | --- | --- | --- | --- | --- |
-| `mixed-register-test` | Five steps to separate a sentence that crosses registers | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Applied once, to one example |
+| `mixed-register-test` | Five steps to separate a sentence that crosses registers | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Tested twice: `research/method-trial-01.md` |
 | `verification-scale` | Four marks, from `ATLAS FULL` to `NOT OPENED` | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Built for the cannabis package; reused here |
-| `seven-claim-fields` | Claim, register, evidence, source, verification, limitation, status | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Untested outside one package |
+| `seven-claim-fields` | Claim, register, evidence, source, verification, limitation, status | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Tested twice; no field for the unit of comparison |
 | `five-checks` | Table integrity, headers, links, duplicates, `AWAITING` rows | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Specified, not built |
 | `seven-step-pipeline` | Define, decompose, research, integrate, verify, synthesise, record | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Used once |
 | `second-source-of-truth-test` | A tool is judged by whether it becomes a second place where the text lives | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | From `CAPABILITIES.md` §10 |
 | `four-is-not-four` | A four-stage chain is not a four-part transformation | Atlas | Atlas | `WORKING HYPOTHESIS` | `RECORDED` | A refusal, recorded in the cannabis index |
+| `absent-register-finding` | An absent register is a finding, not a gap | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Proposed amendment A1, from trial 01 |
+| `effect-before-mechanism` | A function claim may stand while its mechanism is unknown | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Proposed amendment A2, from trial 01 |
 
 ## 6. Group D — external concepts used, not coined
 
@@ -87,11 +89,12 @@ These are established outside the project. They get no row, because a row would 
 | Pleiotropy, polygeny | Genetics | The mutation brief |
 | Logical passivity | Network engineering | The ether brief |
 | NNT, confidence interval | Clinical epidemiology | The cannabis package |
+| Standardised mean difference | Statistics | Trial 01, placebo case |
 | Provenance, chain of custody | Archival science | This project's own rules |
 
 **The rule:** an external concept is cited to its field, not to this project. If the project changes its meaning, the change is a new row in Group C.
 
-## 7. Conflicts and absences, in one place
+## 7. Conflicts, absences and open decisions, in one place
 
 | Item | State | What would close it |
 | --- | --- | --- |
@@ -102,6 +105,8 @@ These are established outside the project. They get no row, because a row would 
 | `P-01` to `P-12` | **Absent.** No text, no titles | Shane Marshall supplies them |
 | Referents of 91, 365, 13, the four, the one | **Absent.** Arithmetic only | Shane Marshall supplies them. No meaning is assigned meanwhile |
 | Criterion for improvement (D-26) | **Open** | A measurable definition of "better" |
+| **A fourth register for identity** | **Open, and not proposed as a change.** Trial 01 found that the three registers answer what it does, what people do with it and what it means, but not what it is | Shane Marshall's ruling. The three registers are his distinction; a fourth is his to add or refuse |
+| **Scope map location** | **Open.** Proposed at `framework/universal-scope-map.md`, with no identifier and no principality status | Shane Marshall's ruling |
 
 **The rule for this table:** an absence is a finding. It is recorded, dated, and left open. It is never filled by inference, and never filled by a plausible guess.
 
@@ -114,6 +119,7 @@ These are established outside the project. They get no row, because a row would 
 | Give a `P-` identifier | **Shane Marshall only** |
 | Define an absent concept | **Shane Marshall only** |
 | Mark a row `REFUSED` | Shane Marshall, or Atlas with the reason recorded |
+| Add a fourth register | **Shane Marshall only** |
 
 **A formulation cannot become an element by repetition.** That is the whole purpose of the register.
 
@@ -129,4 +135,5 @@ These are established outside the project. They get no row, because a row would 
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | First register: 13 rows from Shane Marshall, 5 from the assignment, 7 formulations, 6 external concepts, and 7 recorded absences. |
+| 1 | `309e98c` | 12 December 2026 | First register: 13 rows from Shane Marshall, 5 from the assignment, 7 formulations, 6 external concepts, and 7 recorded absences. |
+| 2 | this commit | 12 December 2026 | Adds two formulation rows from trial 01 (A1, A2), the standardised mean difference to Group D, and two open decisions to §7: a fourth register for identity, and the scope map location. |
