@@ -39,7 +39,7 @@ class El {
   removeAttribute(a) { this.attrs.delete(a); }
 }
 
-function loadScreen(file) {
+function loadScreen(file, storage) {
   const html = fs.readFileSync(path.join(__dirname, file), "utf8");
   const m = html.match(/<script>([\s\S]*?)<\/script>/);
   if (!m) throw new Error("no <script> block in " + file);
@@ -68,10 +68,11 @@ function loadScreen(file) {
   const window = { scrollTo: () => {} };
   const navigator = { clipboard: { writeText: () => {} } };
   // eslint-disable-next-line no-new-func
-  new Function("document", "window", "navigator", "alert", m[1])(
-    document, window, navigator, (msg) => alerts.push(String(msg))
+  new Function("document", "window", "navigator", "alert", "sessionStorage", m[1] +
+    "\nwindow.__hooks = { longestRun: longestRun, jaccard: jaccard };")(
+    document, window, navigator, (msg) => alerts.push(String(msg)), storage || null
   );
-  return { html, els, alerts };
+  return { html, els, alerts, hooks: window.__hooks };
 }
 
 const ENGINE_WHY0 = "Because the hot reservoir is at 800 K, so most of the heat can become work.";
@@ -81,8 +82,8 @@ const ENGINE_SURVIVED = "The hot reservoir still matters: raising its temperatur
 const ENGINE_NEWPRED = "If I raise the hot reservoir to 900 K, the ceiling becomes one minus 300 over 900.";
 const ENGINE_FALSIFY = "An engine with these reservoirs that returned more than 0.625 of the heat as work.";
 
-function engineRun(file, spec) {
-  const { els, alerts } = loadScreen(file || "reconstruction.html");
+function engineRun(file, spec, storage) {
+  const { els, alerts } = loadScreen(file || "reconstruction.html", storage);
   els.pred.value = spec.pred;
   els.why0.value = spec.why0 || ENGINE_WHY0;
   els.commit.onclick();
@@ -237,6 +238,48 @@ function diamondRun(spec) {
 {
   const r = diamondRun({ pred: "graphite" });
   has(r.result, "CONTESTED", "diamond: Fact 3 carries the CONTESTED status");
+}
+
+// ---- N9: a refresh restores the session, and copying clears the draft ----------------
+function fakeStorage() {
+  const m = new Map();
+  return {
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => m.set(k, String(v)),
+    removeItem: (k) => m.delete(k),
+    size: () => m.size
+  };
+}
+{
+  const store = fakeStorage();
+  const r1 = engineRun(null, { pred: "0.75", assume: "one-reservoir" }, store);
+  ok(store.size() === 1, "draft: a completed step saves one draft");
+  const r2 = loadScreen("reconstruction.html", store);
+  ok(r2.els.why1.value === ENGINE_WHY1, "draft: the revised answer is restored");
+  ok(r2.els.diag.value === r1.els.diag.value, "draft: the diagnosis is restored");
+  ok(!r2.els.s4.classList.contains("locked"), "draft: unlocked steps are restored");
+  ok(r2.els.pred.disabled === true, "draft: a committed prediction stays disabled");
+  has(r2.els.draftNote.textContent, "Restored", "draft: the restore is stated to the learner");
+  r2.els.copy.onclick();
+  ok(store.size() === 0, "draft: copying the record clears the saved session");
+  has(r2.els.draftNote.textContent, "cleared", "draft: the clear is stated to the learner");
+}
+
+// ---- N10: the copied-run search is bounded and still correct --------------------------
+{
+  const h = loadScreen("reconstruction.html").hooks;
+  const planted = "alpha beta gamma delta epsilon zeta eta theta iota kappa";
+  ok(h.longestRun("start " + planted + " end", "x " + planted + " y") === 10,
+    "run: finds a planted 10-word run");
+  const long = planted + " " + planted + " " + planted;
+  ok(h.longestRun(long, long) === 30, "run: a 30-word identical run reports 30 and stops early");
+  const p = Array.from({ length: 3000 }, (_, i) => "w" + (i % 700)).join(" ");
+  const q = Array.from({ length: 3000 }, (_, i) => "v" + (i % 700)).join(" ");
+  const t0 = Date.now();
+  const got = h.longestRun(p, q);
+  const ms = Date.now() - t0;
+  ok(got === 0, "run: unrelated 3000-word texts share no run");
+  ok(ms < 800, "run: 3000-word comparison under 800 ms — took " + ms + " ms");
 }
 
 // ---- Report --------------------------------------------------------------------------

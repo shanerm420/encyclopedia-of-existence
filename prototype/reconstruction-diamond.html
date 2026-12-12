@@ -38,6 +38,7 @@
 </head>
 <body>
 <main>
+  <p class="muted" id="draftNote" hidden></p>
   <h1>Two Forms of Carbon</h1>
   <div class="sub">Same six steps as the engine. A different kind of explanation.</div>
 
@@ -182,6 +183,37 @@ const unlock = (id) => { $(id).classList.remove("locked"); $(id).removeAttribute
 const NOTHING = /^(nothing|none|nothing survived|nothing at all|nothing was right|n\/a|na|not applicable)[.!]?$/i;
 const isNothing = (s) => NOTHING.test(String(s).trim());
 
+// N9: a refresh must not destroy the session. The draft lives in this tab only
+// (sessionStorage), is never sent anywhere, and is cleared when the record is copied.
+const DRAFT_KEY = "freebuff-draft:" + SCREEN_VERSION;
+function draftable() {
+  try { return typeof sessionStorage !== "undefined" && sessionStorage !== null; } catch (e) { return false; }
+}
+function saveDraft() {
+  if (!draftable() || !state.committedAt) return;
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+      v: SCREEN_VERSION,
+      savedAt: new Date().toISOString(),
+      state: state,
+      fields: { pred: $("pred").value, why0: $("why0").value, diag: $("diag").value,
+                why1: $("why1").value, missed: $("missed").value, survived: $("survived").value,
+                newPred: $("newPred").value, falsify: $("falsify").value },
+      html: { result: $("result").innerHTML, diagPrompt: $("diagPrompt").innerHTML,
+              diagVerdict: $("diagVerdict").innerHTML, reconPrompt: $("reconPrompt").innerHTML,
+              missedLabel: $("missedLabel").textContent },
+      unlocked: ["s1", "s2", "s3", "s4", "s5", "s6", "s7"].filter(function (id) {
+        return $(id) && !$(id).classList.contains("locked");
+      }),
+      disabled: $("pred").disabled
+    }));
+  } catch (e) { /* storage unavailable: the session still works, without a draft */ }
+}
+function clearDraft() {
+  if (!draftable()) return;
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+
 function fnv1a(s) {
   let h = 0x811c9dc5;
   for (let i = 0; i < s.length; i++) {
@@ -236,6 +268,7 @@ $("commit").onclick = () => {
     "and the conversion is not observed on a human timescale.</p>";
   $("diagPrompt").innerHTML = diagnosisPrompt(v);
   unlock("s2"); unlock("s3");
+  saveDraft();
   window.scrollTo({ top: $("s2").offsetTop - 20, behavior: "smooth" });
 };
 
@@ -279,6 +312,7 @@ $("toRecon").onclick = () => {
   }
   rebuildPrompt(state.route);
   unlock("s4");
+  saveDraft();
   window.scrollTo({ top: $("s4").offsetTop - 20, behavior: "smooth" });
 };
 
@@ -289,14 +323,26 @@ function jaccard(a, b) {
   let inter = 0; A.forEach(w => { if (B.has(w)) inter++; });
   return inter / (A.size + B.size - inter);
 }
+// A run of 25 words is already far past the 6-word threshold, so the search stops there.
+// Positions are indexed by word, so only matching starts are compared. This keeps a
+// 10,000-character paste under a second instead of comparing every pair of positions.
+const MAX_RUN = 25;
 function longestRun(a, b) {
   const A = words(a), B = words(b);
+  const at = new Map();
+  for (let j = 0; j < B.length; j++) {
+    if (!at.has(B[j])) at.set(B[j], []);
+    const list = at.get(B[j]);
+    if (list.length < 500) list.push(j);
+  }
   let best = 0;
   for (let i = 0; i < A.length; i++) {
-    for (let j = 0; j < B.length; j++) {
+    const js = at.get(A[i]);
+    if (!js) continue;
+    for (const j of js) {
       let k = 0;
       while (i + k < A.length && j + k < B.length && A[i + k] === B[j + k]) k++;
-      if (k > best) best = k;
+      if (k > best) { best = k; if (best >= MAX_RUN) return best; }
     }
   }
   return best;
@@ -314,6 +360,7 @@ $("toPred").onclick = () => {
     alert("Name what was right and still is, or write \"nothing survived\"."); return;
   }
   unlock("s5");
+  saveDraft();
   window.scrollTo({ top: $("s5").offsetTop - 20, behavior: "smooth" });
 };
 
@@ -321,6 +368,7 @@ $("toFalsify").onclick = () => {
   state.newPred = $("newPred").value.trim();
   if (state.newPred.length < 15) { alert("That prediction needs to be specific enough to test."); return; }
   unlock("s6");
+  saveDraft();
   window.scrollTo({ top: $("s6").offsetTop - 20, behavior: "smooth" });
 };
 
@@ -392,13 +440,40 @@ $("finish").onclick = () => {
     "The checks are mechanical. They cannot tell whether the new explanation is good. " +
     "A marker reads the two explanations together, and no model is scored against an answer key.";
   unlock("s7");
+  saveDraft();
   window.scrollTo({ top: $("s7").offsetTop - 20, behavior: "smooth" });
 };
 
 $("copy").onclick = () => {
   navigator.clipboard.writeText($("record").textContent);
   $("copy").textContent = "Copied";
+  clearDraft();
+  const n = $("draftNote");
+  if (n) { n.hidden = false; n.textContent = "Saved session cleared."; }
 };
+
+// Restore a draft after a refresh, then say so. No data leaves this tab.
+(function restoreDraft() {
+  if (!draftable()) return;
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { return; }
+  if (!d || d.v !== SCREEN_VERSION) return;
+  Object.assign(state, d.state || {});
+  Object.keys(d.fields || {}).forEach(function (id) { if ($(id)) $(id).value = d.fields[id]; });
+  Object.keys(d.html || {}).forEach(function (id) {
+    if (!$(id)) return;
+    if (id === "missedLabel") $(id).textContent = d.html[id]; else $(id).innerHTML = d.html[id];
+  });
+  (d.unlocked || []).forEach(function (id) { if ($(id)) unlock(id); });
+  if (d.disabled) { ["pred", "why0", "commit"].forEach(function (id) { $(id).disabled = true; }); }
+  const n = $("draftNote");
+  if (n) {
+    n.hidden = false;
+    n.textContent = "Restored the session saved in this tab at " + d.savedAt +
+      ". It was never sent anywhere. Copy the record to clear it, or close the tab.";
+  }
+})();
+if (window && window.addEventListener) window.addEventListener("beforeunload", saveDraft);
 </script>
 </body>
 </html>
