@@ -9,7 +9,7 @@
 | Formulation | Relay, with Atlas's argument and tests. |
 | Date | 12 December 2026. |
 | Companion records | `framework/integrated-architecture.md` §7.8; `framework/genie-model.md`; `research/na-01-structural-model.md`. |
-| Revision | 1. |
+| Revision | 2. Presentation fix: the cell identifier in §5 contained an unescaped vertical bar, which split its table row. No wording changed. |
 
 ## 1. The proposition
 
@@ -67,7 +67,7 @@
 
 | Existing element | Its relation form | Status |
 | --- | --- | --- |
-| **The 42 intersections** | A cell `MX-42[FP-0n|FD-0n]` **is** a relation between one element of each axis | The matrix already uses the rule; the cell is the unit |
+| **The 42 intersections** | A cell `MX-42[FP-0n\|FD-0n]` **is** a relation between one element of each axis | The matrix already uses the rule; the cell is the unit |
 | **The Genie Model** | A relation between a person's intention and a system's execution | The model is the rule applied to collaboration |
 | **Agent and environment** | An agent maintains its organisation while acting in a larger organisation | The rule applied to emergence |
 | **The four transformations** | Transformance, Transformation, Transcendence and Transalignment each describe a change **between** states | Each is already a relation-shaped description |
@@ -127,4 +127,5 @@ The fourth clause — "what it can become" — is not in the relation. It is pot
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | First record: the two-clause proposition, the three terms, the argument not made, the costs, six existing connections, the four-clause problem, five failure tests, and five open questions. |
+| 1 | `00bf262` | 12 December 2026 | First record: the two-clause proposition, the three terms, the argument not made, the costs, six existing connections, the four-clause problem, five failure tests, and five open questions. |
+| 2 | this commit | 12 December 2026 | Presentation fix only: the cell identifier in §5 carried an unescaped vertical bar and split its row. The bar is now escaped. No wording changed. |
