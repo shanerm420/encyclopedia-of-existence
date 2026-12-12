@@ -13,8 +13,17 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Published editions | None |
 | Public website | None |
 | Chapters written | None |
-| Framework records | 2: `framework/unintentional-consequences.md` and `framework/thirteenth-principality.md` |
-| Principalities defined | 0 of 13 |
+| Framework records | 4: `F-001` `framework/unintentional-consequences.md`, `F-002` `framework/thirteenth-principality.md`, `F-003` `framework/information-as-transformation.md`, `F-004` `framework/life-as-exploration.md` |
+| Registry and rules | `framework/registry.md`, `framework/record-statuses.md` |
+| Principalities with a definition recorded here | 0 of 13. Project history is not measured here. |
+
+## Three records, kept apart
+
+1. **Project history** — everything developed in the collaboration. Freebuff cannot see it, so it is reported as unknown, never as zero.
+2. **Repository history** — what is committed here.
+3. **Publication status** — what Shane Marshall has approved for release. Nothing is approved.
+
+An empty folder is not an empty idea. `framework/record-statuses.md` holds the rules.
 
 ## Purpose
 
@@ -27,7 +36,7 @@ The framework is built by Shane Marshall with ChatGPT, Claude, DeepSeek (includi
 ```text
 README.md  CAPABILITIES.md  CONTRIBUTING.md
 
-framework/               cross-cutting concepts, not chapters
+framework/               cross-cutting concepts and the registry
 
 content/                 one file per chapter, in one subject folder:
   foundations            principalities          mathematics
@@ -63,7 +72,7 @@ website/                 the site that presents content/ to readers
 
 Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an empty folder, so that file holds the place. Delete it when the folder gets its first real file.
 
-`content/`, `assets/`, `publications/`, `sources/`, `glossary/`, `research/` and `website/` are empty. **No chapter, outline or placeholder text exists.** That is deliberate. The 13 subject folders stay empty until their ideas agree with one another.
+`content/`, `assets/`, `publications/`, `sources/`, `glossary/` and `website/` are empty. **No chapter, outline or placeholder text exists.** That is deliberate. The 13 subject folders stay empty until their ideas agree with one another.
 
 ## The main rules, in short
 
@@ -90,4 +99,4 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 2. The project name as it will appear on the cover and the site address.
 3. The chapter order, and the definition of "approved" for a finished chapter.
 4. When the repository becomes public, and what the first dated edition contains.
-5. **The architecture itself.** The framework records name the thirteen principalities, the four transformations, the six foundational processes, the seven foundational dimensions, the 42-intersection matrix, Generative and Recursive Arithmetic, the filter and the observer, the blanket effect, and the educational universe. Only the first has a folder. None is described yet, so no cross-reference can be written without inventing it.
+5. **The architecture itself.** The framework records name the thirteen principalities, the four transformations, the six foundational processes, the seven foundational dimensions, the 42-intersection matrix, Generative and Recursive Arithmetic, the filter and the observer, the blanket effect, and the educational universe. Only the first has a folder. None is described here, so no cross-reference can be written without inventing it.
