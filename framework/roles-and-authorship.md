@@ -39,13 +39,13 @@ How it applies:
 
 Where the split is not known, the record says `uncertain`. It does not guess, and it does not assign a contribution to a system because that system is convenient.
 
-## The architecture and its one reference
+## The reference, and its name
 
-Standing decision: the architecture will be described in **one authoritative reference**, not in many disconnected documents. The numerical architecture, the geometry, the principalities, the dimensions, the processes and the transformations will connect through that one reference.
+The architecture will be described in **one authoritative reference**, not in many disconnected documents. The numerical architecture, the geometry, the principalities, the dimensions, the processes and the transformations will connect through that one reference.
 
-No such reference exists yet. `framework/foundational-numbers.md` is a holding record, not the reference. `framework/registry.md` holds identifiers, not descriptions.
+The reference is named **The Master Architecture of Existence**. It is the central structural reference for the Encyclopedia. It is not another independent philosophical chapter.
 
-Shane Marshall leads the mapping. Freebuff implements it, and verifies that the implementation matches the instruction.
+No such reference exists yet. `framework/foundational-numbers.md` is a holding record, not the reference. `framework/registry.md` holds identifiers, not descriptions. `framework/roles-and-authorship.md` is this file, and it holds the rules, not the architecture.
 
 The relationships he has stated, recorded as stated and not as explanation:
 
@@ -56,6 +56,20 @@ The relationships he has stated, recorded as stated and not as explanation:
 ```
 
 The arithmetic is recorded. Its meaning in the framework is not. Naming a number is not defining it, and computing a product is not discovering a relationship.
+
+## Structures that must not be confused
+
+Five structures are named, and they are related but **not interchangeable**. No record may use one in place of another:
+
+| Structure | Count |
+| --- | --- |
+| Foundational processes | 6 |
+| Foundational dimensions | 7 |
+| Principalities | 13 |
+| Transformations | 4 |
+| Intersections | 42 |
+
+The Thirteenth Principality is **mapped across the whole system**. It is not a thirteenth item placed at the end of a list.
 
 ## The principle that governs the reference
 
@@ -69,7 +83,20 @@ What this asks of any reference before it is accepted:
 2. **To itself.** The reference must say where it sits in what it describes. An architecture that cannot place its own description inside itself has not explained itself.
 3. **Recursively.** The second requirement applies to requirement 2. If the reference claims self-explanation, the claim is itself part of the structure, and must be placed.
 
-Requirements 2 and 3 are hard. They are recorded here so that a later reader can check the reference against them, not to settle them now.
+## Decisions on the reference, 12 December 2026
+
+| Question | Decision |
+| --- | --- |
+| What is it called? | **The Master Architecture of Existence**, the central structural reference of the Encyclopedia. |
+| Do the six numbers get registry identifiers? | **Yes, eventually, and as one connected numerical architecture.** Their individual relationships are preserved. They are not six unrelated principles, and no six separate philosophical meanings are assigned before they are mapped. |
+| Where do the principalities' relationships live? | **The reference holds the overall relationship map.** Individual chapters explain, investigate and demonstrate those relationships in depth. One authoritative architecture, and no duplicated explanation in every chapter. |
+| How does the reference explain its relationship to itself? | **Both.** It contains an internal explanation of its own position in the framework, and an explicit self-reference showing that the architecture is itself subject to observation, evaluation, verification and correction. This is a recursive requirement, not a philosophical footnote. |
+
+## What is not decided yet
+
+1. The file name and the place of the reference inside this repository.
+2. Whether each of the six numbers takes its own identifier, one identifier for the connected architecture, or both.
+3. **The map itself.** How the six numbers, the processes, the dimensions, the principalities, the transformations and the intersections connect. Shane Marshall leads this work with ChatGPT, outside the repository, and sends it as one instruction.
 
 ## Development protocol
 
@@ -83,20 +110,16 @@ Requirements 2 and 3 are hard. They are recorded here so that a later reader can
 Decisions in force on 12 December 2026:
 
 1. **Pull request #1 stays open and unmerged.** The development branch `framework/unintentional-consequences` is the working record. The architecture is checked before anything reaches `main`.
-2. **One authoritative reference**, as above.
+2. **One reference, named.** The Master Architecture of Existence.
 3. **Shane Marshall leads the mapping.** Freebuff does not guess it.
+4. **No implementation task is open.** The project is moving from collecting concepts to connecting the system. Freebuff waits for the instruction.
 
 ## What Freebuff will not do
 
 - Invent, extend or complete the architecture.
+- Treat the six processes, seven dimensions, thirteen principalities, four transformations and forty-two intersections as one structure, or as interchangeable.
+- Place the Thirteenth Principality at the end of a list as if it were the thirteenth of thirteen equals.
 - Rank one AI collaborator above another, or record a contribution that way.
 - Reassign authorship to make a record simpler.
 - Merge, publish, licence or make public anything without explicit approval.
 - Rewrite history. A correction is appended, in `framework/corrections.md`, and the earlier text stays readable.
-
-## Open questions for the architect
-
-1. What is the reference called, and where does it live? `framework/architecture-reference.md` is a suggestion, not a decision.
-2. Do the six numbers take identifiers in `framework/registry.md`, or stay outside the identifier scheme?
-3. Do the principalities' own relationships belong in the one reference, or in the chapter folders that will cite it?
-4. Does requirement 2 above mean the reference must contain a statement about itself in its own vocabulary, or a note about the document beside the structure?
