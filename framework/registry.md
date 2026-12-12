@@ -4,7 +4,7 @@ One table of the concepts this project actually holds. Its job is to keep the **
 
 This registry does not define anything. A definition lives in its own record. The registry cites it.
 
-**These statuses measure one record only: repository history.** They are not a measure of the project, and they are not a measure of publication. See `framework/record-statuses.md`.
+**These statuses measure one record only: repository history.** They are not a measure of the project, and they are not a measure of publication. See `framework/record-statuses.md`. Corrections to earlier claims are in `framework/corrections.md`.
 
 ## How to read this file
 
@@ -35,6 +35,7 @@ This registry does not define anything. A definition lives in its own record. Th
 | `F-001` | The Principle of Unintentional Consequences | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall | Shane Marshall for the principle and the categories; Freebuff for the file structure and the table headings | 12 Dec 2026 | `framework/unintentional-consequences.md` (v1, blob `6974bbe9`) |
 | `F-002` | The Thirteenth Principality as the integrating and recursive-correction relationship | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall, whose stated position is "both, at two levels" | Shane Marshall for the position; ChatGPT for the wording of the first clarification and of the revision 2 clarification, as relayed in his instructions | 12 Dec 2026, revised same day | `framework/thirteenth-principality.md` (v2) |
 | `F-003` | Information as an agent of transformation. Shane Marshall's own term is "spells". | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the observation and the term | Shane Marshall for the quoted sentences; AI collaborators for the formal title; Freebuff for the record's structure | 12 Dec 2026 | `framework/information-as-transformation.md` (v1) |
+| `F-004` | Life as the medium of exploration and self-directed improvement. Title attribution uncertain. | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the principle, the observation, the analogy, the purpose proposition, the seven steps and the cycle | Shane Marshall for the quoted parts; ChatGPT for the wording that carried them; Freebuff for the record's structure, the scientific qualification, the cross-reference marks and the open questions. Split recorded part by part in the file. | 12 Dec 2026, revised same day | `framework/life-as-exploration.md` (v2, blob `ee0cd409`) |
 
 ### Components recorded inside F-001
 
@@ -62,6 +63,15 @@ Not separate identifiers. They are named in that file, and they are not yet defi
 - The ten relationships to investigate.
 - The cross-reference proposals, none of them written into a chapter.
 - Five open questions for the author.
+
+### Components recorded inside F-004
+
+- The metaphysical interpretation: life as a medium of exploration between a proposed spiritual realm and the physical universe. Marked as metaphysical in the file.
+- The electromagnetic comparison, and the creator-and-technology analogy in his words.
+- The physical distinction, which is Freebuff's analysis and is provisional for want of a source.
+- The purpose proposition, the seven steps and the twelve-step cycle.
+- Eighteen cross-reference proposals, each marked.
+- Five open questions raised by Freebuff.
 
 ## Principalities
 
@@ -94,11 +104,15 @@ Each is named in a committed record. None has a definition here. Each holds an i
 
 `QL-01` is new in revision 2. It was named in the instruction that became `F-003`. It has a name and nothing else, and Freebuff has not been told that a definition exists.
 
+## Foundational numbers and geometry
+
+Not registered as concepts, and given no identifiers. The six numbers, the three stated identities and the geometry list are held in `framework/foundational-numbers.md` as project material, with no interpretation and no documentation structure. Giving them identifiers is the architect's decision, not this registry's.
+
 ## Rules this registry keeps
 
 1. **An identifier is never reused and never renumbered.** A withdrawn concept keeps its identifier and gets the status `WITHDRAWN`, with the reason and the date.
 2. **Original wording is kept.** A revision adds a row or a new revision block. It never silently overwrites earlier wording, and the earlier commit stays readable.
-3. **A machine's wording is labelled as a machine's wording.** In `F-002`, the position is Shane Marshall's; the sentences are ChatGPT's. In `F-003`, the quoted observation is his; the title is theirs.
+3. **A machine's wording is labelled as a machine's wording.** In `F-002`, the position is Shane Marshall's; the sentences are ChatGPT's. In `F-003`, the quoted observation is his; the title is theirs. In `F-004`, the split is recorded part by part.
 4. **A name is not a definition, and an empty folder is not an empty project.** `UNKNOWN` is not `NAME ONLY`.
 5. **External knowledge is marked, and its source is named separately** from this project's interpretation or application of it.
 6. **Nothing is cross-referenced yet.** No chapter cites an identifier, because no chapter exists. The cross-reference index starts empty.
@@ -112,11 +126,13 @@ Recorded openly, so that a later reader can see the gaps rather than assume a co
 | Gap | What is unknown |
 | --- | --- |
 | Authorship split in `F-002` | Which sentences are Shane Marshall's own and which are ChatGPT's paraphrase. The position is his; the wording arrived through an assistant. |
+| The title of `F-004` | Whether "life as the medium of exploration and self-directed improvement" is his phrase or an assistant's summary. |
 | The Alexa observation | The location, the date, the devices and the configuration are not recorded. Whether the incident was reproduced is unknown. Nothing about the cause is verified. |
 | The Moneybagg Yo example | The track, the date, the place and the people are not recorded. Only that a friend played a song and another person danced. |
 | The source of the ten consequence cases and the ten revision 2 cases | Whether the lists are Shane Marshall's own, or a synthesis produced with an assistant and then adopted. |
 | The naming of `P-01` to `P-12` | Whether the first twelve have names already, held outside the repository. |
 | The origin of the architecture terms | Whether the thirteen principalities, four transformations, six processes, seven dimensions and 42 cells were named by Shane Marshall alone, or with an assistant. |
+| The numbers 91 and 365 | They were absent from the repository until revision 3 of this registry. Where they came from, and when they entered the project, is not recorded. |
 | The earlier conversations | No index of project history exists in this repository. Freebuff cannot see it and cannot date it. |
 | Whether "spells" predates this conversation | The term may have been used earlier in the project. Not recorded either way. |
 | `F-001` wording | Which parts of the file are his words and which are Freebuff's framing. The principle, categories, distinctions and example are his; the section order and the table headings are Freebuff's. |
@@ -126,4 +142,5 @@ Recorded openly, so that a later reader can see the gaps rather than assume a co
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | `656a222` | 12 December 2026 | First registry: 2 framework concepts, 13 principality identifiers, 10 architecture identifiers, the status values, the rules, and the provenance gaps. |
-| 2 | this commit | 12 December 2026 | Adds `F-003` and `QL-01`. Adds the statuses `NOT YET TRANSFERRED` and `UNKNOWN`, and narrows `NAME ONLY`. Changes the twelve principalities and ten architecture elements from `NAME ONLY` to `UNKNOWN — PROJECT HISTORY NOT YET SUPPLIED`, because absence here does not establish absence from the project. Adds three provenance gaps and rule 8. |
+| 2 | `db1b7b9` | 12 December 2026 | Adds `F-003` and `QL-01`. Adds the statuses `NOT YET TRANSFERRED` and `UNKNOWN`, and narrows `NAME ONLY`. Changes the twelve principalities and ten architecture elements from `NAME ONLY` to `UNKNOWN — PROJECT HISTORY NOT YET SUPPLIED`. |
+| 3 | this commit | 12 December 2026 | Adds `F-004` with its part-by-part provenance, and its components. Adds the section for the foundational numbers, which are held without identifiers. Adds the `F-004` title and the 91/365 gaps to the provenance table. Corrects the earlier omission of `F-004` from this registry. |
