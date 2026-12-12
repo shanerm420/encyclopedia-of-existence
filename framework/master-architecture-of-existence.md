@@ -6,7 +6,7 @@
 | Status | `STRUCTURE ONLY — CONTENT AWAITING DEVELOPMENT`. Every section is a place to work, not a result. |
 | Structure requested by | Shane Marshall, 12 December 2026. |
 | File text | Freebuff. |
-| Revision | 1. Structure only. No conceptual content. |
+| Revision | 2. Structure only. Revision 1 had three linking defects; see §16. |
 | Defines | **Nothing.** This file contains no definition, name, equation, cell, or symbolic meaning that was not already in another record. |
 | Source of every statement | The record cited in each section. Where no record exists, the section says `AWAITING` and stops. |
 
@@ -27,9 +27,12 @@ Each section carries four things:
 | **INFERRED** | A structural inference. It may be wrong, and it is not his principle. |
 | **MATHEMATICAL** | An arithmetic fact. Checkable. |
 | **METAPHYSICAL** | A proposition about what is not established. Marked, never asserted as fact. |
+| **WORKING HYPOTHESIS** | A provisional assignment, used to make progress, and not a recovered definition. Used in §3, §4 and §5. |
 | **UNRESOLVED** | No source, or a source not yet recovered. |
 
-**A rule that governs the whole file:** the order of the sections is a filing order. It is not a sequence of the architecture, and it does not place any element before or after another. The Thirteenth Principality sits at §9 for reading convenience only; it cross-cuts §4 to §8, and every one of those sections must point to it.
+**Keys used in the citations.** `F1` to `F4` are the four framework records; `N1` `framework/foundational-numbers.md`; `R1` `framework/registry.md`; `R2` `framework/record-statuses.md`; `R3` `framework/roles-and-authorship.md`; `C1` `framework/corrections.md`; `W1` `framework/architecture-working-map.md`; `I1` `framework/master-architecture-source-inventory.md`; `Q1` `research/hypotheses/consequence-questions.md`; `RM` `README.md`. Revision 1 used these keys without defining them.
+
+**A rule that governs the whole file:** the order of the sections is a filing order. It is not a sequence of the architecture, and it does not place any element before or after another. The Thirteenth Principality sits at §9 for reading convenience only; it cross-cuts §3 to §8, and every one of those sections points to it.
 
 ---
 
@@ -43,11 +46,13 @@ Each section carries four things:
 
 **Rule for filling.** This section may not state a definition of any element. It states where the architecture lives and what it is for.
 
+*Cross-cutting requirement: the Thirteenth Principality must be examined here. See §9.*
+
 ---
 
 ## 2. Classification and provenance rules
 
-**Held.** Five classes, as above. Attribution names three things separately: who originated an idea, who formulated its wording, and who wrote the file (R3 §Attribution has three parts). A name is not a definition. An absence from the repository is not an absence from the project (R2 §Rules).
+**Held.** Five classes, as above, plus the working hypothesis used in the structural sections. Attribution names three things separately: who originated an idea, who formulated its wording, and who wrote the file (R3 §Attribution has three parts). A name is not a definition. An absence from the repository is not an absence from the project (R2 §Rules).
 
 **Source records.** `framework/roles-and-authorship.md`; `framework/record-statuses.md`; `framework/foundational-numbers.md` §Distinctions that must be preserved; `framework/corrections.md`.
 
@@ -59,7 +64,7 @@ Each section carries four things:
 
 ## 3. Foundational numerical architecture: `NA-01`
 
-**Held.** Six numbers, as the architect states them (N1 §The numbers). Three identities, all **MATHEMATICAL**: 6 x 7 = 42; 7 x 13 = 91; 91 x 4 + 1 = 365. A fourth relation is **ORIGINATED**: 6 + 7 = 13, six and seven culminating in thirteen (W1 §1). One parent identifier, `NA-01`, and no subordinates (R1 §The numerical architecture).
+**Held.** Six numbers, as the architect states them (N1 §The numbers). Three identities, all **MATHEMATICAL**: 6 x 7 = 42; 7 x 13 = 91; 91 x 4 + 1 = 365. A fourth relation is **ORIGINATED**: 6 + 7 = 13, six and seven culminating in thirteen (W1 §1). One parent identifier, `NA-01`. No subordinate identifier exists today; the registry allows them to be considered later (R1 §The numerical architecture).
 
 | Number | As stated | Class |
 | --- | --- | --- |
@@ -76,6 +81,8 @@ Each section carries four things:
 
 **Rule for filling.** Naming a number is not defining it. Computing a product is not discovering a relationship.
 
+*Cross-cutting requirement: the Thirteenth Principality must be examined here. See §9.*
+
 ---
 
 ## 4. Six foundational processes
@@ -87,6 +94,8 @@ Each section carries four things:
 **Awaiting.** **AWAITING CONCEPTUAL DEVELOPMENT.** One name and one statement for each of the six. Until they exist, this section has no content, and no row of the matrix in §8 can be labelled.
 
 **Rule for filling.** No process is named here by inference, by symmetry, or by analogy with another structure.
+
+*Cross-cutting requirement: the Thirteenth Principality must be examined here. See §9.*
 
 ---
 
@@ -100,6 +109,8 @@ Each section carries four things:
 
 **Rule for filling.** A dimension is not a process under another name. If two proposed dimensions differ only in wording, they are recorded as one unresolved item, not two.
 
+*Cross-cutting requirement: the Thirteenth Principality must be examined here. See §9.*
+
 ---
 
 ## 6. Thirteen principalities
@@ -111,6 +122,8 @@ Each section carries four things:
 **Awaiting.** **AWAITING CONCEPTUAL DEVELOPMENT.** The names and one statement for `P-01` to `P-12`. The definition of what a principality is. Neither exists in any record.
 
 **Rule for filling.** The first twelve are not filled by inference from the Thirteenth. Their absence is recorded as absence, not as a gap to be closed by a plausible name.
+
+*Cross-cutting requirement: the Thirteenth Principality must be examined here. See §9.*
 
 ---
 
@@ -133,6 +146,8 @@ That they form a connected sequence, repeatable across the other structures, is 
 
 **Rule for filling.** The order of the table is the order the architect wrote. It is not a claim about sequence.
 
+*Cross-cutting requirement: the Thirteenth Principality must be examined here. See §9.*
+
 ---
 
 ## 8. Forty-two intersections
@@ -147,6 +162,8 @@ A cell will be written `MX-42[FP-0n|FD-0n]`. **No cell exists.** No row has a la
 
 **Rule for filling.** A cell is a location, not a law. No cell may carry a finding, a proportion, or a symbolic meaning until the architect states what a cell is for.
 
+*Cross-cutting requirement: the Thirteenth Principality must be examined here. See §9.*
+
 ---
 
 ## 9. The Thirteenth Principality as a cross-cutting relationship
@@ -155,7 +172,7 @@ A cell will be written `MX-42[FP-0n|FD-0n]`. **No cell exists.** No row has a la
 
 **Source records.** `framework/thirteenth-principality.md`; `framework/architecture-working-map.md` §4; `framework/unintentional-consequences.md` §The Thirteenth Principality question; `framework/registry.md`.
 
-**Awaiting.** Its final definition. The mechanism by which it acts across the other structures. How it appears in each of §4 to §8 — one written answer per section.
+**Awaiting.** Its final definition. The mechanism by which it acts across the other structures. How it appears in each of §3 to §8 — one written answer per section.
 
 **Rule for filling.** It is not the principle of unintended consequences, and it is not the thirteenth of thirteen equals (F2 §The distinction that must not be lost; R3).
 
@@ -264,7 +281,8 @@ A cell will be written `MX-42[FP-0n|FD-0n]`. **No cell exists.** No row has a la
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | Structural scaffold only: sixteen sections, each with what is held, its sources, what is awaiting, and a rule for filling. No definition, name, equation, cell or symbol was added. |
+| 1 | `8faef64` | 12 December 2026 | Structural scaffold only: sixteen sections, each with what is held, its sources, what is awaiting, and a rule for filling. No definition, name, equation, cell or symbol was added. |
+| 2 | this commit | 12 December 2026 | Audit corrections, linking only: the citation keys are now defined, `WORKING HYPOTHESIS` is added to the class table because §3 to §5 already used it, §3 to §8 now point to §9 as the file said they must, and the `NA-01` subordinate wording now matches the registry. No conceptual content was added. |
 
 ---
 
@@ -280,6 +298,6 @@ A cell will be written `MX-42[FP-0n|FD-0n]`. **No cell exists.** No row has a la
 ## Structural conflicts found while building this scaffold
 
 1. **"Sacred geometry" against "the geometric material".** The task names §12 "Sacred geometry". The repository's term is "the geometric material", and its four-class rule says symbolic meaning must not be dressed as mathematics. §12 keeps the required heading and states the difference. It does not adopt "sacred" as a defined term on its own authority.
-2. **Section order against cross-cutting status.** A numbered section puts the Thirteenth Principality at §9, after the structures it cross-cuts. The file states that the order is filing order only, and §4 to §8 each point to §9. Without that note, the scaffold would itself commit the error the architect warned against.
+2. **Section order against cross-cutting status.** A numbered section puts the Thirteenth Principality at §9, after the structures it cross-cuts. The file states that the order is filing order only, and §3 to §8 each point to §9. Without that note, the scaffold would itself commit the error the architect warned against.
 3. **Two sections with numbers but no structure.** §10 and §11 exist because the task requires them, and neither has a referent in any record. They are kept empty and say so.
 4. **`T-01` to `T-04`.** The registry holds the identifiers; the names exist; the pairing does not. §7 records the names and leaves the identifiers unassigned.
