@@ -5,6 +5,7 @@
 | Deliverable | F |
 | Evidence status | Specialists' reports; primary documents cited where the specialist opened them; verification per source in `10-source-ledger.md` |
 | Rule | Documented, inference and legend are separated in every section. A popular story is not a source. |
+| Revision | 2. Presentation fix: one table row carried a third cell in a two-column table. No wording changed. |
 
 ## 1. The earliest evidence, and one correction that matters
 
@@ -83,7 +84,7 @@ Whole-genome work supports a single domestication in East Asia around 12,000 yea
 | --- | --- |
 | The 2018 Farm Bill defined hemp as *Cannabis sativa* with not more than **0.3% delta-9 THC** on a dry weight basis, and removed it from the Controlled Substances Act | 7 U.S.C. §1639o |
 | A 2025 statute changes the measure to **total THC**, including THCA, effective 365 days after 12 November 2025 | P.L. 119-37 §781 |
-| US hemp is mostly a cannabinoid crop, not a fibre crop | 2025 value $739 million; floral hemp 89% of value, fibre 2% | USDA |
+| US hemp is mostly a cannabinoid crop, not a fibre crop | 2025 value $739 million; floral hemp 89% of value, fibre 2% (USDA) |
 
 **The genomic finding and the legal category disagree.** Ren et al. 2021 say the hemp/drug binary is not biologically sound. The law needs a number, so it uses one. That is a legitimate observation about law, not a criticism of the scientists.
 
@@ -112,4 +113,5 @@ Whole-genome work supports a single domestication in East Asia around 12,000 yea
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | First record: archaeology with the date correction, domestication, traditions with legends marked, Western medicine, prohibition with three corrections, legalisation to 2026, hemp, enforcement and stigma. |
+| 1 | `94d815e` | 12 December 2026 | First record: archaeology with the date correction, domestication, traditions with legends marked, Western medicine, prohibition with three corrections, legalisation to 2026, hemp, enforcement and stigma. |
+| 2 | this commit | 12 December 2026 | Presentation fix only: the hemp table's third row carried a third cell in a two-column table. The source note is now inside the detail cell. |
