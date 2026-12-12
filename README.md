@@ -16,6 +16,7 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Framework records | 4, in `framework/`: `F-001` `unintentional-consequences.md`, `F-002` `thirteenth-principality.md`, `F-003` `information-as-transformation.md`, `F-004` `life-as-exploration.md` |
 | Supporting framework files | `registry.md`, `record-statuses.md`, `corrections.md`, `foundational-numbers.md`, `roles-and-authorship.md` |
 | Principalities with a definition recorded here | 0 of 13. Project history is not measured here. |
+| Implementation tasks open | None. The architecture is developed with ChatGPT before any record is written. |
 
 ## Three roles, three histories
 
@@ -76,9 +77,13 @@ website/                 the site that presents content/ to readers
 
 `framework/` holds concepts that must be cross-referenced across the whole work. A framework record is not a chapter. It is kept so it cannot be lost, and it is cited by chapters rather than repeated inside them.
 
-`framework/foundational-numbers.md` holds the numbers 6, 7, 13, 42, 91 and 365, the three stated identities, and the geometry list. It is a holding record: no interpretation, and no identifier scheme. Their documentation structure is Shane Marshall's decision.
+## The Master Architecture of Existence
 
-The architecture will be described in **one authoritative reference**, not in many separate documents. That reference does not exist yet. Shane Marshall leads the mapping.
+The architecture will be described in **one authoritative reference**, named **The Master Architecture of Existence**. It is the central structural reference for the Encyclopedia, not another independent philosophical chapter. It holds the overall relationship map. Chapters explain, investigate and demonstrate those relationships in depth.
+
+That reference does not exist yet. Shane Marshall leads its mapping with ChatGPT, and sends it as one instruction. Until then, `framework/foundational-numbers.md` holds the six numbers, the three stated identities and the geometry list, with no interpretation and no identifier scheme.
+
+Five structures are named, and they are **not interchangeable**: six foundational processes, seven foundational dimensions, thirteen principalities, four transformations and forty-two intersections. The Thirteenth Principality is mapped across the whole system, and is not the last of thirteen equals.
 
 Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an empty folder, so that file holds the place. Delete it when the folder gets its first real file.
 
@@ -111,6 +116,6 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 2. The project name as it will appear on the cover and the site address.
 3. The chapter order, and the definition of "approved" for a finished chapter.
 4. When the repository becomes public, and what the first dated edition contains.
-5. **The architecture itself**, including the map from 6, 7, 13, 42, 91 and 365 to the four transformations, six processes, seven dimensions and thirteen principalities. Shane Marshall leads this mapping with ChatGPT. The records name these elements and do not describe them.
-6. The name and place of the one authoritative architecture reference.
-7. Whether each of the six numbers takes an identifier, and in which scheme.
+5. **The map itself**, including how the six numbers connect to the four transformations, six processes, seven dimensions and thirteen principalities. Shane Marshall leads this work with ChatGPT.
+6. The file name and the place of The Master Architecture of Existence inside this repository.
+7. Whether each of the six numbers takes its own identifier, one identifier for the connected numerical architecture, or both.
