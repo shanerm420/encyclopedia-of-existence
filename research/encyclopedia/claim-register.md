@@ -2,6 +2,7 @@
 
 | Field | Value |
 | --- | --- |
+| Schema | 1 |
 | Kind | Register. **One authoritative record per proposition** |
 | Status | `ACTIVE — BASELINE FROZEN` |
 | Origin | Shane Marshall's sprint order, 12 December 2026 |
