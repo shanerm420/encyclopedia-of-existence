@@ -3,12 +3,12 @@
 | Field | Value |
 | --- | --- |
 | Kind | Decision record. It separates what is settled from what is not. **It decides nothing itself.** |
-| Status | `PROVISIONAL — UNDER DEVELOPMENT`. Current at revision 3 of the architecture and revision 3 of the cross-reference. |
+| Status | `PROVISIONAL — UNDER DEVELOPMENT`. Current at revision 4 of the architecture and revision 4 of the cross-reference. |
 | Owner of every open item | Shane Marshall. |
-| Companion records | `framework/integrated-architecture.md`; `framework/concept-cross-reference.md`; `framework/genie-model.md`; `framework/fractoid.md`; `framework/fulcrumoid.md`; `framework/universal-frequency.md`; `framework/registry.md`; `framework/corrections.md`. |
+| Companion records | `framework/integrated-architecture.md`; `framework/concept-cross-reference.md`; `framework/continuity-architecture.md`; `framework/anti-loop-protocol.md`; `framework/relation-as-unit.md`; `framework/problem-and-solution-quotation.md`; `framework/registry.md`; `framework/corrections.md`. |
 | Date | 12 December 2026. |
 | Rule | A recommendation in this file is a **collaborator proposal**. It carries no authority and it does not become a decision by being written here. |
-| Revision | 3. Adds the Genie Model entries, the role-refinement question, and the relayed-quotation gap. **Raises no status and closes no gap.** |
+| Revision | 4. Adds the continuity, anti-loop, relation and quotation entries, three new decisions, three new gaps and three proposals. **Raises no status and closes no gap.** |
 
 ## 0. The four categories
 
@@ -24,10 +24,10 @@
 | Kind | Meaning | Test | Example |
 | --- | --- | --- | --- |
 | **Absent here, held elsewhere** | Material exists outside this repository | The instruction says a definition exists | Fractoid, Fulcrumoid |
-| **Not yet recovered** | It may exist; nobody has found it | He states no verified definition is currently available | `P-01`–`P-12` |
-| **Not yet developed** | No definition exists anywhere | The instruction proposes a direction, not a content | Universal Frequency, the matrix cells |
-| **Relayed, not verified** | It reached the record through an intermediary | The sentence describes what someone said, not what he wrote | The six working names; the Genie quotation |
-| **Superseded** | It existed and was replaced | A later statement withdraws it | The withdrawn convergence claim of `NA-01` |
+| **Not yet recovered** | It may exist; nobody has found it | He states no verified definition is available | `P-01`–`P-12` |
+| **Not yet developed** | No definition exists anywhere | The instruction proposes a direction, not a content | Universal Frequency, the matrix cells, the criterion for improvement |
+| **Relayed, not verified** | It reached the record through an intermediary | The sentence describes what someone said | The six working names; two quotations |
+| **Superseded** | It existed and was replaced | A later statement withdraws it | The convergence claim of `NA-01` |
 
 ## 1. Category A: decisions already established
 
@@ -40,7 +40,7 @@
 | A-05 | The matrix is processes by dimensions | Correction C-07 | `corrections.md` | The two axes |
 | A-06 | A matrix cell is a location where two elements interact, not a law | His rule | `architecture-working-map.md` §3 | What a cell may never be |
 | A-07 | The Thirteenth is not the principle of unintended consequences | Two-level answer, with a collapse test | `thirteenth-principality.md` | The distinction, permanently |
-| A-08 | Unintentional consequences cross all thirteen principalities | His position | `F-002` level one; restated 12 Dec 2026 | The property's scope |
+| A-08 | Unintentional consequences cross all thirteen principalities | His position | `F-002` level one | The property's scope |
 | A-09 | Four transformation names, each with a one-line statement | Quoted | `architecture-working-map.md` §2 | The names |
 | A-10 | The transformation order: Transformance, Transformation, Transcendence, Transalignment | The originating phrase | Instruction of 12 Dec 2026 | That the order is his |
 | A-11 | The four transformations operate across the architecture and are not rows | His rule | Instruction of 12 Dec 2026 | The matrix's shape |
@@ -52,13 +52,19 @@
 | A-17 | The seven dimension names, called a working scaffold by him | His list | Instruction of 12 Dec 2026 | The names, not their definitions |
 | A-18 | The blanket effect is a proposed relational concept, not automatically the Thirteenth | His rule | Instruction of 12 Dec 2026 | One prohibited equation |
 | A-19 | Three histories stay separate; corrections are appended; attribution has three parts | Process rules | `record-statuses.md`; `roles-and-authorship.md`; `corrections.md` | Every future record |
-| A-20 | The six original process names are not to be invented, and a provisional list is not his list | His rule, restated 12 Dec 2026 | Instruction | What may be presented as his |
-| A-21 | **The genie analogy is his.** A conversational system receives a wish, interprets it and helps it happen; the experience feels like magic | Quoted observation, relayed | `genie-model.md` §1 | The analogy, and that it is his |
-| A-22 | **The genie does not own the wish.** Aspiration, values and final authority stay with the person | Stated in the briefing | `genie-model.md` §10 | The ownership rule |
-| A-23 | **No role is renamed.** The model refines what each role means | His rule | Instruction of 12 Dec 2026 | Names stay as they are |
-| A-24 | **The Genie Model is not a principality.** The count stays thirteen | His rule | Instruction of 12 Dec 2026 | One prohibited addition |
+| A-20 | The six original process names are not to be invented | His rule | Instruction | What may be presented as his |
+| A-21 | The genie analogy is his | Quoted observation, relayed | `genie-model.md` §1 | The analogy, and that it is his |
+| A-22 | The genie does not own the wish | Stated in the briefing | `genie-model.md` §10 | The ownership rule |
+| A-23 | No role is renamed | His rule | Instruction | Names stay |
+| A-24 | The Genie Model is not a principality | His rule | Instruction | One prohibited addition |
+| A-25 | **Three continuities must be kept: conceptual, operational, relational** | His requirement | `continuity-architecture.md` | What must survive between conversations |
+| A-26 | **Information flows in every direction; authority does not** | His rule | `continuity-architecture.md` §3 | Who approves |
+| A-27 | **The Thirteenth is the cycle breaker**: it recognises when integration stops producing progress | His requirement | `anti-loop-protocol.md`; architecture §3.6 | The function, not a mechanism |
+| A-28 | **Recursion, repetition and correction are different** | His distinction | `anti-loop-protocol.md` §1 | A test for whether a cycle is progress |
+| A-29 | **Describe by relation; formalise by element** | His working proposition | `relation-as-unit.md` | The unit of a chapter, not of the arithmetic |
+| A-30 | **The quotation is preserved exactly, including its grammar, and it is not a fifth principle** | His wording | `problem-and-solution-quotation.md` | The words, and their status |
 
-**What A-01 to A-24 do not settle:** any definition, any cell, any referent, any mechanism. The list is longer than the architecture, and that is the accurate picture.
+**What A-01 to A-30 do not settle:** any definition, any cell, any referent, any mechanism, any criterion. The list is longer than the architecture, and that is the accurate picture.
 
 ## 2. Category B: decisions awaiting Shane
 
@@ -66,16 +72,16 @@
 
 | # | Question | Options | What it blocks |
 | --- | --- | --- | --- |
-| **D-01** | What are the six foundational processes? | (a) his original six; (b) a deliberate adoption of the collaborator's six working names; (c) a new set | All 42 cells, and process-based education |
-| **D-02** | What is one matrix cell for, beyond "a relationship to investigate"? | (a) one sentence per cell; (b) a relation type; (c) a question | Whether the matrix can be built |
+| **D-01** | What are the six foundational processes? | (a) his original six; (b) the collaborator's six working names; (c) a new set | All 42 cells, and process-based education |
+| **D-02** | What is one matrix cell for? | (a) one sentence; (b) a relation type; (c) a question | Whether the matrix can be built |
 | **D-03** | Are the seven dimension names final, and are the pairs complements? | (a) final; (b) scaffold; (c) complements; (d) independent | Column labels |
-| **D-19** | May the collaborator's six working names be used as a **placeholder row axis**, every cell empty and each row marked "working model"? | (a) yes, structure only; (b) no; (c) yes, and fill cells for the working model | Whether the grid's skeleton can be laid out |
+| **D-19** | May the six working names be a **placeholder row axis**, every cell empty? | (a) yes, structure only; (b) no; (c) yes, and fill cells | Whether the grid's skeleton can be laid out |
 
 ### 2.2 The numerical architecture
 
 | # | Question | Options | What it blocks |
 | --- | --- | --- | --- |
-| **D-04** | Do 91 and 365 name a structure? | (a) held arithmetic; (b) a structure he names; (c) a later stage | Two sections of the reference |
+| **D-04** | Do 91 and 365 name a structure? | (a) held arithmetic; (b) a structure he names; (c) later | Two sections of the reference |
 | **D-05** | What is the "additional unit" in `91 × 4 + 1`? | (a) the Thirteenth; (b) a remainder; (c) undecided | Whether 13 has two roles |
 | **D-06** | Which permission set is the architectural claim? | The five rows of the model's §7.2 | Whether the architecture may state a foundation |
 | **D-07** | Can a record's naming make a value an element? | (a) no; (b) yes, if he states it | The status of 91 and 365 |
@@ -93,12 +99,14 @@
 | # | Question | Options | What it blocks |
 | --- | --- | --- | --- |
 | **D-11** | Is the 1:12 reading part of the architecture, or beside it? | (a) part, at L6; (b) beside it; (c) not yet | Whether the Thirteenth has a rival reading |
-| **D-12** | In the 1:12 reading, is the thirteenth the whole, the source, or the relation? | Three named readings, none adopted | Any definition via 1 + 12 |
+| **D-12** | In the 1:12 reading, is the thirteenth the whole, the source, or the relation? | Three named readings | Any definition via 1 + 12 |
 | **D-13** | Are the four named movements the four transformations? | (a) no; (b) partly; (c) yes | Whether transalignment replaces a name |
-| **D-14** | Does the cultural case stay in the architecture? | (a) stays at L6; (b) moves; (c) dropped | The architecture's size |
-| **D-21** | **Does the Genie Model stay at L6 as a descriptive model, or move to a chapter?** | (a) stays; (b) a chapter; (c) a principle | Where the model is cited |
-| **D-22** | **Is the refinement of the three roles accepted, amended, or rejected?** | (a) accepted as worded; (b) amended; (c) rejected | Whether `roles-and-authorship.md` is revised |
-| **D-23** | **Does the borrowed-capability problem count as Transcendence?** | (a) yes; (b) no, it is not emergence; (c) a new category is needed | The model's weakest reading, and any educational claim about growth |
+| **D-14** | Does the cultural case stay in the architecture? | (a) stays; (b) moves; (c) dropped | The architecture's size |
+| **D-21** | Does the Genie Model stay at L6, become a chapter, or a principle? | (a) stays; (b) a chapter; (c) a principle | Where the model is cited |
+| **D-22** | Is the refinement of the three roles accepted, amended, or rejected? | (a) accepted; (b) amended; (c) rejected | Whether `roles-and-authorship.md` changes |
+| **D-23** | Does a borrowed capability count as Transcendence? | (a) yes; (b) no; (c) a new category | The model's weakest reading |
+| **D-25** | **Is the gloss of potentiality a definition?** "What may become possible under changed conditions" | (a) yes, it is the definition; (b) no, it is a gloss; (c) a different definition is coming | Whether `FD-05` has content, and whether relations can state "what it can become" |
+| **D-26** | **What is improvement, and who evaluates it?** | The seven candidate criteria and three evaluators in `problem-and-solution-quotation.md` | The quotation's whole operative content; `RA-01`'s drift test |
 
 ### 2.5 The educational layer
 
@@ -106,15 +114,16 @@
 | --- | --- | --- | --- |
 | **D-15** | How do the three abstraction tiers map to age? | Bands he chooses | Every lesson, story and game level |
 | **D-16** | Is the Game of Life one program or a family? | (a) one; (b) a family; (c) undecided | The software architecture |
-| **D-24** | **Is the genie a character in the Story, a mechanic in the Game, or both?** | (a) both; (b) Story only; (c) Game only | The two educational uses |
+| **D-24** | Is the genie a character in the Story, a mechanic in the Game, or both? | (a) both; (b) Story; (c) Game | The two educational uses |
 
 ### 2.6 The record structure
 
 | # | Question | Options | What it blocks |
 | --- | --- | --- | --- |
 | **D-17** | Does the integrated record supersede the master reference, or sit beside it? | (a) beside; (b) replace; (c) both | Which file a chapter cites |
-| **D-18** | Six classes or seven? | (a) six with two qualifiers; (b) seven; (c) a different six | Every classification |
-| **D-20** | Are `FRC-01`, `FLC-01`, `UFR-01` and `GEN-01` entered in the registry now? | (a) yes; (b) wait; (c) different identifiers | Findability through the registry |
+| **D-18** | Six classes or seven? | (a) six with qualifiers; (b) seven; (c) a different six | Every classification |
+| **D-20** | Are the proposed identifiers entered in the registry? `FRC-01`, `FLC-01`, `UFR-01`, `GEN-01`, `CONT-01`, `ALP-01`, `REL-01`, `PAS-01` | (a) yes; (b) wait; (c) different identifiers | Findability through the registry |
+| **D-27** | **Is a fourth participant state needed: `DIVERGED`, where two conversations hold incompatible versions?** | (a) yes; (b) no, `STALE` covers it; (c) a separate merge rule | Any protocol for reconciling two conversation threads |
 
 ## 3. Category C: missing material
 
@@ -122,22 +131,25 @@
 | --- | --- | --- | --- | --- |
 | **M-01** | `P-01` to `P-12` | Not yet recovered | No verified original definition available | Search of his project history |
 | **M-02** | The six processes | Relayed, and not yet recovered | No name recorded as his | His original six |
-| **M-03** | Fractoid | Absent here, held elsewhere | **Record created** | His provisional definition |
-| **M-04** | Fulcrumoid | Absent here, held elsewhere | **Record created** | Same |
-| **M-05** | Universal Frequency | Not yet developed | **Record created** | What it is a frequency of |
+| **M-03** | Fractoid | Absent here, held elsewhere | Record created | His provisional definition |
+| **M-04** | Fulcrumoid | Absent here, held elsewhere | Record created | Same |
+| **M-05** | Universal Frequency | Not yet developed | Record created | What it is a frequency of |
 | **M-06** | The blanket effect | Not yet recovered | Name only | His definition |
 | **M-07** | The filter and the observer | Not yet recovered | Names only | His definitions |
 | **M-08** | Language and Quantum Linguistics | Not yet developed | Name only | His definition |
 | **M-09** | The referents of 91 and 365 | Not yet recovered | No record names any | His statement |
-| **M-10** | Definitions of the twelve consequence categories and eleven distinctions | Absent here, held elsewhere | Named, not defined | His material |
+| **M-10** | The twelve consequence categories and eleven distinctions, as definitions | Absent here, held elsewhere | Named, not defined | His material |
 | **M-11** | The provenance of the ten cases and the nine-step chain | Uncertain origin | Unknown whether his or a synthesis | His recollection |
 | **M-12** | The title of `F-004` | Uncertain origin | May be his or an assistant's | His confirmation |
 | **M-13** | The relational descriptions of potentiality | Not yet developed | Three areas named | His definitions |
-| **M-14** | **The Genie quotation's transcript** | **Relayed, not verified** | The words arrived in a briefing, not from a recording or a direct message | His confirmation that the wording is his |
-| **M-15** | **The author of the six-pair mapping and the cycle** | Relayed, not verified | May be his, or a collaborator's framing | His statement |
-| **M-16** | **The genie's origin: who said it first, and when** | Relayed, not verified | The instruction says "his observation"; no date or setting is recorded | His recollection |
+| **M-14** | The Genie quotation's transcript | Relayed, not verified | No recording or direct message | His confirmation |
+| **M-15** | The author of the genie's six-pair mapping and cycle | Relayed, not verified | May be his or a collaborator's | His statement |
+| **M-16** | Where and when the genie observation was made | Relayed, not verified | No date or setting | His recollection |
+| **M-17** | **Where and when the problem-and-solution quotation was said** | Relayed, not verified | No date or setting | His recollection |
+| **M-18** | **The author of the eight anti-loop steps** | Relayed, not verified | The instruction presents them as his; no earlier record | His confirmation |
+| **M-19** | **The criterion for "better"** | **Not yet developed** | No criterion exists anywhere | D-26 |
 
-**M-14 to M-16 matter more than they look.** The project's rule is that a machine's sentence must not become a person's definition by being copied. A relayed quotation is one step away from that error, and it is marked at every level: record, architecture and index.
+**M-19 is the most consequential gap in this table.** Three records depend on it: the quotation, recursive arithmetic's drift test, and the educational rule against teaching repetition as progress.
 
 ## 4. Category D: collaborator proposals
 
@@ -145,7 +157,7 @@
 | --- | --- | --- | --- | --- |
 | **P-01** | Seven layers, as a reading order | Architecture §1 | Saying the layers are not layers | The spine diagram goes |
 | **P-02** | Six classes plus qualifiers, including the relayed qualifier | Architecture §0.1 | Ruling a different set | Every classification is re-read |
-| **P-03** | The eight functions of the Thirteenth | Architecture §3.2 | Naming a different list | Its scope narrows to F-002's five |
+| **P-03** | Nine functions of the Thirteenth | Architecture §3.2 | Naming a different list | Its scope narrows |
 | **P-04** | The matrix cell template with seven fields | Architecture §4.2 | Defining a cell differently | The matrix's build changes |
 | **P-05** | The five named pairs for the transformations | Architecture §5.2 | Re-marking any cell | Only the marks change |
 | **P-06** | Separation = edge removal; erasure = node removal | Architecture §8.3 | Rejecting the graph model | The question loses its clearest statement |
@@ -157,9 +169,13 @@
 | **P-12** | The integrated record sits beside the reference | §2.6 | Deciding otherwise | One citation rule changes |
 | **P-13** | The readiness index as the working plan | `concept-cross-reference.md` §7 | Choosing another order | Work proceeds differently |
 | **P-14** | The five kinds of absence | §0.1 | Merging the kinds | Recovery and development are confused |
-| **P-15** | **The Genie Model is an instance of `F-001` and `F-002`, not a fifth principle** | Architecture §6.5 | Promoting it to a principle | The count of principles changes from four |
-| **P-16** | **The genie is a relation, not an agent, and no system is named after it** | Architecture §6.5, `genie-model.md` §11.1 | Naming one system "the genie" | Authority would attach to a system, which the model forbids |
-| **P-17** | **The three role descriptions are refined without renaming** | Architecture §6.5, `genie-model.md` §11 | Amending or rejecting the wording | `roles-and-authorship.md` stays as it is |
+| **P-15** | The Genie Model is an instance, not a fifth principle | Architecture §6.5 | Promoting it | The count changes from four |
+| **P-16** | The genie is a relation, not an agent | Architecture §6.5 | Naming one system "the genie" | Authority attaches to a system |
+| **P-17** | The three role descriptions are refined without renaming | Architecture §6.5 | Amending or rejecting | `roles-and-authorship.md` stays |
+| **P-18** | **`CONT-01` is a protocol, not a storage system** | `continuity-architecture.md` §8 | Stating a storage need | A new mechanism would be designed |
+| **P-19** | **`REL-01` does not make relations fundamental** | `relation-as-unit.md` §3 | Making the stronger argument | The numerical layer would need re-founding |
+| **P-20** | **The anti-loop protocol binds every participant, including Shane** | `anti-loop-protocol.md` L4 | Exempting a participant | The protocol becomes a rule for machines only |
+| **P-21** | **No new summary file: the canonical views are the decisions record and the index** | `continuity-architecture.md` §6 | Asking for a separate status file | A competing summary would appear |
 
 ## 5. What can proceed now, and what genuinely cannot
 
@@ -169,15 +185,15 @@
 | --- | --- | --- | --- |
 | The numerical layer | Arithmetic only | Done and audited | — |
 | `F-001`, `F-003`, `F-004` | Their own scopes | Chapter plans that cite them | Atlas |
-| The Thirteenth's mechanism | Cannot define, may describe | A list of what a mechanism would explain | Atlas |
+| The Thirteenth | Cannot define, may describe | A list of what a cycle-breaking mechanism would explain | Atlas |
 | The four transformations | No order claim | One worked example in one setting | Atlas |
 | Observer, filter, potentiality | Formal roles only | One record per element, marked `AWAITING` | Atlas |
 | Unity and differentiation | No conclusion | A failing-case search | Atlas |
-| The cultural case | Provisional | Nothing further until sources are added | — |
-| **The Genie Model** | A descriptive model | It is written; the next step is a worked example of one wish failing at one step | Atlas |
-| **The role refinement** | Wording only, no rename | Done as a proposal; awaits D-22 | — |
+| The Genie Model | A descriptive model | A worked example of one wish failing at one step | Atlas |
+| **Continuity and anti-loop** | Protocols, not mechanisms | Apply to the next exchange, and record any catch | Atlas |
+| **Relation as unit** | A description rule | One chapter outline written as agent–environment relations | Atlas, after D-25 |
 | The educational structure | No age bands | A shared-spine specification for one concept | Atlas |
-| The matrix's skeleton | Placeholders only, if D-19 allows | The grid with rows marked "working model" | Atlas, after D-19 |
+| The matrix's skeleton | Placeholders, if D-19 allows | The grid with rows marked "working model" | Atlas, after D-19 |
 
 ### 5.2 Genuinely blocked
 
@@ -187,7 +203,8 @@
 | Any principality chapter | M-01 | `P-01`–`P-12` |
 | Any process-by-principality link | D-01 and M-01 | Both |
 | Process-based lessons | D-01 | The six names, or an approved working model |
-| A claim that the genie *is* the architecture's intermediary in a defined sense | D-21 and M-15 | His placement and his authorship |
+| **Any claim that a cycle is progress** | **D-26** | **A criterion for improvement** |
+| Any statement of "what a relation can become" | D-25 | Whether the gloss is a definition |
 
 ## 6. Where the architecture is strong, and where it is empty
 
@@ -196,26 +213,27 @@
 | The arithmetic | **Strong** | Verified, audited twice, audits preserved |
 | The layer structure | **Strong as a rule** | Mechanical; prevents meaning leaking into arithmetic |
 | The four principles | **Substantial, provisional** | Four records with provenance split part by part |
-| The Thirteenth | **Substantial, no mechanism** | Two levels, eight functions, ten cases, one test |
+| The Thirteenth | **Substantial, no mechanism** | Two levels, nine functions, ten cases, one test, one protocol |
 | The four transformations | **Named, not ordered** | Four statements, one phrase, no mechanism |
 | The seven dimensions | **Names only** | A scaffold he called a scaffold |
 | The thirteen principalities | **One of thirteen** | `P-13` only |
 | The matrix | **Empty; skeleton possible** | No row label, no cell |
-| Fractoid, Fulcrumoid, Universal Frequency | **Name records exist** | Three records, three gaps |
-| The genie model | **Described, with limits** | A relation, a cycle, eight failure points, one open problem |
+| The name records | **Seven records, five gaps** | Fractoid, Fulcrumoid, Universal Frequency, Genie, quotation |
+| The protocols | **In force, unproven** | Continuity and anti-loop exist and have six cases behind them |
+| The relation rule | **A working proposition** | Stated, tested, not declared fundamental |
 | The interpretive layer | **Labelled and open** | Two hypotheses, one case, no conclusion |
-| The educational layer | **Designed, not built** | Two names, three tiers, five entry points, one new safeguard |
+| The educational layer | **Designed, not built** | Two names, three tiers, five entry points, two safeguards |
 
 ## 7. What would move the architecture most, in the new order
 
 | Rank | Action | Unblocks |
 | --- | --- | --- |
 | 1 | **Recover `P-01`–`P-12`** (M-01) | The thirteen-part architecture and every chapter |
-| 2 | **Rule on what a cell records** (D-02) | The matrix's method, once rows exist |
-| 3 | **Settle the process axis** (D-01 or D-19) | The matrix's contents, or its skeleton |
-| 4 | **Rule on the role refinement** (D-22) | Whether the roles record changes |
-| 5 | **Answer the borrowed-capability question** (D-23) | Whether the genie's Transcendence reading survives |
-| 6 | **Supply the three definitions** (M-03 to M-05) | Three concepts now held as names |
+| 2 | **Define the criterion for improvement** (D-26) | The quotation, `RA-01`'s drift test, and every claim of progress |
+| 3 | **Rule on what a cell records** (D-02) | The matrix's method, once rows exist |
+| 4 | **Settle the process axis** (D-01 or D-19) | The matrix's contents, or its skeleton |
+| 5 | **Rule whether potentiality's gloss is a definition** (D-25) | Whether relation descriptions can state "what it can become" |
+| 6 | **Rule on the role refinement** (D-22) | Whether the roles record changes |
 | 7 | **Rule on the class set** (D-18) | Every future classification |
 
 ## 8. What this file does not do
@@ -231,5 +249,6 @@
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | `a3dc903` | 12 December 2026 | First decision record. |
-| 2 | `df3773f` | 12 December 2026 | Adds the five kinds of absence, the six-name provenance, D-19 and D-20, M-13, the proceed-now map, and the re-ranked list. |
-| 3 | this commit | 12 December 2026 | Adds A-21 to A-24, D-21 to D-24, M-14 to M-16, P-15 to P-17, the genie rows in §5 and §6, and the new rank order. No name changed, no status raised. |
+| 2 | `df3773f` | 12 December 2026 | Adds the five kinds of absence, the six-name provenance, D-19, D-20, M-13, and the proceed-now map. |
+| 3 | `84e8e69` | 12 December 2026 | Adds the Genie Model entries, D-21 to D-24, M-14 to M-16, P-15 to P-17. |
+| 4 | this commit | 12 December 2026 | Adds A-25 to A-30, D-25 to D-27, M-17 to M-19, P-18 to P-21, the continuity rows, and the re-ranked list. |
