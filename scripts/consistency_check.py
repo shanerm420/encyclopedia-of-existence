@@ -22,18 +22,18 @@ import sys
 STATUSES = {"VERIFIED", "QUOTED", "ESTIMATE", "CONTESTED",
             "SUPERSEDED", "WITHDRAWN", "UNRESOLVED", "ANALYTIC"}
 STATUS_HEAD = re.compile("^(VERIFIED|QUOTED|ESTIMATE|CONTESTED|SUPERSEDED|"
-                        "WITHDRAWN|UNRESOLVED|ANALYTIC)\\b")
+                        "WITHDRAWN|UNRESOLVED|ANALYTIC)\b")
 
 FORBIDDEN = [
     (r"factor of two", "C-ENERGY-005",
      "superseded: 1.92 (C3) and 1.62 (C4)"),
-    (r"0\\.117 to 0\\.129", "C-ENERGY-002",
+    (r"0\.117 to 0\.129", "C-ENERGY-002",
      "superseded per-litre range: 0.109 to 0.121"),
     (r"no one has measured it directly", "C-ENERGY-002",
      "universal negative: limit it to the literature inspected"),
     (r"quoted everywhere", "C-ENERGY-002",
      "unevidenced frequency claim: withdrawn"),
-    (r"\\[a threshold\\]", "C-CHEM-001",
+    (r"\[a threshold\]", "C-CHEM-001",
      "hollow quotation: paraphrase or supply the value"),
     (r"breaking a network of strong bonds", "C-CHEM-003",
      "not the mechanism: nucleation and interface migration"),
@@ -46,8 +46,8 @@ FORBIDDEN = [
 EXEMPT = re.compile(r"revision|superseded|withdraw|retract|correction|"
                     r"stale|previous|earlier|used to say|quoted as the defect",
                     re.I)
-ID_RE = re.compile(r"^`?(C-[A-Z]+-\\d{3})`?$")
-CITE_RE = re.compile(r"`(C-[A-Z]+-\\d{3})`")
+ID_RE = re.compile(r"^`?(C-[A-Z]+-\d{3})`?$")
+CITE_RE = re.compile(r"`(C-[A-Z]+-\d{3})`")
 BAD_CHARS = {"\u200b": "zero-width space", "\u00ad": "soft hyphen",
              "\u00a0": "non-breaking space"}
 
