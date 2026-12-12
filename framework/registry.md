@@ -24,6 +24,7 @@ This registry does not define anything. A definition lives in its own record. Th
 | --- | --- |
 | `PROVISIONAL — UNDER DEVELOPMENT` | A working interpretation exists in this repository. It may change. No chapter may cite it as settled. |
 | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | The name is recorded **and the author states that no definition exists yet**. This value is narrowed by revision 2. |
+| `RESERVED — PARENT IDENTIFIER, CONTENT PENDING` | The identifier is held for a connected system whose content is still being mapped. It is not six identifiers and it is not a definition. New in revision 5. |
 | `NOT YET TRANSFERRED — DEFINITION HELD OUTSIDE THE REPOSITORY` | A definition exists in project history. It has not been supplied here. |
 | `UNKNOWN — PROJECT HISTORY NOT YET SUPPLIED` | Whether a definition exists is not known to Freebuff. The default for a named element whose history Freebuff did not witness. |
 | `ESTABLISHED EXTERNAL` | Knowledge from outside this project. The external source is named separately from Shane Marshall's interpretation or application of it. None is registered yet. |
@@ -35,7 +36,7 @@ This registry does not define anything. A definition lives in its own record. Th
 | `F-001` | The Principle of Unintentional Consequences | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall | Shane Marshall for the principle and the categories; Freebuff for the file structure and the table headings | 12 Dec 2026 | `framework/unintentional-consequences.md` (v1, blob `6974bbe9`) |
 | `F-002` | The Thirteenth Principality as the integrating and recursive-correction relationship | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall, whose stated position is "both, at two levels" | Shane Marshall for the position; ChatGPT for the wording of the first clarification and of the revision 2 clarification, as relayed in his instructions | 12 Dec 2026, revised same day | `framework/thirteenth-principality.md` (v2) |
 | `F-003` | Information as an agent of transformation. Shane Marshall's own term is "spells". | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the observation and the term | Shane Marshall for the quoted sentences; AI collaborators for the formal title; Freebuff for the record's structure | 12 Dec 2026 | `framework/information-as-transformation.md` (v1) |
-| `F-004` | Life as the medium of exploration and self-directed improvement. Title attribution uncertain. | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the principle, the observation, the analogy, the purpose proposition, the seven steps and the cycle | Shane Marshall for the quoted parts; ChatGPT for the formulation of the wording that carried them; Freebuff for the record's structure, the scientific qualification, the cross-reference marks and the open questions. Split recorded part by part in the file. | 12 Dec 2026, revised same day | `framework/life-as-exploration.md` (v3, blob `0700519`) |
+| `F-004` | Life as the medium of exploration and self-directed improvement. Title attribution uncertain. | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the principle, the observation, the analogy, the purpose proposition, the seven steps and the cycle | Shane Marshall for the quoted parts; ChatGPT for the formulation of the wording that carried them; Freebuff for the record's structure, the scientific qualification, the cross-reference marks and the open questions | 12 Dec 2026, revised same day | `framework/life-as-exploration.md` (v3, blob `0700519`) |
 
 ### Components recorded inside F-001
 
@@ -73,6 +74,24 @@ Not separate identifiers. They are named in that file, and they are not yet defi
 - Eighteen cross-reference proposals, each marked.
 - Five open questions raised by Freebuff.
 
+## The numerical architecture
+
+| Identifier | System | Status | Supplied by | Recorded | Source |
+| --- | --- | --- | --- | --- | --- |
+| `NA-01` | The connected numerical architecture of 6, 7, 13, 42, 91 and 365, with their stated relationships and the geometry list | `RESERVED — PARENT IDENTIFIER, CONTENT PENDING` | Shane Marshall for the numbers and the three stated identities | 12 Dec 2026 | `framework/foundational-numbers.md`; `framework/roles-and-authorship.md` |
+
+One parent identifier, by the decision of 12 December 2026. There are **no** identifiers `NA-02` to `NA-07`, and none is planned. The six numbers are not six principles. Subordinate identifiers may be considered later if the completed map needs them, and they would sit under `NA-01`.
+
+The three stated relationships, recorded as stated and not explained:
+
+```text
+6 x 7        = 42
+7 x 13       = 91
+91 x 4 + 1   = 365
+```
+
+`NA-01` is not a definition. It holds the place of one system, and the map is being built outside this repository by Shane Marshall with ChatGPT.
+
 ## Principalities
 
 | Identifier | Concept | Status | Supplied by | Recorded | Source |
@@ -108,17 +127,6 @@ Each is named in a committed record. None has a definition here. Each holds an i
 
 The ranges are separate structures. Four transformations, six processes, seven dimensions, thirteen principalities and forty-two intersections are related, and they are not interchangeable. No record may use one in place of another.
 
-## Foundational numbers and geometry
-
-Held in `framework/foundational-numbers.md`: the six numbers, the three stated identities and the geometry list. No interpretation is recorded there, and no documentation structure.
-
-Decision of 12 December 2026, recorded in `framework/roles-and-authorship.md`:
-
-- The six numbers **will receive identifiers, eventually, as one connected numerical architecture**, with their individual relationships preserved.
-- They are not six unrelated principles.
-- No six separate philosophical meanings are assigned before the numbers are mapped.
-- Until that instruction arrives, they hold **no identifier**, and this registry invents none.
-
 ## Rules this registry keeps
 
 1. **An identifier is never reused and never renumbered.** A withdrawn concept keeps its identifier and gets the status `WITHDRAWN`, with the reason and the date.
@@ -143,7 +151,7 @@ Recorded openly, so that a later reader can see the gaps rather than assume a co
 | The source of the ten consequence cases and the ten revision 2 cases | Whether the lists are Shane Marshall's own, or a synthesis produced with an assistant and then adopted. |
 | The naming of `P-01` to `P-12` | Whether the first twelve have names already, held outside the repository. |
 | The origin of the architecture terms | Whether the thirteen principalities, four transformations, six processes, seven dimensions and 42 cells were named by Shane Marshall alone, or with an assistant. |
-| The numbers 91 and 365 | They were absent from the repository until revision 3 of this registry. Where they came from, and when they entered the project, is not recorded. |
+| The numbers 91 and 365 | They were absent from the repository until revision 3. Where they came from, and when they entered the project, is not recorded. |
 | The earlier conversations | No index of project history exists in this repository. Freebuff cannot see it and cannot date it. |
 | Whether "spells" predates this conversation | The term may have been used earlier in the project. Not recorded either way. |
 | `F-001` wording | Which parts of the file are his words and which are Freebuff's framing. The principle, categories, distinctions and example are his; the section order and the table headings are Freebuff's. |
@@ -154,5 +162,6 @@ Recorded openly, so that a later reader can see the gaps rather than assume a co
 | --- | --- | --- | --- |
 | 1 | `656a222` | 12 December 2026 | First registry: 2 framework concepts, 13 principality identifiers, 10 architecture identifiers, the status values, the rules, and the provenance gaps. |
 | 2 | `db1b7b9` | 12 December 2026 | Adds `F-003` and `QL-01`. Adds the statuses `NOT YET TRANSFERRED` and `UNKNOWN`, and narrows `NAME ONLY`. Changes the twelve principalities and ten architecture elements from `NAME ONLY` to `UNKNOWN — PROJECT HISTORY NOT YET SUPPLIED`. |
-| 3 | `d2a6f32` | 12 December 2026 | Adds `F-004` with its part-by-part provenance, and its components. Adds the section for the foundational numbers, which are held without identifiers. Adds the `F-004` title and the 91/365 gaps to the provenance table. Corrects the earlier omission of `F-004` from this registry. |
-| 4 | this commit | 12 December 2026 | Records the decision that the six numbers will take identifiers later, as one connected numerical architecture. States that the five structure ranges are not interchangeable. States that `P-13` is mapped across the system, not the last of equals. Updates the `F-004` provenance column to origin and formulation. |
+| 3 | `d2a6f32` | 12 December 2026 | Adds `F-004` with its part-by-part provenance, and its components. Adds the section for the foundational numbers. Adds the `F-004` title and the 91/365 gaps to the provenance table. Corrects the earlier omission of `F-004`. |
+| 4 | `5999e00` | 12 December 2026 | Records the decision that the six numbers will take identifiers later, as one connected numerical architecture. States that the five structure ranges are not interchangeable. States that `P-13` is mapped across the system. Updates the `F-004` provenance column. |
+| 5 | this commit | 12 December 2026 | Reserves `NA-01`, one parent identifier for the connected numerical architecture, after the decision of 12 December 2026. Adds the status `RESERVED — PARENT IDENTIFIER, CONTENT PENDING`. States that there are no `NA-02` to `NA-07`. |
