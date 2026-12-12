@@ -43,9 +43,9 @@ Where the split is not known, the record says `uncertain`. It does not guess, an
 
 The architecture will be described in **one authoritative reference**, not in many disconnected documents. The numerical architecture, the geometry, the principalities, the dimensions, the processes and the transformations will connect through that one reference.
 
-The reference is named **The Master Architecture of Existence**. It is the central structural reference for the Encyclopedia. It is not another independent philosophical chapter.
+The reference is named **The Master Architecture of Existence**, and its proposed location is `framework/master-architecture-of-existence.md`. It is the central structural reference for the Encyclopedia. It is not another independent philosophical chapter, and it is not an ordinary chapter.
 
-No such reference exists yet. `framework/foundational-numbers.md` is a holding record, not the reference. `framework/registry.md` holds identifiers, not descriptions. `framework/roles-and-authorship.md` is this file, and it holds the rules, not the architecture.
+No such file exists yet. `framework/foundational-numbers.md` is a holding record, not the reference. `framework/registry.md` holds identifiers, not descriptions. `framework/roles-and-authorship.md` is this file, and it holds the rules, not the architecture.
 
 The relationships he has stated, recorded as stated and not as explanation:
 
@@ -87,16 +87,18 @@ What this asks of any reference before it is accepted:
 
 | Question | Decision |
 | --- | --- |
-| What is it called? | **The Master Architecture of Existence**, the central structural reference of the Encyclopedia. |
-| Do the six numbers get registry identifiers? | **Yes, eventually, and as one connected numerical architecture.** Their individual relationships are preserved. They are not six unrelated principles, and no six separate philosophical meanings are assigned before they are mapped. |
+| What is it called? | **The Master Architecture of Existence**. |
+| Where does it live? | `framework/master-architecture-of-existence.md`. The file does not exist yet. |
+| What kind of record is it? | The central structural reference of the Encyclopedia, not an ordinary chapter. |
+| Do the six numbers get registry identifiers? | **One parent identifier for the connected numerical architecture**, and no six independent principle identifiers. Subordinate identifiers may be considered later if the completed mapping needs them. |
 | Where do the principalities' relationships live? | **The reference holds the overall relationship map.** Individual chapters explain, investigate and demonstrate those relationships in depth. One authoritative architecture, and no duplicated explanation in every chapter. |
 | How does the reference explain its relationship to itself? | **Both.** It contains an internal explanation of its own position in the framework, and an explicit self-reference showing that the architecture is itself subject to observation, evaluation, verification and correction. This is a recursive requirement, not a philosophical footnote. |
 
 ## What is not decided yet
 
-1. The file name and the place of the reference inside this repository.
-2. Whether each of the six numbers takes its own identifier, one identifier for the connected architecture, or both.
-3. **The map itself.** How the six numbers, the processes, the dimensions, the principalities, the transformations and the intersections connect. Shane Marshall leads this work with ChatGPT, outside the repository, and sends it as one instruction.
+1. The map itself: how the six numbers, the processes, the dimensions, the principalities, the transformations and the intersections connect. Shane Marshall leads this work with ChatGPT, and sends it as one instruction.
+2. The structure of the reference file: its sections, its tables and its order.
+3. Whether subordinate identifiers are needed once the map exists.
 
 ## Development protocol
 
@@ -110,9 +112,10 @@ What this asks of any reference before it is accepted:
 Decisions in force on 12 December 2026:
 
 1. **Pull request #1 stays open and unmerged.** The development branch `framework/unintentional-consequences` is the working record. The architecture is checked before anything reaches `main`.
-2. **One reference, named.** The Master Architecture of Existence.
+2. **One reference, named and placed.** The Master Architecture of Existence, at `framework/master-architecture-of-existence.md`.
 3. **Shane Marshall leads the mapping.** Freebuff does not guess it.
-4. **No implementation task is open.** The project is moving from collecting concepts to connecting the system. Freebuff waits for the instruction.
+4. **One parent identifier for the numbers.** Not six principles.
+5. **Research agents act as investigators, not architects.** A parallel agent may check a fact, a calculation or a source. It does not define, rename or restructure an architecture element, and its finding is advisory until Shane Marshall accepts it.
 
 ## What Freebuff will not do
 
