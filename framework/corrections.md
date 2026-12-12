@@ -5,7 +5,7 @@
 | Kind | Process record. It keeps the correction, not only the corrected text. |
 | Status | Recorded on the development branch. Pending approval. Not merged. |
 | Rule | Earlier reports are never erased. A correction is appended, so a later reader sees what was said, what was found, and what changed. |
-| Revision | 4. Entries C-01 to C-07. |
+| Revision | 5. Entries C-01 to C-08. |
 
 ## Why this file exists
 
@@ -81,3 +81,22 @@ A record that only shows the final version hides how the project learned. These 
 | Discovered | From `framework/architecture-working-map.md` §3, recorded on 12 December 2026. |
 | Corrected in | `framework/registry.md` revision 6, which withdraws the old format and states `MX-42[FP-0n|FD-0n]`. |
 | Status | Corrected. No cell exists yet, and no identifier pair is real until both names exist. |
+
+## C-08 — Five defects in the first version of the reference
+
+Found during the structural audit of `framework/master-architecture-of-existence.md` on 12 December 2026. All five are defects of the file, not of the architecture.
+
+| # | Originally reported | What was wrong | Corrected in |
+| --- | --- | --- | --- |
+| 1 | The reference cited sources as `N1`, `W1`, `I1`, `R1` to `R3` and `F1` to `F4`, in 38 places. | The keys were defined in `framework/master-architecture-source-inventory.md`, not in the reference. A reader of the reference alone could not resolve any citation. | Reference revision 2, which now defines every key it uses. |
+| 2 | The class table listed five classes. | The file used a sixth, `WORKING HYPOTHESIS`, in §3, §4 and §5, and never listed it. A reader could not look it up. | Reference revision 2, which adds the class and says where it is used. |
+| 3 | The reference said "§4 to §8 each point to §9", twice. | No section pointed to §9. The file contradicted itself. The Thirteenth Principality was therefore not cross-referenced from any structural section. | Reference revision 2, which adds the pointer to §1 and §3 to §8. |
+| 4 | The front page said "1 of 13" principalities had a definition recorded. | `F-002` states in its own header that it is "not a definition of the Thirteenth Principality". One provisional clarification is not a definition. The count contradicted the record it counted. | `README.md`, commit `ea41b7f`, which restores "0 of 13" and names the provisional clarification. |
+| 5 | The reference said `NA-01` has "no subordinates". | The registry allows subordinate identifiers to be considered later. "No subordinates" reads as a permanent rule, not a present fact. | Reference revision 2, which states that none exists today and that later ones may be considered. |
+
+**Not corrected, and recorded instead:** the pointer now appears in §1 as well as §3 to §8. §1 is a scope section, not a structural one, so the pointer there is broader than needed. It is harmless, and removing it would change nothing about the architecture.
+
+| | |
+| --- | --- |
+| Discovered | By the audit of 12 December 2026, requested by Shane Marshall. |
+| Status | Corrected. No conceptual content was added by any correction. |
