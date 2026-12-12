@@ -8,7 +8,7 @@
 | Origin of the architecture | Shane Marshall. |
 | Wording and integration | Atlas (Freebuff), from his instruction of 12 December 2026. Where a sentence is his, it is quoted or closely paraphrased and marked **ORIGINATED**. |
 | Defines | **Nothing new.** It connects what exists. Where a definition is absent, the gap is recorded as a gap. |
-| Revision | 1. |
+| Revision | 2. Revision 1 had two table rows whose cell carried an unescaped pipe; the format now sits in prose. No claim changed. |
 
 ## 0. How to read this record
 
@@ -211,16 +211,17 @@ The ten cases of revision 2 — intended occurring and failing, anticipated occu
 
 **MATHEMATICAL** size: 6 × 7 = 42. **ORIGINATED**: 42 is the number of intersections. **INFERRED**: one cell pairs one process with one dimension.
 
+A cell is written as `MX-42[FP-0n|FD-0n]`: the identifier, then the row label, then the column label, with a vertical bar between them (registry rev 6). Values must not be related unless both are the real ones.
+
 | Property | Value | Class |
 | --- | --- | --- |
 | Rows | 6, one per foundational process | INFERRED |
 | Columns | 7, one per foundational dimension | INFERRED |
-| Cell format | `MX-42[FP-0n|FD-0n]` | ORIGINATED rule (registry rev 6) |
 | Cells filled | **0 of 42** | Fact |
 | Row labels | **None.** The six processes are unnamed. | UNRESOLVED SOURCE |
 | Column labels | Seven names, scaffold status (§2.3). Not final. | WORKING HYPOTHESIS |
 
-The earlier form `MX-42[P-03|P-07]` is withdrawn (C-07). The matrix is **processes by dimensions**, not principalities by principalities.
+**Withdrawn form:** `MX-42[P-03|P-07]`. It implied a pairing of principality with principality. Correction C-07 replaced it. The matrix is **processes by dimensions**.
 
 ### 4.2 The cell, and what it may hold
 
@@ -228,7 +229,7 @@ The earlier form `MX-42[P-03|P-07]` is withdrawn (C-07). The matrix is **process
 
 | Field | What goes in it | Can it be filled now? |
 | --- | --- | --- |
-| Cell id | `MX-42[FP-0n|FD-0n]` | No: no row label exists |
+| Cell id | The row label, the column label and the registry format | No: no row label exists |
 | The relation | One sentence: how the process acts in that dimension | No |
 | Class | One of the six | No |
 | Evidence | A source, a computation, or `none` | No |
@@ -267,7 +268,7 @@ The earlier form `MX-42[P-03|P-07]` is withdrawn (C-07). The matrix is **process
 
 > Transformance through Transformation through Transcendence through Transalignment.
 
-The phrase carries an **order**. Earlier records said the written order was not a claim about sequence. The phrase settles that the order is his, and it is recorded here as his. Whether the order is a **sequence in time** or a **dependency chain** is not stated, and is a decision (§`framework/open-architecture-decisions.md` D-03).
+The phrase carries an **order**. Earlier records said the written order was not a claim about sequence. The phrase settles that the order is his, and it is recorded here as his. Whether the order is a **sequence in time** or a **dependency chain** is not stated, and is a decision (`framework/open-architecture-decisions.md` D-09).
 
 | Name | His one-line statement | Proposed id | Class |
 | --- | --- | --- | --- |
@@ -564,7 +565,7 @@ The reverse also holds: a framework with a thirteenth element does not explain a
 | **Relational** | Pairs, matrices, trade-offs, feedback | A process acting in a dimension; a correction that produces a new consequence |
 | **Systemic** | The whole architecture, its evaluation of itself | The Thirteenth as the system's own correction; the 1:12 reading, marked as a reading |
 
-**Age bands are not invented here.** The task names age-appropriate progression, and the mapping from tier to age is Shane Marshall's decision (D-06).
+**Age bands are not invented here.** The task names age-appropriate progression, and the mapping from tier to age is Shane Marshall's decision (D-15).
 
 ### 10.4 The subject areas, as entry points
 
@@ -628,4 +629,5 @@ An absence here is not an absence in the project. That sentence governs every `A
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | First integration: seven layers, the numerical foundation, the thirteen-part architecture with the Thirteenth's eight functions, the matrix template, the four transformations with their five named pairs, F-001 to F-004, Generative and Recursive Arithmetic, the four unrecorded concepts, the 1:12 position, the cultural case in five registers, the educational architecture, and the integration rules. Nothing was defined, and every gap was preserved as a gap. |
+| 1 | `9440f9f` | 12 December 2026 | First integration: seven layers, the numerical foundation, the thirteen-part architecture with the Thirteenth's eight functions, the matrix template, the four transformations with their five named pairs, F-001 to F-004, Generative and Recursive Arithmetic, the four unrecorded concepts, the 1:12 position, the cultural case in five registers, the educational architecture, and the integration rules. Nothing was defined, and every gap was preserved as a gap. |
+| 2 | this commit | 12 December 2026 | Presentation fix only: two table rows carried an unescaped vertical bar inside the cell-format value, which split the row. The format now sits in prose above the table. No claim, count, class or gap changed. |
