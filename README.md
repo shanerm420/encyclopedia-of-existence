@@ -12,6 +12,8 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Licence | Not decided yet. No licence file exists on purpose. |
 | Published editions | None |
 | Public website | None |
+| Chapters written | None |
+| Framework additions recorded | 1: `framework/unintentional-consequences.md` |
 
 ## Purpose
 
@@ -22,58 +24,45 @@ Read `CONTRIBUTING.md` before you change anything. It holds the rules for preser
 ## Structure
 
 ```text
-.
-├── README.md
-├── CAPABILITIES.md
-├── CONTRIBUTING.md
-│
-├── content/            one file per chapter, in the subject folder that fits
-│   ├── foundations/
-│   ├── principalities/
-│   ├── mathematics/
-│   ├── science/
-│   ├── physics/
-│   ├── cosmology/
-│   ├── biology/
-│   ├── consciousness/
-│   ├── philosophy/
-│   ├── metaphysics/
-│   ├── language/
-│   ├── mythology/
-│   ├── religion/
-│   ├── history/
-│   ├── technology/
-│   └── education/
-│
-├── assets/
-│   ├── figures/        figures made for a chapter
-│   ├── diagrams/       diagrams, as SVG
-│   └── images/         photographs and raster images
-│
-├── publications/
-│   ├── editions/       finished editions, ready to download
-│   └── announcements/  announcement text for a dated release
-│
-├── sources/            original documents, read-only
-│   ├── scientific/
-│   ├── historical/
-│   ├── mathematical/
-│   └── philosophical/
-│
-├── glossary/           one entry per term, with its definition
-│
-├── research/
-│   ├── hypotheses/     open questions, marked as unproven
-│   ├── calculations/   worked calculations, with inputs and method
-│   ├── cross-references/  links between chapters, and why
-│   └── verification/   checks made on a claim, and their result
-│
-└── website/            the site that presents content/ to readers
+README.md  CAPABILITIES.md  CONTRIBUTING.md
+
+framework/               cross-cutting concepts, not chapters
+
+content/                 one file per chapter, in one subject folder:
+  foundations            principalities          mathematics
+  science                physics                 cosmology
+  biology                consciousness           philosophy
+  metaphysics            language                mythology
+  religion               history                 technology
+  education
+
+assets/figures           figures made for a chapter
+assets/diagrams          diagrams, as SVG
+assets/images            photographs and raster images
+
+publications/editions    finished editions, ready to download
+publications/announcements   announcement text for a dated release
+
+sources/scientific       original documents, read-only
+sources/historical       original documents, read-only
+sources/mathematical     original documents, read-only
+sources/philosophical    original documents, read-only
+
+glossary/                one entry per term, with its definition
+
+research/hypotheses      open questions, marked as unproven
+research/calculations    worked calculations, with inputs and method
+research/cross-references    links between chapters, and why
+research/verification    checks made on a claim, and their result
+
+website/                 the site that presents content/ to readers
 ```
+
+`framework/` holds concepts that must be cross-referenced across the whole work. A framework addition is not a chapter. It is recorded so it cannot be lost, and it is cited by chapters rather than repeated inside them.
 
 Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an empty folder, so that file holds the place. Delete it when the folder gets its first real file.
 
-`content/`, `assets/`, `publications/`, `sources/`, `glossary/`, `research/` and `website/` are all empty. **No chapter, outline or placeholder text exists.** That is deliberate.
+`content/`, `assets/`, `publications/`, `sources/`, `glossary/`, `research/` and `website/` are empty. **No chapter, outline or placeholder text exists.** That is deliberate.
 
 ## The main rules, in short
 
@@ -99,3 +88,4 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 2. The project name as it will appear on the cover and the site address.
 3. The chapter order, and the definition of "approved" for a finished chapter.
 4. When the repository becomes public, and what the first dated edition contains.
+5. **The architecture itself.** The framework addition names the thirteen principalities, the four transformations, the six foundational processes, the seven foundational dimensions, the 42-intersection matrix, Generative and Recursive Arithmetic, the filter and the observer, the blanket effect, and the educational universe. Only the first has a folder. None is described yet, so no cross-reference can be written without inventing it.
