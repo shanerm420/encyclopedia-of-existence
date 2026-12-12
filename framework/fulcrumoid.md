@@ -4,11 +4,12 @@
 | --- | --- |
 | Kind | Source record for one concept. **Not** a definition, and not a chapter. |
 | Identifier | `FLC-01`, **proposed**. Not entered in `framework/registry.md` yet. |
-| Status | `UNRESOLVED SOURCE — NAME HELD, DEFINITION ABSENT`. |
+| Status | `NOT YET TRANSFERRED — DEFINITION HELD OUTSIDE THE REPOSITORY`. |
+| Evidence class | `UNRESOLVED SOURCE` — the name is held, and no definition is in this repository. Corrected field, revision 2; the meaning is unchanged. |
 | Origin | Shane Marshall. Named in his instruction of 12 December 2026. |
 | Wording by | Atlas (Freebuff). He supplied the name and the instruction to preserve it; he did not supply a definition in this session. |
 | Source material available | This conversation and the committed repository. **Nothing else.** |
-| Revision | 1. |
+| Revision | 2. |
 
 ## 1. What is held, exactly
 
@@ -66,6 +67,7 @@ The concept was named in the same sentence as Fractoid:
 | Established versus working definition | Neither exists |
 | Missing material versus undeveloped concept | Recorded as **missing material**, because he says a provisional definition exists |
 | A pair named together versus a pair related | The shared sentence is recorded, and the relation is not inferred |
+| A status versus an evidence class | Since revision 2, in two separate fields |
 
 ## 6. What this record does not do
 
@@ -85,3 +87,4 @@ The concept was named in the same sentence as Fractoid:
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | this commit | 12 December 2026 | First record: the naming sentence, the absences, three stem readings as non-definitions, the relational observation, five questions, and the recovery condition. |
+| 2 | this commit | 12 December 2026 | **Field correction, no change of meaning.** `UNRESOLVED SOURCE` was a claim class occupying the Status field. Status is now the authorised value `NOT YET TRANSFERRED`, and the claim class has its own row. |
