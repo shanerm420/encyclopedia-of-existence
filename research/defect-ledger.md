@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's integration sprint, 12 December 2026, and the auditor's review of the four records |
 | What it is not | Not a correction of the records themselves. Those are listed in §5 with their exact replacement text |
 | Identifiers | **None** |
-| Revision | 1 |
+| Revision | 2 |
 
 ## 1. The rule this record introduces
 
@@ -38,8 +38,8 @@ One row per defect. `Status` is one of: `OPEN`, `CLOSED`, `WITHDRAWN`, `SUPERSED
 | `D-01` | A `RECORDED` finding is classed `DIRECT` in C | **High** | `cannabis/12` §4 | `CLOSED` — the package was opened; the class is now correct |
 | `D-02` | C's five evidence classes have no provenance-failure class | **High** | `cannabis/12` §3 | `OPEN` |
 | `D-03` | C's educational readiness rests on two unaudited numbers | **High** | `cannabis/12` §7 | `SUPERSEDED` — both numbers are audited and stand; wording must narrow, §5.3 |
-| `D-04` | **I described the registry from a workspace copy** and reported a finding from it | **High** | `evidence-recovery-01` §4.1 | `CLOSED` — withdrawn in `repository-integrity-01` §1 |
-| `D-05` | **"All 39 files hash-checked" is false** | **High** | `repository-integrity-01` §1.2 | `OPEN` — §5.1 |
+| `D-04` | I described the registry from a workspace copy, and reported a finding from it | **High** | `evidence-recovery-01` §4.1 | `CLOSED` — withdrawn in `repository-integrity-01` §1 |
+| `D-05` | "All 39 files hash-checked" is false | **High** | `repository-integrity-01` §1.2 | `OPEN` — §5.1 |
 | `D-06` | The "verified" class lists records whose claims were never checked | **High** | `repository-integrity-01` §6 | `OPEN` — §5.2 |
 | `D-07` | Two records cite proposed identifiers without their status | **High** | `integrated-architecture.md`; `cannabis/09` | `OPEN` — and see `D-12` |
 | `D-08` | AC-1 is recorded as a pass for C, which marks no evidence in its §7 table | Medium | `integration-review-01` §7 | `OPEN` — §5.4 |
@@ -52,8 +52,11 @@ One row per defect. `Status` is one of: `OPEN`, `CLOSED`, `WITHDRAWN`, `SUPERSED
 | `D-15` | `P-01`–`P-12` are one range row, so `P-01` reads as a range and as an element | Low | `registry.md` | `OPEN` |
 | `D-16` | Eight identifiers rest on one open decision, D-20 | Medium | Repository-wide | `OPEN` |
 | `D-17` | A table cell contains an unescaped pipe, so the row splits | Low | `repository-integrity-01` §2 | `OPEN` — `MX-42[FP-0n\|FD-0n]` |
+| `D-18` | Revision 1 of this ledger gave the wrong status totals: it said sixteen open, four closed and one superseded, for seventeen rows | **High** | this file, §3 | `CLOSED` — corrected below |
 
-**Sixteen open, four closed, one superseded.** Each of the sixteen names a file and a section.
+**The totals, counted from the rows and not from memory: 13 `OPEN`, 3 `CLOSED`, 1 `SUPERSEDED`, 0 `WITHDRAWN`. That is 17 defects in 18 rows, because `D-18` is this error and is itself closed.**
+
+**`D-18` is the reason the totals are now stated with their arithmetic.** Revision 1 asserted a count that no row supported. It was found by recomputing, not by reading, and it is the same class of error as `D-04` and `D-05`.
 
 ### 3.1 Identifiers retired by this ledger
 
@@ -67,11 +70,11 @@ One row per defect. `Status` is one of: `OPEN`, `CLOSED`, `WITHDRAWN`, `SUPERSED
 
 | Level | Value | Input |
 | --- | --- | --- |
-| 1. Contributions | **0.5** | 8 of 12 package files opened and six claims verified. Four files and four framework files unfetched |
+| 1. Contributions | **0.5** | 8 of 12 package files opened and six claims verified. Four package files and three framework files unfetched |
 | 2. Relationships | **0.5** | C against E compared in full; the identifier scan runs over 39 files. Six of seven pairs uncompared |
 | 3. The whole | **0** | The acceptance criteria were written after the work |
 | 4. Unexpected outcomes | **0.5** | The auditor examined the four records as a set and found ten defects. It has not examined the rest of the repository |
-| 5. The corrected whole | **0** | Sixteen defects are open |
+| 5. The corrected whole | **0** | Thirteen defects remain open |
 | **Total** | **1.5** | |
 
 **The history of the number, so no record contradicts another:** it was stated as 1.5 in `grand-something.md` §11 **before a rubric existed**. The rubric gave 1.0. Level 2 then rose from 0 to 0.5 when C and E were compared, which returns it to 1.5. **The 1.5 is a different 1.5, and this row is the only place that says so.**
@@ -83,7 +86,7 @@ Each entry gives the file, the section, the wrong words, and the replacement. Th
 ### 5.1 `repository-integrity-01` §1.2
 
 **Wrong:** "all 39 files scanned were hash-checked against the tree at `c4e196a`".
-**Replace with:** "31 of the 39 files scanned match a blob in the tree. Eight do not, and are named in §5 of this record. They were copied from the workspace and never hashed, and no claim here rests on them."
+**Replace with:** "31 of the 39 files scanned match a blob in the tree. Eight do not, and are named here. They were copied from the workspace and never hashed, and no claim here rests on them."
 
 **The rule this breaks is AC-9, in the record that wrote AC-9.**
 
@@ -137,4 +140,5 @@ Each entry gives the file, the section, the wrong words, and the replacement. Th
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | Establishes the ledger as the single authority; merges the `IR-` and `D-` series; records 16 open, 4 closed and 1 superseded defect; states the grade and its history in one place; writes out eight exact corrections |
+| 1 | `a992abd` | 12 December 2026 | Establishes the ledger as the single authority; merges the `IR-` and `D-` series; states the grade and its history in one place; writes out eight exact corrections. **Its status totals were wrong.** |
+| 2 | this commit | 12 December 2026 | Corrects the totals to 13 open, 3 closed and 1 superseded, counted from the rows; adds `D-18`, the error in revision 1, and closes it |
