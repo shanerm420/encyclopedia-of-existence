@@ -14,9 +14,10 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Public website | None |
 | Chapters written | None |
 | Framework records | 4, in `framework/`: `F-001` `unintentional-consequences.md`, `F-002` `thirteenth-principality.md`, `F-003` `information-as-transformation.md`, `F-004` `life-as-exploration.md` |
-| Supporting framework files | `registry.md`, `record-statuses.md`, `corrections.md`, `foundational-numbers.md`, `roles-and-authorship.md` |
+| Supporting framework files | `registry.md`, `record-statuses.md`, `corrections.md`, `foundational-numbers.md`, `roles-and-authorship.md`, `agent-infrastructure.md` |
 | Principalities with a definition recorded here | 0 of 13. Project history is not measured here. |
 | Implementation tasks open | None. The architecture is developed with ChatGPT before any record is written. |
+| Research agents | Investigators, never architects. Six per batch, twenty live at most. |
 
 ## Three roles, three histories
 
@@ -79,11 +80,19 @@ website/                 the site that presents content/ to readers
 
 ## The Master Architecture of Existence
 
-The architecture will be described in **one authoritative reference**, named **The Master Architecture of Existence**. It is the central structural reference for the Encyclopedia, not another independent philosophical chapter. It holds the overall relationship map. Chapters explain, investigate and demonstrate those relationships in depth.
+The architecture will be described in **one authoritative reference**, named **The Master Architecture of Existence**, at `framework/master-architecture-of-existence.md`. It is the central structural reference for the Encyclopedia, not another independent philosophical chapter. It holds the overall relationship map. Chapters explain, investigate and demonstrate those relationships in depth.
 
-That reference does not exist yet. Shane Marshall leads its mapping with ChatGPT, and sends it as one instruction. Until then, `framework/foundational-numbers.md` holds the six numbers, the three stated identities and the geometry list, with no interpretation and no identifier scheme.
+**That file does not exist yet.** No section, table or map has been written. Shane Marshall leads the mapping with ChatGPT, and sends it as one instruction. Until then, `framework/foundational-numbers.md` holds the six numbers, the three stated identities and the geometry list, with no interpretation and no identifier scheme.
 
 Five structures are named, and they are **not interchangeable**: six foundational processes, seven foundational dimensions, thirteen principalities, four transformations and forty-two intersections. The Thirteenth Principality is mapped across the whole system, and is not the last of thirteen equals.
+
+The six numbers hold **one parent identifier**, `NA-01`, in `framework/registry.md`. There are no identifiers `NA-02` to `NA-07`, and none is planned. Subordinate identifiers may be considered later if the completed map needs them.
+
+## Research agents
+
+Freebuff can run up to six research agents in one batch, and up to twenty live. A measured test is recorded in `framework/agent-infrastructure.md`, with the published limits and the rules of use.
+
+An agent is an **investigator, not an architect**. It may check a fact, a calculation or a source. It may not define, rename or restructure an element of the architecture. Every finding carries a source or a check, and disagreements are reported, not averaged.
 
 Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an empty folder, so that file holds the place. Delete it when the folder gets its first real file.
 
@@ -117,5 +126,5 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 3. The chapter order, and the definition of "approved" for a finished chapter.
 4. When the repository becomes public, and what the first dated edition contains.
 5. **The map itself**, including how the six numbers connect to the four transformations, six processes, seven dimensions and thirteen principalities. Shane Marshall leads this work with ChatGPT.
-6. The file name and the place of The Master Architecture of Existence inside this repository.
-7. Whether each of the six numbers takes its own identifier, one identifier for the connected numerical architecture, or both.
+6. The structure of the reference file: its sections, its tables and their order.
+7. Whether subordinate identifiers are needed under `NA-01` once the map exists.
