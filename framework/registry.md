@@ -1,0 +1,107 @@
+# Concept registry
+
+One table of the concepts this project actually holds. Its job is to keep the **development history of the ideas**, not only the documents: what a concept is called, in whose words, from whom, on what date, in what state, and where the full text lives.
+
+This registry does not define anything. A definition lives in its own record. The registry cites it.
+
+## How to read this file
+
+| Column | Meaning |
+| --- | --- |
+| Identifier | Stable. Never reused. Never renumbered. |
+| Concept | The name as the contributor wrote it. |
+| Status | One of the values in the status table below. |
+| Supplied by | The person whose concept it is. |
+| Wording by | Who wrote the sentences that state it. A machine's wording is not a person's definition. |
+| Recorded | The date it entered the repository. |
+| Source | The file that holds the full text, with the commit. |
+
+## Status values
+
+| Status | Meaning |
+| --- | --- |
+| `PROVISIONAL — UNDER DEVELOPMENT` | A working interpretation exists. It may change. No chapter may cite it as settled. |
+| `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | The name is used and recorded. No definition has been supplied. **No definition may be guessed here.** |
+| `ESTABLISHED EXTERNAL` | Knowledge that comes from outside this project. The external source is named separately from Shane Marshall's interpretation or application of it. None is registered yet. |
+
+## Framework concepts
+
+| Identifier | Concept | Status | Supplied by | Wording by | Recorded | Source |
+| --- | --- | --- | --- | --- | --- | --- |
+| `F-001` | The Principle of Unintentional Consequences | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall | Shane Marshall for the principle and the categories; Freebuff for the file structure and the table headings | 12 Dec 2026 | `framework/unintentional-consequences.md` (v1, blob `6974bbe9`) |
+| `F-002` | The Thirteenth Principality as the integrating and recursive-correction relationship | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall, whose stated position is "both, at two levels" | Shane Marshall for the position; ChatGPT for the wording of the first clarification and of the revision 2 clarification, as relayed in his instructions | 12 Dec 2026, revised same day | `framework/thirteenth-principality.md` (v2) |
+
+### Components recorded inside F-001
+
+Not separate identifiers. They are named in that file, and they are not yet defined outside it.
+
+- The twelve consequence categories.
+- The eleven distinctions to investigate.
+- The recursive consequence cycle: intention, action, interaction, outcome, unintended consequences, observation, evaluation, correction, reconstruction, new conditions, further consequences.
+- The eight safeguards.
+- The five distinctions that must not collapse.
+- The Alexa observation. It is a single observation supplied by Shane Marshall. Its cause is unverified, and the file says so. It is **not** evidence for the principle.
+
+### Components recorded inside F-002
+
+- Level one: the cross-cutting property, examined across all thirteen principalities.
+- Level two: the Thirteenth Principality as integration, recognition, evaluation, verification and recursive correction.
+- The nine-step chain: intended, specified, understood, executed, happened, happened indirectly, emerged, was discovered, needs correction or reconstruction.
+- Revision 2: the ten cases of anticipated, unrealized and emergent consequence; the wider object; the three distinctions that must remain intact.
+
+## Principalities
+
+| Identifier | Concept | Status | Supplied by | Recorded | Source |
+| --- | --- | --- | --- | --- | --- |
+| `P-13` | The Thirteenth Principality | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall | 12 Dec 2026 | `framework/thirteenth-principality.md` |
+| `P-01` … `P-12` | Not named. The repository says only that twelve principalities precede the Thirteenth. | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | — | 12 Dec 2026 | `README.md`, `framework/thirteenth-principality.md` |
+
+`P-01` to `P-12` are reserved as a range. No single principality among them has a name, a subject or a definition in the records. No name is invented here.
+
+## Architecture elements named but not defined
+
+Each of these is named in a committed record. None has a definition. Each is a placeholder with an identifier, so that a later record can take the identifier without renumbering.
+
+| Identifier | Concept | Status | Named in | Recorded |
+| --- | --- | --- | --- | --- |
+| `T-01` … `T-04` | The four transformations | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | `README.md`, `framework/unintentional-consequences.md` | 12 Dec 2026 |
+| `FP-01` … `FP-06` | The six foundational processes | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `FD-01` … `FD-07` | The seven foundational dimensions | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `MX-42` | The 42-intersection matrix | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `GA-01` | Generative Arithmetic | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `RA-01` | Recursive Arithmetic | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `FLT-01` | The filter | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `OBS-01` | The observer | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `BLK-01` | The blanket effect | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+| `EDU-01` | The educational universe | `NAME ONLY — DEFINITION NOT YET ESTABLISHED` | same | 12 Dec 2026 |
+
+`MX-42` has no cells yet. A cell will be written as `MX-42[P-03|P-07]`, and only when both principalities are defined.
+
+## Rules this registry keeps
+
+1. **An identifier is never reused and never renumbered.** A withdrawn concept keeps its identifier and gets the status `WITHDRAWN`, with the reason and the date.
+2. **Original wording is kept.** A revision adds a row or a new revision block. It never overwrites the earlier wording, and the earlier commit stays readable.
+3. **A machine's wording is labelled as a machine's wording.** In `F-002`, the position is Shane Marshall's; the sentences are ChatGPT's. The registry must not present one as the other.
+4. **A name is not a definition.** `NAME ONLY` means exactly that. Filling one of those rows requires a supplied definition, in the contributor's words.
+5. **External knowledge is marked, and its source is named separately** from this project's interpretation or application of it.
+6. **Nothing is cross-referenced yet.** No chapter cites an identifier, because no chapter exists. The cross-reference index starts empty.
+7. **A concept is registered only if a committed record names it.** The registry grows with the repository, not ahead of it.
+
+## Provenance that remains unknown
+
+Recorded openly, so that a later reader can see the gaps rather than assume a complete chain.
+
+| Gap | What is unknown |
+| --- | --- |
+| Authorship split in `F-002` | Which sentences are Shane Marshall's own and which are ChatGPT's paraphrase. The position is his; the wording arrived through an assistant. |
+| The Alexa observation | The location, the date, the devices and the configuration are not recorded. Whether the incident was reproduced is unknown. Nothing about the cause is verified. |
+| The source of the ten consequence cases and the ten revision 2 cases | Whether the lists are Shane Marshall's own, or a synthesis produced with an assistant and then adopted. |
+| The naming of `P-01` to `P-12` | Whether the first twelve have names already, held outside the repository. |
+| The origin of the architecture terms | Whether the thirteen principalities, four transformations, six processes, seven dimensions and 42 cells were named by Shane Marshall alone, or with an assistant. |
+| `F-001` wording | Which parts of the file are his words and which are Freebuff's framing. The principle, categories, distinctions and example are his; the section order and the table headings are Freebuff's. |
+
+## Revision history
+
+| Revision | Commit | Date | What changed |
+| --- | --- | --- | --- |
+| 1 | this commit | 12 December 2026 | First registry: 2 framework concepts, 13 principality identifiers, 10 architecture identifiers, the status values, the rules, and the provenance gaps. |
