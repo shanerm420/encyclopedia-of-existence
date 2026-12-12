@@ -6,9 +6,9 @@
 | Kind | Framework addition. Not a chapter. |
 | Status | `PROVISIONAL — UNDER DEVELOPMENT`. Recorded on the development branch. Pending approval. Not merged. |
 | Principle and analogy | Shane Marshall. |
-| Title | Supplied with the principle in the joint instruction, and attributed to Shane Marshall. Freebuff did not name it. |
-| Wording by | Freebuff, from Shane Marshall's instruction of 12 December 2026. His sentences are quoted where quoted. |
-| Revision | 1. |
+| Title | Its wording arrived with the principle, inside an instruction relayed by ChatGPT, and is attributed to Shane Marshall. **The attribution is uncertain.** See the provenance table. |
+| Wording by | Freebuff, from the instruction of 12 December 2026. Shane Marshall's sentences are quoted where quoted. |
+| Revision | 2. Revision 1 is unchanged and readable. |
 | Claims made | This record contains **one metaphysical interpretation, clearly marked**, and **one physical distinction that is scientifically checkable**. They are kept apart in separate sections. |
 
 ## What this record holds
@@ -19,6 +19,28 @@ Two components, of different kinds:
 2. **A physical distinction** between biological and electronic systems, which can be checked against sources. It is stated with its limits.
 
 The record does not join them into one claim, because they are not the same kind of claim.
+
+## Provenance, part by part
+
+Who supplied what. This is addition 1 of revision 2, and it corrects the flat attribution of revision 1.
+
+| Part | Supplied by | Note |
+| --- | --- | --- |
+| Life as a medium of exploration between a proposed spiritual realm and the physical universe | Shane Marshall | His proposition. The uncertainty is his: "one possible philosophical answer". |
+| The observation that biological organisms are not susceptible to electromagnetic pulses in the same way as electronic devices | Shane Marshall | Stated as an observation and a question, not as a mechanism. |
+| The creator-and-technology analogy | Shane Marshall | Quoted verbatim. |
+| "Nothing necessarily has a predetermined purpose simply because it exists" | Shane Marshall | Quoted. |
+| The seven steps from observation to new conditions | Shane Marshall | His list, in his order. |
+| The purpose principle | Shane Marshall | His wording, quoted. |
+| The twelve-step working cycle | Shane Marshall | His sequence. Freebuff laid it out as a text block. |
+| The list of relationships to map | Shane Marshall | His list. |
+| The wording of the instruction that carried all of the above | ChatGPT, relaying Shane Marshall's direction | Where a phrase above is quoted, the quote is his. The surrounding wording is the assistant's. |
+| The record's structure, headings and tables | Freebuff | Implementation. |
+| The scientific qualification in Part 2: architecture, failure mechanisms, thresholds, self-repair, the implanted-device example | Freebuff | Analysis written at the instruction's request. No source is cited, so it is provisional. Useful, and attributable to Freebuff. |
+| The mark on each of the eighteen cross-references | Freebuff | A judgement about how far each link has got. Shane Marshall may re-mark any of them. |
+| The five open questions | Freebuff | Questions raised *for* the architect, not positions attributed to him. |
+| Editorial judgements, for example calling one joint "the weakest" | Freebuff | Opinion, not finding. |
+| The title "Life as the medium of exploration and self-directed improvement" | **Uncertain** | It arrived with the principle, inside an assistant's instruction. It may be Shane Marshall's phrase or the assistant's summary. Recorded as uncertain rather than assigned to either. |
 
 ## Part 1: the metaphysical interpretation
 
@@ -42,7 +64,7 @@ Biological life, in the analogy, is another form of embodied interaction and exp
 
 ## Part 2: the physical distinction, stated carefully
 
-**Not metaphysical. A physical claim with limits. No source is cited yet, so treat every sentence here as provisional until one is.**
+**Not metaphysical. A physical claim with limits. No source is cited yet, so treat every sentence here as provisional until one is. This section is Freebuff's analysis.**
 
 What must **not** be said: humans are immune to electromagnetic forces. They are not. A strong enough field, current or absorbed power can injure or kill a person.
 
@@ -116,7 +138,7 @@ Where it meets the other records:
 
 ## Part 5: proposed cross-references
 
-Every line is a proposal. The mark says how far it has got.
+Every line is a proposal. The mark says how far it has got. **The marks are Freebuff's judgement.**
 
 | Target | Identifier | Mark | What the link would be |
 | --- | --- | --- | --- |
@@ -148,7 +170,9 @@ Every line is a proposal. The mark says how far it has got.
 - That self-awareness is explained here. It is assumed, as a condition of the argument.
 - That any of the eighteen links above is established.
 
-## Open questions for its author
+## Open questions raised by Freebuff for the architect
+
+These are questions, not positions attributed to Shane Marshall.
 
 1. Is "exploration" passive — life as a place where things are tried — or active, with exploration as the point?
 2. If purpose is made rather than given, what makes one made purpose better than another? The step "identify what we consider beneficial or harmful" is doing all the work, and it is unexamined.
@@ -160,8 +184,9 @@ Every line is a proposal. The mark says how far it has got.
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | First record: the metaphysical interpretation, the preserved analogy, the physical distinction with its limits, the purpose principle, the working cycle, eighteen marked cross-references, and five open questions. |
+| 1 | `e562b14` | 12 December 2026 | First record: the metaphysical interpretation, the preserved analogy, the physical distinction with its limits, the purpose principle, the working cycle, eighteen marked cross-references, and five open questions. |
+| 2 | this commit | 12 December 2026 | Adds the part-by-part provenance table, marks the title attribution as uncertain, attributes Part 2 and the cross-reference marks to Freebuff, and attributes the open questions to Freebuff. No substantive claim is changed or removed. |
 
 ## Attribution
 
-Shane Marshall is the originating creator and principal architect of the Encyclopedia of Existence. The principle, the analogy and the comparison with technology are his. Freebuff wrote the record's structure and the scientific qualification, and proposed no concept.
+Shane Marshall is the originating creator and principal architect of the Encyclopedia of Existence. The principle, the analogy, the purpose proposition, the seven steps and the cycle are his. Freebuff wrote the record's structure and the scientific qualification, and raised the open questions. Where the split is uncertain, the table above says so.
