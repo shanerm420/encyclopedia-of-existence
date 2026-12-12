@@ -14,14 +14,20 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Public website | None |
 | Chapters written | None |
 | Framework records | 4, in `framework/`: `F-001` `unintentional-consequences.md`, `F-002` `thirteenth-principality.md`, `F-003` `information-as-transformation.md`, `F-004` `life-as-exploration.md` |
-| Supporting framework files | `registry.md`, `record-statuses.md`, `corrections.md`, `foundational-numbers.md` |
+| Supporting framework files | `registry.md`, `record-statuses.md`, `corrections.md`, `foundational-numbers.md`, `roles-and-authorship.md` |
 | Principalities with a definition recorded here | 0 of 13. Project history is not measured here. |
 
-## Three records, kept apart
+## Three roles, three histories
 
-1. **Project history** — everything developed in the collaboration. Freebuff cannot see it, so it is reported as unknown, never as zero.
-2. **Repository history** — what is committed here.
-3. **Publication status** — what Shane Marshall has approved for release. Nothing is approved.
+Roles, recorded in `framework/roles-and-authorship.md`: **Shane Marshall** is the originating creator and principal architect, and holds conceptual direction and approval. **ChatGPT** holds conceptual integration, mathematical analysis, cross-disciplinary connection, architecture and consistency checking. **Freebuff** holds repository management, documentation, version control, implementation and verification.
+
+These are roles, not ranks. A contribution is judged by what it contributed, and the record names which role contributed it.
+
+The three records are kept apart:
+
+1. **Project history**: everything developed in the collaboration. Freebuff cannot see it, so it is reported as unknown, never as zero.
+2. **Repository history**: what is committed here.
+3. **Publication status**: what Shane Marshall has approved for release. Nothing is approved.
 
 An empty folder is not an empty idea. `framework/record-statuses.md` holds the rules. `framework/corrections.md` holds what was reported, what was found later, and what changed.
 
@@ -29,7 +35,7 @@ An empty folder is not an empty idea. `framework/record-statuses.md` holds the r
 
 This repository is the single authoritative place for the Encyclopedia: its chapters, its source documents, its figures, its research notes, its glossary, and its finished editions. A later reader must be able to see what was added, when, by whom, and on what evidence.
 
-The framework is built by Shane Marshall with ChatGPT, Claude, DeepSeek (including Big Pickle), Gemini, Beam Free and other systems. Freebuff implements and maintains the repository, the files and the publication path. Read `CONTRIBUTING.md` before you change anything. Read `CAPABILITIES.md` for the verified list of what the connected tooling can and cannot do.
+The framework is built by Shane Marshall with ChatGPT and other systems. Freebuff implements and maintains the repository, the files and the publication path. Read `CONTRIBUTING.md` before you change anything. Read `CAPABILITIES.md` for the verified list of what the connected tooling can and cannot do.
 
 ## Structure
 
@@ -72,6 +78,8 @@ website/                 the site that presents content/ to readers
 
 `framework/foundational-numbers.md` holds the numbers 6, 7, 13, 42, 91 and 365, the three stated identities, and the geometry list. It is a holding record: no interpretation, and no identifier scheme. Their documentation structure is Shane Marshall's decision.
 
+The architecture will be described in **one authoritative reference**, not in many separate documents. That reference does not exist yet. Shane Marshall leads the mapping.
+
 Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an empty folder, so that file holds the place. Delete it when the folder gets its first real file.
 
 `content/`, `assets/`, `publications/`, `sources/`, `glossary/` and `website/` are empty. **No chapter, outline or placeholder text exists.** That is deliberate. The 13 subject folders stay empty until their ideas agree with one another.
@@ -81,12 +89,13 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 1. `sources/` is read-only. Copy a file out before you change anything, and keep its attribution with the copy.
 2. One chapter is one Markdown file. Each one starts with the front matter block in `CONTRIBUTING.md`, which records the author, the origin, the sources, the licence, the status and the reviewer.
 3. Keep original concepts separate from AI-generated suggestions. `origin:` and `reviewed_by:` say which is which.
-4. `main` is the authoritative branch. Work happens on a branch, then a pull request. Nothing substantial reaches `main` without Shane Marshall's approval.
-5. History is never rewritten. Any earlier version must stay restorable.
-6. No duplication. A file lives in one place; other places link to it.
-7. No licence, no public site, and no published edition until Shane Marshall decides.
-8. A framework record never defines an architecture element that its author has not supplied. It records the gap instead.
-9. Freebuff records and maintains. It does not invent, redefine, renumber or restructure the architecture.
+4. Attribution names three things separately: **who originated** an idea, **who formulated** its wording, and **who wrote** the file.
+5. `main` is the authoritative branch. Work happens on a branch, then a pull request. Nothing substantial reaches `main` without Shane Marshall's approval.
+6. History is never rewritten. Any earlier version must stay restorable.
+7. No duplication. A file lives in one place; other places link to it.
+8. No licence, no public site, and no published edition until Shane Marshall decides.
+9. A framework record never defines an architecture element that its author has not supplied. It records the gap instead.
+10. Freebuff records and maintains. It does not invent, redefine, renumber or restructure the architecture.
 
 ## How a change happens
 
@@ -102,5 +111,6 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 2. The project name as it will appear on the cover and the site address.
 3. The chapter order, and the definition of "approved" for a finished chapter.
 4. When the repository becomes public, and what the first dated edition contains.
-5. **The architecture itself**, including the map from 6, 7, 13, 42, 91 and 365 to the four transformations, six processes, seven dimensions and thirteen principalities. The records name these elements. None is described here, so no cross-reference is written without inventing it.
-6. Whether each of the six numbers takes an identifier, and in which scheme.
+5. **The architecture itself**, including the map from 6, 7, 13, 42, 91 and 365 to the four transformations, six processes, seven dimensions and thirteen principalities. Shane Marshall leads this mapping with ChatGPT. The records name these elements and do not describe them.
+6. The name and place of the one authoritative architecture reference.
+7. Whether each of the six numbers takes an identifier, and in which scheme.
