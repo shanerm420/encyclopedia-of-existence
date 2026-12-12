@@ -14,9 +14,9 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Public website | None |
 | Chapters written | None |
 | Framework records | 4, in `framework/`: `F-001` `unintentional-consequences.md`, `F-002` `thirteenth-principality.md`, `F-003` `information-as-transformation.md`, `F-004` `life-as-exploration.md` |
-| Master architecture reference | `framework/master-architecture-of-existence.md`, **structure only**, revision 1 |
+| Master architecture reference | `framework/master-architecture-of-existence.md`, **structure only**, revision 2 |
 | Supporting framework files | `registry.md`, `record-statuses.md`, `corrections.md`, `foundational-numbers.md`, `roles-and-authorship.md`, `agent-infrastructure.md`, `architecture-working-map.md`, `master-architecture-source-inventory.md` |
-| Principalities with a definition recorded here | 1 of 13, provisionally. Project history is not measured here. |
+| Principalities with a definition recorded here | 0 of 13. `P-13` has a provisional clarification, not a definition. Project history is not measured here. |
 | Implementation tasks open | None. Conceptual content is developed by Shane Marshall with ChatGPT before it is written here. |
 | Research agents | Investigators, never architects. Six per batch, twenty live at most. |
 
@@ -97,7 +97,7 @@ Five structures are named, and they are **not interchangeable**: six foundationa
 
 The four transformations are named: Transformance, Transformation, Transcendence and Transalignment. They are **not numbered**, and no identifier is assigned to a name yet.
 
-The six numbers hold **one parent identifier**, `NA-01`. There are no identifiers `NA-02` to `NA-07`.
+The six numbers hold **one parent identifier**, `NA-01`. No subordinate identifier exists today.
 
 ## Research agents
 
