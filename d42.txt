@@ -1,0 +1,8 @@
+--- baseline-42.md	2026-12-12 06:58:07.597508961 +0000
++++ after-42.md	2026-12-12 06:59:10.984205072 +0000
+@@ -154 +154 @@
+-- **42 has no regular figurate reading.** It is a rectangle, 6 by 7. It is not triangular (T(8) = 36, T(9) = 45) and not hexagonal (H(4) = 28, H(5) = 45).
++- **42 has no non-degenerate filled regular-polygon reading.** It is a rectangle, 6 by 7. It is not triangular (T(8) = 36, T(9) = 45) and not hexagonal (H(4) = 28, H(5) = 45).
+@@ -259 +259 @@
+-4. **42 has no regular figurate figure.** Its only exact arrangement in the standard families is a 6-by-7 grid.
++4. **42 has no non-degenerate filled regular-polygon figure.** Its only exact arrangement in the standard families is a 6-by-7 grid.

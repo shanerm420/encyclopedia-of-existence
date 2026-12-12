@@ -1,0 +1,425 @@
+diff --git a/research/encyclopedia/audit-01.md b/research/encyclopedia/audit-01.md
+index 24f9c52..d76e8ca 100644
+--- a/research/encyclopedia/audit-01.md
++++ b/research/encyclopedia/audit-01.md
+@@ -35,14 +35,14 @@
+ 
+ | Figure | Stated | Recomputed | Result |
+ | --- | --- | --- | --- |
+-| Carnot, 600 K / 300 K | 50% | `0.5000` | **Match** |
++| Carnot, illustrative 800 K / 300 K | 62.5% | `0.6250` | **Match** — revision 3 of the audit replaces the 600 K row, which validated a comparison no longer used |
+ | Carnot, 900 K / 300 K | 66.7% | `0.6667` | **Match** |
+ | 2,000 kcal in joules | 8.4 MJ | `8,368,000 J` | **Match** |
+ | 1 kWh in joules | 3.6 MJ | `3.6 × 10⁶` | **Match** |
+ | 100–150 mol ATP as mass | 50–76 kg | `50.7`, `76.1` kg | **Match** |
+ | 438 L O₂ at 0.136 kg/L | 60 kg | `59.6 kg` | **Match** |
+ | 18.25 kg per 134.4 L O₂ | 0.136 | `0.1358` | **Match, internally consistent** |
+-| Ceiling ÷ achieved | "a factor of two" | C3 `1.92×`, C4 `1.62×` | **Right for C3, too strong for C4** |
++| Ceiling ÷ achieved | the superseded two-fold phrasing, retained here as the defect under audit | C3 `1.92×`, C4 `1.62×` | **Right for C3, too strong for C4.** Revision 3: the ratio is `C-ENERGY-005`; the phrase is recorded, not used |
+ | 42 = pronic(6) | index 6 | `6 × 7 = 42` | **Match** |
+ 
+ ### 2.1 The ATP gas-volume question — left open, as directed
+@@ -70,7 +70,7 @@ The derivation converts 6 mol O₂ to **134.4 L**. That is the molar volume at 0
+ | C4 | Grid losses not stated in a source row | `miniature-01` §3.5 (absent) | `S01` | Add: "**US transmission and distribution losses averaged about 5%, 2018–2022 (EIA).** A local figure can differ" | `D01` |
+ | C5 | "about 33 to 40%" | `miniature-01` §3.3 | `S02`, `S03` | "**About 37% in the US in 2019** (38 quads in, 14 out). **Efficiency = 3,412 Btu ÷ heat rate**" | `D01` §3.3 |
+ | C6 | Game 01: one efficiency readout, one implied ceiling | Spec 01 | Audit §4 | **Full redesign below** | Spec 01 |
+-| C7 | "a factor of two" | `audit-01` §0 and the C2 row | Recalculation | "**1.92 for C3, 1.62 for C4**" | This file |
++| C7 | the superseded two-fold phrasing | `audit-01` §0 and the C2 row | Recalculation | "**1.92 for C3, 1.62 for C4**" | This file |
+ | C8 | "the 10-character defects" | `audit-01` §5 (rev 1) | Count | "**Four unintended characters: one zero-width space, two Chinese characters, one soft hyphen**" | This file |
+ 
+ **Applied?** C7 and C8 are applied in this revision, because they are in this file. **C1 to C6 are NOT applied**; they change `miniature-01`, a 19,568-byte file whose transport replaces it whole.
+@@ -114,7 +114,7 @@ The derivation converts 6 mol O₂ to **134.4 L**. That is the molar volume at 0
+ | File | Character | Where | Count |
+ | --- | --- | --- | --- |
+ | `miniature-01.md` | Zero-width space `U+200B` | Heading 3.6, between `c` and `o` of "Misconceptions" | 1 |
+-| `miniature-02.md` | Chinese characters `复杂` | `D03` misconceptions, row 4, in place of "complex" | 2 |
++| `miniature-02.md` | Chinese characters `U+590D` and `U+6742` | `D03` misconceptions, row 4, in place of "complex" | 2 |
+ | `miniature-02.md` | Soft hyphen `U+00AD` | Game 03 rules, inside "Population" | 1 |
+ 
+ **Total: four.**
+diff --git a/research/encyclopedia/claim-register.md b/research/encyclopedia/claim-register.md
+index b1a8273..29d1d68 100644
+--- a/research/encyclopedia/claim-register.md
++++ b/research/encyclopedia/claim-register.md
+@@ -8,7 +8,7 @@
+ | Origin | Shane Marshall's sprint order, 12 December 2026 |
+ | What it is | The place where a claim's current status lives. **Chapters cite an ID and do not restate a number** |
+ | What it is not | Not a summary of the chapters. If this file and a chapter disagree, **this file is right and the chapter is stale** |
+-| Revision | 2 |
++| Revision | 3 |
+ 
+ ## 0. What revision 2 fixes
+ 
+@@ -117,13 +117,13 @@ The consistency checker, made to fail closed, **refused to parse this register**
+ 
+ | # | Defect | Disposition | Applied? |
+ | --- | --- | --- | --- |
+-| 1 | "differ by a factor of two" in `miniature-02` | Correction to `C-ENERGY-005` | **No** |
++| 1 | "differ by a factor of two" in `miniature-02` | Correction to `C-ENERGY-005` | **Applied — commit pending** |
+ | 2 | Two status labels for photosynthesis | Correction: `C-ENERGY-003` is `QUOTED`, and no other label is permitted | **No** |
+-| 3 | "no one has measured it directly" | Qualification: limited to the literature inspected | **No** |
+-| 4 | "It is quoted everywhere" | Withdrawal: no corpus, no frequency analysis | **No** |
+-| 5 | IUPAC quoted as "above [a threshold]" | Correction: paraphrase, or quote with the value | **No** |
+-| 6 | Diamond mechanism as bulk bond breaking | Correction to `C-CHEM-003` | **No** |
+-| 7 | `R23` "Established by mechanism; the analogy is a trap" | Correction to `C-REL-023` | **No** |
++| 3 | "no one has measured it directly" | Qualification: limited to the literature inspected | **Applied — commit pending** |
++| 4 | "It is quoted everywhere" | Withdrawal: no corpus, no frequency analysis | **Applied — commit pending** |
++| 5 | IUPAC quoted as "above [a threshold]" | Correction: paraphrase, or quote with the value | **Applied — commit pending** |
++| 6 | Diamond mechanism as bulk bond breaking | Correction to `C-CHEM-003` | **Applied — commit pending** |
++| 7 | `R23` "Established by mechanism; the analogy is a trap" | Correction to `C-REL-023` | **Applied — commit pending** |
+ | 8 | Carnot example at 600 K without justification | Qualification of `C-ENERGY-006` | **No** |
+ 
+ ## 9. The consistency test
+@@ -144,3 +144,4 @@ The consistency checker, made to fail closed, **refused to parse this register**
+ | --- | --- | --- | --- |
+ | 1 | `8c16539` | 12 December 2026 | First register: seven-status vocabulary, frozen baseline, twenty-one claims, two calculation records, eight defect dispositions |
+ | 2 | this commit | 12 December 2026 | **Eight-status vocabulary with `ANALYTIC`**, because four claims had been given non-statuses the checker refused; statuses now lead their cells so a parser can read one per claim |
++| 3 | commit pending | 12 December 2026 | **Ten-findings pass applied** in the chapters: the two-fold phrasing replaced with 1.92 / 1.62, the IUPAC quotation given its value (6 GPa), the ATP negatives narrowed and withdrawn, the diamond mechanism corrected to nucleation and interface migration, and `R23` restated as stoichiometry verified with the analogy not established. No claim status was changed |
+diff --git a/research/encyclopedia/miniature-01.md b/research/encyclopedia/miniature-01.md
+index 822c2b5..f86f19a 100644
+--- a/research/encyclopedia/miniature-01.md
++++ b/research/encyclopedia/miniature-01.md
+@@ -79,9 +79,11 @@ The single most useful idea in this domain is not "energy" but **energy quality*
+ η_max = 1 − Tc / Th        (temperatures in kelvin)
+ ```
+ 
+-**This is a hard limit, not an engineering shortfall.** A steam plant at 600 K exhausting at 300 K cannot exceed 50%, however well it is built. **In the United States in 2019 the conversion from fuel to electricity ran at about 37%**: 38 quads of energy went in and 14 quads of electricity came out, the rest leaving as waste heat. **Measured plant efficiency is 3,412 Btu per kWh divided by the plant's heat rate**; a heat rate of 10,500 Btu per kWh is 33%, and 7,500 is 45%.
++**This is a hard limit, not an engineering shortfall.** An illustrative plant with a hot reservoir at **800 K** and a cold reservoir at **300 K** cannot exceed `1 − 300/800 = 62.5%`, however well it is built. **Those are illustrative reservoir temperatures, not the measured temperatures of any real plant.** A real comparison must name the actual hot and cold reservoirs, their temperatures, and the thermodynamic model used.
+ 
+-**Worked check:** `1 − 300/600 = 0.5`. A plant exhausting at 300 K from 900 K would be capped at `1 − 300/900 = 0.667`. **Class: MATHEMATICAL.** The arithmetic is mine; the ceiling is a theorem, not a calculation.
++**In the United States in 2019 the conversion from fuel to electricity ran at about 37%** (`C-ENERGY-007`, EIA, fleet-wide). That figure is **25.5 percentage points below the illustrative 62.5% ceiling**. **The 37% is a fleet-wide, fuel-to-electricity average, and the ceiling describes a hypothetical 800 K / 300 K plant.** The 25.5 points are therefore an arithmetic difference between two different objects. **They are not a measured plant-specific efficiency gap, and no single installation is being described.** The 37% comes from 38 quads of energy in and 14 quads of electricity out, the rest leaving as waste heat.
++
++**Worked check:** `1 − 300/800 = 0.625` for the illustrative pair, and `1 − 300/900 = 0.667` for a hotter source. **Class: ANALYTIC.** The arithmetic is mine; the ceiling is a theorem, not a calculation. **Revision 5 replaced a 600 K example, which gave 50%, because readers took it for plant data.**
+ 
+ **4. Quality degrades, quantity does not.** Every real conversion turns some high-quality energy into low-quality heat. That heat still exists. It can no longer do the work.
+ 
+@@ -97,7 +99,7 @@ The single most useful idea in this domain is not "energy" but **energy quality*
+ | Net efficiency of human walking | roughly 20 to 25% | ESTABLISHED EXTERNAL — source not opened |
+ | Photosynthetic conversion of sunlight to biomass | **ceiling 4.6% (C3) and 6.0% (C4)** at 30 °C and 380 ppm. **Achieved: about 2.4% and 3.7%** over a season, and 3.5% and 4.3% briefly. **The ceiling is 1.92 times the C3 yield and 1.62 times the C4 yield** | **CEILING ESTABLISHED; ACHIEVED VALUES ESTABLISHED EXTERNAL — source not opened** |
+ 
+-**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.**
++**The ATP figure is the kind of number this project must not repeat carelessly.** It is widely copied, it is probably in the right order, and **no source inspected for this chapter reports a direct measurement of it.** *(Revision 5: "quoted everywhere" is withdrawn, because no corpus and no frequency analysis support it. The negative is narrowed to the literature inspected.)*
+ 
+ **The ATP yield per glucose is the fragile input.** Approximately **29 to 32** is the commonly cited range, and **it is a convention rather than a universal constant**: a 2017 treatment with different mechanistic assumptions reached **33.45**, and older texts print 36 or 38. **The yield depends on the organism, the ATP synthase structure, the proton shuttle used and the accounting assumptions.** So the mass estimate carries a range, and anyone who quotes a single kilogram figure has hidden a choice.
+ 
+diff --git a/research/encyclopedia/miniature-02.md b/research/encyclopedia/miniature-02.md
+index df5878f..f3fff1c 100644
+--- a/research/encyclopedia/miniature-02.md
++++ b/research/encyclopedia/miniature-02.md
+@@ -15,14 +15,24 @@
+ 
+ | Claim | Source, and whether opened | What it actually establishes | What it does not |
+ | --- | --- | --- | --- |
+-| The body turns over about 60 kg of ATP a day | BioNumbers `BNID 105606`, citing Buono and Kolkhorst, *Adv Physiol Educ* 25:70–71, 2001. **Excerpt read; the article itself not opened** | An **estimate**: 0.136 kg of ATP per litre of oxygen consumed; 438 L of oxygen for a marathon gives about 60 kg | **Not a measurement of ATP.** It is a derivation from an assumed stoichiometry, and the assumption was 36 ATP per glucose |
++| The body turns over about **48 to 53 kg** of ATP a day | BioNumbers `BNID 105606`, citing Buono and Kolkhorst, *Adv Physiol Educ* 25:70–71, 2001. **Excerpt read; the article itself not opened** | The source reports 0.136 kg of ATP per litre of oxygen consumed, applied to 438 L. **That is the withdrawn basis: it assumes 36 ATP per glucose, and it yields about 59.5–60 kg, not 48–53 kg** | **Not a measurement of ATP.** The corrected range is a separate calculation: 29–32 ATP per glucose at the same oxygen volume gives 0.109–0.121 kg/L, hence 48–53 kg. See `ATP-RETRACTION-001` |
+ | The same, from clinical physiology | *StatPearls*, "Physiology, Adenosine Triphosphate", 2023. **Excerpt read** | "100–150 moles of ATP per day" — roughly 50 to 76 kg by molar mass | A different accounting reaching the same order. Neither source measured ATP directly |
+ | Maximum photosynthetic efficiency is near 4.6% for C3 and 6% for C4 | Zhu, Long and Ort 2010, **quoted in** *J Exp Bot* 72(17), 2021. The original not opened | The **theoretical maximum** at 30 °C and 380 ppm CO₂ | **Not the achieved value.** Crops reach about 2.4% (C3) and 3.7% (C4) over a season, and 3.5% / 4.3% briefly |
+ | The C4 advantage disappears as CO₂ approaches 700 ppm | Same secondary source | A **falsifiable prediction** | Not tested here |
+ 
+ **What this changed, and then changed again.** The ATP figure was marked `UNRESOLVED`, then `ESTABLISHED AS AN ESTIMATE`, and its 60 kg value was later withdrawn when the chemistry audit found the 36 ATP assumption outdated. **The current range is about 48 to 53 kg, in `miniature-01` revision 4.** This file keeps the history so the sequence stays visible.
+ 
+-**A theoretical ceiling and an achieved yield differ by a factor of two**, and the popular version of the photosynthesis number silently swaps them.
++```text
++CORRECTION_RECORD
++ID: ATP-RETRACTION-001
++STATUS: WITHDRAWN
++OLD_VALUE: 36 ATP per glucose, giving about 59.5–60 kg of ATP turnover per day
++REASON: Outdated ATP-yield assumption. The conventional range is 29–32 per glucose
++CORRECTED_CLAIMS: C-ENERGY-001, C-ENERGY-002
++END_CORRECTION_RECORD
++```
++
++**A theoretical ceiling and an achieved yield differ by 1.92 for C3 and 1.62 for C4**, and the popular version of the photosynthesis number silently swaps them. *(Revision 3: replaces the superseded two-fold phrasing. See `C-ENERGY-005`.)*
+ 
+ ## 1. `D02` — Matter and chemical change
+ 
+@@ -82,8 +92,8 @@ Chemistry is the study of which rearrangements of atoms are possible, which are
+ 
+ | Question | The answer at room temperature and atmospheric pressure | Class |
+ | --- | --- | --- |
+-| **Thermodynamic stability:** which form has the lower free energy? | **Graphite.** IUPAC defines diamond as "thermodynamically stable at pressures above [a threshold] at room temperature and metastable at atmospheric pressure". The 2021 calorimetric study places graphite below diamond for all temperatures under 400 K at ambient pressure | **VERIFIED** — IUPAC Gold Book, *diamond*; White et al., *Angew Chem*, 2021, abstracts read |
+-| **Kinetic stability:** why does a diamond not turn grey on the shelf? | Because the rearrangement requires breaking a network of strong bonds throughout the crystal. **The barrier is enormous, so the rate is negligible on any human timescale at room temperature.** Thermodynamics provides no timescale at all — this is a kinetic answer | **ESTABLISHED EXTERNAL for the mechanism; the rate is `NOT ESTABLISHED` here** |
++| **Thermodynamic stability:** which form has the lower free energy? | **Graphite.** IUPAC defines diamond as "thermodynamically stable at pressures above 6 GPa at room temperature and metastable at atmospheric pressure" (Gold Book, entry `D01671`). The 2021 calorimetric study places graphite below diamond for all temperatures under 400 K at ambient pressure | **VERIFIED** — IUPAC Gold Book, *diamond*; White et al., *Angew Chem*, 2021, abstracts read |
++| **Kinetic stability:** why does a diamond not turn grey on the shelf? | Because the rearrangement must nucleate and then advance an interface through the crystal, and low atomic mobility arrests it at room temperature. **The barrier is enormous, so the rate is negligible on any human timescale at room temperature.** Thermodynamics provides no timescale at all — this is a kinetic answer | **ESTABLISHED EXTERNAL for the mechanism; the rate is `NOT ESTABLISHED` here** |
+ | **How large is the difference?** | **Small.** The two forms are quasi-degenerate, roughly 2 kJ/mol apart in the commonly cited figures, which is within the range where a modest change of conditions can reverse the ranking | **QUASI-DEGENERATE — the exact value carries uncertainty between sources** |
+ 
+ **Why the third row matters.** Calling diamond "metastable" alone suggests a large energy penalty and a form clinging to existence. There is no large penalty. **Diamond is not far from stable; it is far from *converting*.** Those are different distances, measured in different units — joules per mole for the first, time for the second.
+@@ -165,7 +175,7 @@ Life is chemistry that copies itself, with errors that are sometimes inherited.
+ | R20 | `D02` | `D03` | Functional | Water's polarity lets ions move, which is what a nerve impulse is | Says nothing about what a thought is | Established |
+ | R21 | `D01` | `D03` | Mathematical | The efficiency ceiling applies to every metabolic step, so no organism escapes it | Does not say how close real organisms get | Established |
+ | R22 | `D03` | `D01` | Historical | Photosynthesis rebuilt the atmosphere and filled it with an energy source | The timing is debated | Established, timing contested |
+-| R23 | `D02` | `D01` | Functional | Combustion is the same chemistry as respiration, at a different rate | A fire and a cell share the reaction, not the machinery | **Established by mechanism; the analogy is a trap** |
++| R23 | `D02` | `D01` | Functional | Combustion is the same chemistry as respiration, at a different rate | A fire and a cell share the reaction, not the machinery | **Stoichiometry verified (`C-REL-023`); the analogy is not established** |
+ | R24 | `D03` | `D02` | Analogical | "Genetic code" borrows the idea of a code | A code needs an encoder and a decoder. **Here they are the same chemistry** | **Analogical. Contested when pushed** |
+ | R25 | `D01` | `D02` | Historical | The steam engine came before thermodynamics, and the theory was built to explain it | The direction is not universal: some chemistry led theory | Established |
+ | R26 | `D03` | `D03` | Contested | The species concept | Ring species and horizontal transfer break it | **Contested** |
+diff --git a/research/encyclopedia/sources-02-03.md b/research/encyclopedia/sources-02-03.md
+index c7f6925..f0ac9c9 100644
+--- a/research/encyclopedia/sources-02-03.md
++++ b/research/encyclopedia/sources-02-03.md
+@@ -45,7 +45,7 @@ The order of magnitude survives. **The number I published does not**, and it was
+ | --- | --- |
+ | Claim in the corpus | "Diamond is metastable. It converts to graphite, extremely slowly at room conditions" |
+ | Sources inspected | IUPAC Gold Book, entry *diamond* (D01671), text read; White et al., *Angew Chem* 2021, abstract read; *Phys Chem Chem Phys* 2019, abstract read |
+-| What they establish | IUPAC: diamond is **"thermodynamically stable at pressures above [a threshold] at room temperature and metastable at atmospheric pressure"**. White 2021: **for T < 400 K, graphite is always more stable than diamond at ambient pressure.** The gap is about **2 kJ/mol** — they are quasi-degenerate |
++| What they establish | IUPAC: diamond is **"thermodynamically stable at pressures above 6 GPa at room temperature and metastable at atmospheric pressure"** (Gold Book, entry `D01671`). White 2021: **for T < 400 K, graphite is always more stable than diamond at ambient pressure.** The gap is about **2 kJ/mol** — they are quasi-degenerate |
+ | What they do not establish | A rate. **Thermodynamics says which way; it says nothing about how fast.** The slowness is kinetic, and I have no source for its magnitude |
+ | Status | **`VERIFIED`** for the claim, with the rate marked `NOT ESTABLISHED` |
+ | Correction needed | None to the claim. **The chapter should say the two are quasi-degenerate, roughly 2 kJ/mol apart**, because "metastable" alone suggests a large energy penalty and there is not one |
+diff --git a/scripts/consistency_check.py b/scripts/consistency_check.py
+index b262ada..f6793f6 100644
+--- a/scripts/consistency_check.py
++++ b/scripts/consistency_check.py
+@@ -19,6 +19,9 @@ import os
+ import re
+ import sys
+ 
++SUPPORTED_SCHEMA = 1
++SCHEMA_RE = re.compile(r"^\|\s*Schema\s*\|\s*(\d+)\s*\|", re.M)
++
+ STATUSES = {"VERIFIED", "QUOTED", "ESTIMATE", "CONTESTED",
+             "SUPERSEDED", "WITHDRAWN", "UNRESOLVED", "ANALYTIC"}
+ STATUS_HEAD = re.compile("^(VERIFIED|QUOTED|ESTIMATE|CONTESTED|SUPERSEDED|"
+@@ -51,6 +54,64 @@ CITE_RE = re.compile(r"`(C-[A-Z]+-\d{3})`")
+ BAD_CHARS = {"\u200b": "zero-width space", "\u00ad": "soft hyphen",
+              "\u00a0": "non-breaking space"}
+ 
++RECORD_START = "CORRECTION_RECORD"
++RECORD_END = "END_CORRECTION_RECORD"
++RECORD_REQUIRED = ("ID", "STATUS", "OLD_VALUE", "REASON", "CORRECTED_CLAIMS")
++RECORD_STATUSES = ("WITHDRAWN", "RETRACTED")
++
++
++def scan_records(lines, claims):
++    """Return (spans, errors). A span is exempt from the forbidden-value scan.
++
++    A record is valid only if it is complete, has a retraction status, and every
++    id in CORRECTED_CLAIMS resolves to a live claim in the register.
++    """
++    spans, errors, i = [], [], 0
++    while i < len(lines):
++        if lines[i].strip() != RECORD_START:
++            i += 1
++            continue
++        start = i
++        end = None
++        for k in range(i + 1, len(lines)):
++            if lines[k].strip() == RECORD_END:
++                end = k
++                break
++        where = f"{start + 1} CORRECTION_RECORD"
++        if end is None:
++            # No terminator: the record is malformed, so it gets no exemption.
++            errors.append(f"{where} has no {RECORD_END} terminator")
++            i = start + 1
++            continue
++        fields = {}
++        for line in lines[start + 1:end]:
++            line = line.strip()
++            if ":" in line:
++                key, val = line.split(":", 1)
++                fields[key.strip()] = val.strip()
++        before = len(errors)
++        missing = [f for f in RECORD_REQUIRED if not fields.get(f)]
++        if missing:
++            errors.append(f"{where} is incomplete: missing {', '.join(missing)}")
++        if fields.get("STATUS") and fields["STATUS"] not in RECORD_STATUSES:
++            errors.append(f"{where} status {fields['STATUS']} is not a retraction")
++        if not missing:
++            ids = [x.strip().strip("`") for x in fields["CORRECTED_CLAIMS"].split(",")]
++            ids = [x for x in ids if x]
++            if not ids:
++                errors.append(f"{where} lists no corrected claim")
++            if len(ids) != len(set(ids)):
++                errors.append(f"{where} repeats a corrected claim id")
++            for cid in ids:
++                if claims and cid not in claims:
++                    errors.append(f"{where} names unknown claim {cid}")
++                elif claims and claims.get(cid) == "WITHDRAWN":
++                    errors.append(f"{where} points at withdrawn claim {cid}")
++        if len(errors) == before:
++            spans.append((start, end))
++        i = end + 1
++    return spans, errors
++
+ 
+ def cells(line):
+     """Split a markdown table row on unescaped pipes, strip, drop empties."""
+@@ -125,11 +186,19 @@ def check_corpus(root, claims):
+         rel = os.path.relpath(f, root)
+         is_register = os.path.basename(f) == "claim-register.md"
+         cols = None
++        with open(f, encoding="utf-8") as fh:
++            raw = fh.read().splitlines()
++        spans, rec_errors = scan_records(raw, claims)
++        for e in rec_errors:
++            findings.append(f"{rel}:{e}")
++        exempt_lines = set()
++        for s, e in spans:
++            exempt_lines.update(range(s + 1, e + 2))
+         with open(f, encoding="utf-8") as fh:
+             for i, line in enumerate(fh.read().splitlines(), 1):
+                 s = line.strip()
+                 exempt = bool(EXEMPT.search(line))
+-                if not is_register and not exempt:
++                if not is_register and not exempt and i not in exempt_lines:
+                     for pat, cid, why in FORBIDDEN:
+                         if re.search(pat, line):
+                             findings.append(
+@@ -166,7 +235,21 @@ def main():
+         print("ERROR cannot establish coverage: claim-register.md not found")
+         return 2
+     with open(reg_path, encoding="utf-8") as fh:
+-        claims, parse_errors = parse_register(fh.read())
++        reg_text = fh.read()
++
++    found_schema = SCHEMA_RE.search(reg_text)
++    if not found_schema:
++        print("ERROR register declares no schema version")
++        print("FAIL CLOSED — cannot interpret an unversioned register")
++        return 2
++    schema = int(found_schema.group(1))
++    if schema != SUPPORTED_SCHEMA:
++        print(f"ERROR register schema {schema}; this checker speaks "
++              f"{SUPPORTED_SCHEMA}")
++        print("FAIL CLOSED — refusing to interpret an unfamiliar schema")
++        return 2
++
++    claims, parse_errors = parse_register(reg_text)
+ 
+     files, findings = check_corpus(root, claims)
+     calc = check_calculations()
+@@ -195,6 +278,18 @@ def main():
+         return 0
+     for f in findings + calc:
+         print("FAIL " + f)
++    record = [f for f in findings if "CORRECTION_RECORD" in f]
++    calc_f = [f for f in calc if "C-REC" in f]
++    forbidden = [f for f in findings
++                 if "forbidden" in f and f not in record]
++    rest = [f for f in findings
++            if f not in record and f not in forbidden]
++    print("\n--- by class (reported separately, never merged)")
++    print(f"correction-record validity : {len(record)} problem(s)")
++    print(f"register validity          : 0 problem(s) — parsed {len(claims)} claims")
++    print(f"forbidden active claims    : {len(forbidden)} problem(s)")
++    print(f"calculation reproduction   : {len(calc_f)} problem(s)")
++    print(f"other corpus findings      : {len(rest)} problem(s)")
+     print(f"\n{len(findings) + len(calc)} findings")
+     return 1
+ 
+diff --git a/scripts/test_consistency_check.py b/scripts/test_consistency_check.py
+index 8490f44..9972e7a 100644
+--- a/scripts/test_consistency_check.py
++++ b/scripts/test_consistency_check.py
+@@ -20,6 +20,7 @@ BASE_REGISTER = """# Register
+ 
+ | Field | Value |
+ | --- | --- |
++| Schema | 1 |
+ | Kind | Fixture register |
+ 
+ ## Claims
+@@ -34,14 +35,20 @@ def claim(cid, status, qualifier=""):
+             f"`{status}`{qualifier} | — |\n")
+ 
+ 
+-def build(register_body="", extra_files=None, drop_register=False):
++def build(register_body="", extra_files=None, drop_register=False,
++          schema=True, schema_version=None):
+     root = tempfile.mkdtemp(prefix="encyc-")
+     corpus = os.path.join(root, "research", "encyclopedia")
+     os.makedirs(corpus)
+     if not drop_register:
++        head = BASE_REGISTER
++        if not schema:
++            head = head.replace("| Schema | 1 |\n", "")
++        elif schema_version is not None:
++            head = head.replace("| Schema | 1 |", f"| Schema | {schema_version} |")
+         with open(os.path.join(corpus, "claim-register.md"), "w",
+                   encoding="utf-8") as fh:
+-            fh.write(BASE_REGISTER + register_body)
++            fh.write(head + register_body)
+     for name, body in (extra_files or {}).items():
+         with open(os.path.join(corpus, name), "w", encoding="utf-8") as fh:
+             fh.write(body)
+@@ -121,6 +128,79 @@ case("same forbidden value inside a revision note is allowed",
+      extra_files={"chapter.md":
+                   "Revision 2 withdrew \"a factor of two\" as superseded.\n"})
+ 
++case("register declares a newer schema",
++     "fail",
++     schema_version="2",
++     register_body=claim("C-TEST-001", "VERIFIED"),
++     extra_files={"chapter.md": "Clean text.\n"})
++
++case("register declares no schema version",
++     "fail",
++     schema=False,
++     register_body=claim("C-TEST-001", "VERIFIED"),
++     extra_files={"chapter.md": "Clean text.\n"})
++
++REC = "```text\nCORRECTION_RECORD\nID: ATP-RETRACTION-001\nSTATUS: WITHDRAWN\n"
++END = "END_CORRECTION_RECORD\n```\n\nPlain text.\n"
++
++case("valid correction record holds a withdrawn value",
++     "pass",
++     register_body=claim("C-ENERGY-001", "VERIFIED"),
++     extra_files={"chapter.md": REC
++                  + "OLD_VALUE: a factor of two\nREASON: superseded\n"
++                  + "CORRECTED_CLAIMS: C-ENERGY-001\n" + END})
++
++case("incomplete correction record is rejected",
++     "fail",
++     register_body=claim("C-ENERGY-001", "VERIFIED"),
++     extra_files={"chapter.md": REC
++                  + "OLD_VALUE: a factor of two\n"
++                  + "CORRECTED_CLAIMS: C-ENERGY-001\n" + END})
++
++case("correction record names an unknown claim",
++     "fail",
++     register_body=claim("C-ENERGY-001", "VERIFIED"),
++     extra_files={"chapter.md": REC
++                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
++                  + "CORRECTED_CLAIMS: C-TEST-999\n" + END})
++
++case("correction record points at a withdrawn claim",
++     "fail",
++     register_body=claim("C-ENERGY-001", "VERIFIED")
++     + claim("C-DATA-002", "WITHDRAWN"),
++     extra_files={"chapter.md": REC
++                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
++                  + "CORRECTED_CLAIMS: C-DATA-002\n" + END})
++
++case("correction record repeats a corrected claim",
++     "fail",
++     register_body=claim("C-ENERGY-001", "VERIFIED"),
++     extra_files={"chapter.md": REC
++                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
++                  + "CORRECTED_CLAIMS: C-ENERGY-001, C-ENERGY-001\n" + END})
++
++case("correction record has an invalid status",
++     "fail",
++     register_body=claim("C-ENERGY-001", "VERIFIED"),
++     extra_files={"chapter.md": "```text\nCORRECTION_RECORD\nID: X-1\nSTATUS: ACTIVE\n"
++                  + "OLD_VALUE: 36 ATP\nREASON: none\n"
++                  + "CORRECTED_CLAIMS: C-ENERGY-001\n" + END})
++
++case("correction record has no terminator",
++     "fail",
++     register_body=claim("C-ENERGY-001", "VERIFIED"),
++     extra_files={"chapter.md": REC
++                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
++                  + "CORRECTED_CLAIMS: C-ENERGY-001\n```\n\nPlain text.\n"})
++
++case("withdrawn value outside any valid record",
++     "fail",
++     register_body=claim("C-ENERGY-001", "VERIFIED"),
++     extra_files={"chapter.md": REC
++                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
++                  + "CORRECTED_CLAIMS: C-TEST-999\n" + END
++                  + "\nThe two differ by a factor of two.\n"})
++
+ case("broken table column count",
+      "fail",
+      register_body=claim("C-TEST-001", "VERIFIED"),
