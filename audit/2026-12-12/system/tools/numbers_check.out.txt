@@ -1,0 +1,73 @@
+== 1-13: arithmetic properties ==
+n | prime | factor | divisors | count | sigma | perfect | abundant | triangular | square | fib | highly-composite | pronic
+1 | False | 1 | [1] | 1 | 1 | False | False | True | True | True | True | False
+2 | True | 2 | [1, 2] | 2 | 3 | False | False | False | False | True | True | True
+3 | True | 3 | [1, 3] | 2 | 4 | False | False | True | False | True | False | False
+4 | False | 2^2 | [1, 2, 4] | 3 | 7 | False | False | False | True | False | True | False
+5 | True | 5 | [1, 5] | 2 | 6 | False | False | False | False | True | False | False
+6 | False | 2 x 3 | [1, 2, 3, 6] | 4 | 12 | True | False | True | False | False | True | True
+7 | True | 7 | [1, 7] | 2 | 8 | False | False | False | False | False | False | False
+8 | False | 2^3 | [1, 2, 4, 8] | 4 | 15 | False | False | False | False | True | False | False
+9 | False | 3^2 | [1, 3, 9] | 3 | 13 | False | False | False | True | False | False | False
+10 | False | 2 x 5 | [1, 2, 5, 10] | 4 | 18 | False | False | True | False | False | False | False
+11 | True | 11 | [1, 11] | 2 | 12 | False | False | False | False | False | False | False
+12 | False | 2^2 x 3 | [1, 2, 3, 4, 6, 12] | 6 | 28 | False | True | False | False | False | True | True
+13 | True | 13 | [1, 13] | 2 | 14 | False | False | False | False | True | False | False
+
+== Sequence membership ==
+triangular T1..T13: [1, 3, 6, 10, 15, 21, 28, 36, 45, 55, 66, 78, 91]
+squares 1..13: [1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144, 169]
+primes <= 13: [2, 3, 5, 7, 11, 13]
+highly composite <= 13: [1, 2, 4, 6, 12]
+perfect <= 13: [6]
+fibonacci <= 13: [1, 2, 3, 5, 8, 13]
+pronic <= 13: [2, 6, 12]
+
+== Claimed equations ==
+3 x 3 = 9                    ->    9  TRUE
+6 + 7 = 13                   ->   13  TRUE
+6 x 7 = 42                   ->   42  TRUE
+7 x 13 = 91                  ->   91  TRUE
+1 + 2 + ... + 13 = 91        ->   91  TRUE
+13 x 14 / 2 = 91             ->   91  TRUE
+4 x 91 + 1 = 365             ->  365  TRUE
+7 x 52 + 1 = 365             ->  365  TRUE
+
+== Relations between the equations ==
+4 x 91 = 364
+7 x 52 = 364
+13 x 28 = 364
+4 x 91 == 7 x 52 == 13 x 28: True
+So the two 365 equations are the same 364 + 1, not two independent facts.
+365 = 13^2 + 14^2: True
+365 = 10^2 + 11^2 + 12^2: True
+365 is prime: False factor: 5 x 73
+Tropical year 365.2422; calendar 365 differs by: 0.2422 days
+
+== Other properties often claimed ==
+91 = 7 x 13: True
+91 = T13: True
+91 is prime: False
+91 centered hexagonal: True k = 6
+42 = 6 x 7 pronic: True
+42 = Catalan(5): True Catalan 0..6: [1, 1, 2, 5, 14, 42, 132]
+42 = p(10): True
+42 factor: 2 x 3 x 7 divisors: [1, 2, 3, 6, 7, 14, 21, 42]
+13 is prime: True 13th prime: 41
+13 = Fibonacci F7: True
+13 = T3 + T4 (a false hypothesis): False because T3 + T4 = 16
+13 = 3^2 + 2^2: True
+13 is Wilson prime: True
+13 is emirp (13 and 31 both prime): True
+12 divisors: 6 12 proper-divisor sum: 16
+12 x 12 = 144, 12^2: 144
+6 is perfect: True
+9 = 3^2: True
+
+== Structure counts ==
+3 perspectives x 3 domains = 9 cells
+cells: [('observer', 'factual'), ('observer', 'conceptual'), ('observer', 'metaphorical'), ('system', 'factual'), ('system', 'conceptual'), ('system', 'metaphorical'), ('environment', 'factual'), ('environment', 'conceptual'), ('environment', 'metaphorical')]
+6 + 1 + 6 = 13
+12 + 1 = 13
+6 processes x 7 foundations = 42 pairings if every process maps to one foundation
+7 foundations x 13 principalities = 91

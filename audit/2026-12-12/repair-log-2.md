@@ -11,7 +11,7 @@ frozen; the commit is not an unfreeze.
 | ID | Status | Change | Check |
 | --- | --- | --- | --- |
 | D-01 | **CLOSED** | Step 3 branches on the learner's own result: above, matched, below. "My explanation still holds" and "I am not sure" are answers. A match is not called a failure | screen-tests: engine 0.625, 0.75, 0.50; diamond graphite, diamond |
-| D-02 | **CLOSED** | Tree committed; tag `audit-baseline-2026-12-12`; SHA-256 manifest of every file | `git ls-files` = 284; `sha256sum -c` on the manifest |
+| D-02 | **CLOSED** | Tree committed; tag `audit-baseline-2026-12-12`; SHA-256 manifest of every file | `git ls-files` = 284 at the baseline, 288 after the repair; `sha256sum -c` on the manifest |
 | D-03 | OPEN | No ethics basis for adults exists | — |
 | D-04 | **PARTLY** | The option groups no longer name the scoring category. Recognition is still possible because the expected assumption is still an option | screen-tests read the labels; no test can remove recognition |
 | D-05 | **CLOSED** | "Nothing", "none" and "nothing survived" are accepted in both fields, and the interface says so | screen-tests: engine 0.625 and diamond held with "nothing survived" |

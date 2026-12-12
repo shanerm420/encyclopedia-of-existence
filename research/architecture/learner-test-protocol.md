@@ -163,7 +163,7 @@ mix legacy sessions into a rate with current-instrument sessions.
 
 | Judgement | Question | Scale |
 | --- | --- | --- |
-| **Gate** — is it a reconstruction at all? | Does the output contain a changed *explanation*, or only changed procedure? | RECONSTRUCT / CORRECT / NEITHER |
+| **Gate** — is it a reconstruction at all? | Does the output contain a changed *explanation*, or only changed procedure? | RECONSTRUCT / CAUTIOUS / CORRECT / NEITHER |
 | **Quality** — how good is it? | Seven dimensions below | 0–3 each |
 
 A script can pass the gate and score low. A script can score well on four dimensions and fail the gate,

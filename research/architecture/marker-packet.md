@@ -111,7 +111,7 @@ participant assigned to the screen arm who did not withdraw; an unfinished sessi
 The pilot supports the mechanic in a scenario only if at least 3 of the first 5 screen participants there
 pass on either route. A scenario can fail while the other passes; that split is the finding.
 
-### Two flags, reported separately, never summed
+### Three flags, reported separately, never summed
 
 | Flag | Test | What it means |
 | --- | --- | --- |
@@ -182,7 +182,7 @@ answer, and it must not be used as one.**
 | Flags | **OVER-ADD** (D7 = 1). **Not** OVER-DISCARD: D3 = 2, the learner kept a true claim. |
 | Marker note | The learner kept one true claim and invented a timescale. That is a correct identification plus an unsupported addition. It is a different outcome from discarding something true. |
 
-**What this example is for:** it shows how a clause is quoted, how a low score is justified, how the two
+**What this example is for:** it shows how a clause is quoted, how a low score is justified, how the three
 flags differ, and how the pass condition fails even when the answer sounds confident. It is not a template
 for what to write.
 
@@ -194,15 +194,15 @@ for what to write.
 
 **Engine — screen participants**
 
-| Participant | D1 | D2 | D3 | D4 | D5 | D6 | D7 | Pass | OVER-DISCARD | OVER-ADD | Disputes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | | | | | |
+| Participant | D1 | D2 | D3 | D4 | D5 | D6 | D7 | Route | Pass | OVER-DISCARD | OVER-KEEP | OVER-ADD | Disputes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | | | | | | | |
 
 **Diamond — screen participants**
 
-| Participant | D1 | D2 | D3 | D4 | D5 | D6 | D7 | Pass | OVER-DISCARD | OVER-ADD | Disputes |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| | | | | | | | | | | | |
+| Participant | D1 | D2 | D3 | D4 | D5 | D6 | D7 | Route | Pass | OVER-DISCARD | OVER-KEEP | OVER-ADD | Disputes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| | | | | | | | | | | | | | |
 
 **Controls, per scenario** — same columns, reported separately, never pooled with the screen rows.
 
