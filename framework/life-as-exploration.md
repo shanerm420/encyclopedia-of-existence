@@ -8,7 +8,7 @@
 | Principle and analogy | Shane Marshall. |
 | Title | Its wording arrived with the principle, inside an instruction relayed by ChatGPT, and is attributed to Shane Marshall. **The attribution is uncertain.** See the provenance table. |
 | Wording by | Freebuff, from the instruction of 12 December 2026. Shane Marshall's sentences are quoted where quoted. |
-| Revision | 2. Revision 1 is unchanged and readable. |
+| Revision | 3. Revisions 1 and 2 are unchanged and readable. |
 | Claims made | This record contains **one metaphysical interpretation, clearly marked**, and **one physical distinction that is scientifically checkable**. They are kept apart in separate sections. |
 
 ## What this record holds
@@ -22,25 +22,27 @@ The record does not join them into one claim, because they are not the same kind
 
 ## Provenance, part by part
 
-Who supplied what. This is addition 1 of revision 2, and it corrects the flat attribution of revision 1.
+Who supplied what. Attribution records three things separately: **who originated an element**, **who formulated its wording**, and **who wrote the record**. This table follows that rule from revision 3. See `framework/roles-and-authorship.md`.
 
-| Part | Supplied by | Note |
+| Part | Origin | Formulation of the wording |
 | --- | --- | --- |
-| Life as a medium of exploration between a proposed spiritual realm and the physical universe | Shane Marshall | His proposition. The uncertainty is his: "one possible philosophical answer". |
-| The observation that biological organisms are not susceptible to electromagnetic pulses in the same way as electronic devices | Shane Marshall | Stated as an observation and a question, not as a mechanism. |
-| The creator-and-technology analogy | Shane Marshall | Quoted verbatim. |
-| "Nothing necessarily has a predetermined purpose simply because it exists" | Shane Marshall | Quoted. |
-| The seven steps from observation to new conditions | Shane Marshall | His list, in his order. |
-| The purpose principle | Shane Marshall | His wording, quoted. |
-| The twelve-step working cycle | Shane Marshall | His sequence. Freebuff laid it out as a text block. |
-| The list of relationships to map | Shane Marshall | His list. |
-| The wording of the instruction that carried all of the above | ChatGPT, relaying Shane Marshall's direction | Where a phrase above is quoted, the quote is his. The surrounding wording is the assistant's. |
-| The record's structure, headings and tables | Freebuff | Implementation. |
-| The scientific qualification in Part 2: architecture, failure mechanisms, thresholds, self-repair, the implanted-device example | Freebuff | Analysis written at the instruction's request. No source is cited, so it is provisional. Useful, and attributable to Freebuff. |
-| The mark on each of the eighteen cross-references | Freebuff | A judgement about how far each link has got. Shane Marshall may re-mark any of them. |
-| The five open questions | Freebuff | Questions raised *for* the architect, not positions attributed to him. |
-| Editorial judgements, for example calling one joint "the weakest" | Freebuff | Opinion, not finding. |
+| Life as a medium of exploration between a proposed spiritual realm and the physical universe | Shane Marshall | Shane Marshall. The uncertainty is his: "one possible philosophical answer". |
+| The observation that biological organisms are not susceptible to electromagnetic pulses in the same way as electronic devices | Shane Marshall | Shane Marshall. Stated as an observation and a question, not as a mechanism. |
+| The creator-and-technology analogy | Shane Marshall | Shane Marshall. Quoted verbatim. |
+| "Nothing necessarily has a predetermined purpose simply because it exists" | Shane Marshall | Shane Marshall. Quoted. |
+| The seven steps from observation to new conditions | Shane Marshall | Shane Marshall's sequence and order. Its wording was formulated and organised in the instruction drafted with ChatGPT, then relayed to Freebuff. |
+| The purpose principle | Shane Marshall | Shane Marshall. Quoted. |
+| The twelve-step working cycle | Shane Marshall | Shane Marshall's sequence. Its wording was organised in the drafted instruction. Freebuff laid it out as a text block. |
+| The list of relationships to map | Shane Marshall | Shane Marshall's list of targets. Its wording was formulated and organised in the drafted instruction. |
+| The wording of the instruction that carried all of the above | Shane Marshall | ChatGPT, drafting from Shane Marshall's ideas at his direction. Where a phrase above is quoted, the quote is his. |
+| The record's structure, headings and tables | Freebuff | Freebuff. Implementation. |
+| The scientific qualification in Part 2: architecture, failure mechanisms, thresholds, self-repair, the implanted-device example | Freebuff | Freebuff. Analysis written at the instruction's request. No source is cited, so it is provisional. Useful, and attributable to Freebuff. |
+| The mark on each of the eighteen cross-references | Freebuff | Freebuff. A judgement about how far each link has got. Shane Marshall may re-mark any of them. |
+| The five open questions | Freebuff | Freebuff. Questions raised *for* the architect, not positions attributed to him. |
+| Editorial judgements, for example calling one joint "the weakest" | Freebuff | Freebuff. Opinion, not finding. |
 | The title "Life as the medium of exploration and self-directed improvement" | **Uncertain** | It arrived with the principle, inside an assistant's instruction. It may be Shane Marshall's phrase or the assistant's summary. Recorded as uncertain rather than assigned to either. |
+
+Revision 2 attributed the seven steps and the list of relationships to Shane Marshall alone. Revision 3 corrects that: he originated them; the wording was formulated with ChatGPT. Nothing else in the table changes.
 
 ## Part 1: the metaphysical interpretation
 
@@ -185,8 +187,9 @@ These are questions, not positions attributed to Shane Marshall.
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | `e562b14` | 12 December 2026 | First record: the metaphysical interpretation, the preserved analogy, the physical distinction with its limits, the purpose principle, the working cycle, eighteen marked cross-references, and five open questions. |
-| 2 | this commit | 12 December 2026 | Adds the part-by-part provenance table, marks the title attribution as uncertain, attributes Part 2 and the cross-reference marks to Freebuff, and attributes the open questions to Freebuff. No substantive claim is changed or removed. |
+| 2 | `0678853` | 12 December 2026 | Adds the part-by-part provenance table, marks the title attribution as uncertain, attributes Part 2 and the cross-reference marks to Freebuff, and attributes the open questions to Freebuff. No substantive claim is changed or removed. |
+| 3 | this commit | 12 December 2026 | Corrects the provenance of the seven steps, the cycle and the list of relationships: Shane Marshall is their origin, and their wording was formulated and organised with ChatGPT. Splits the table into origin and formulation. No substantive claim is changed or removed. |
 
 ## Attribution
 
-Shane Marshall is the originating creator and principal architect of the Encyclopedia of Existence. The principle, the analogy, the purpose proposition, the seven steps and the cycle are his. Freebuff wrote the record's structure and the scientific qualification, and raised the open questions. Where the split is uncertain, the table above says so.
+Shane Marshall is the originating creator and principal architect of the Encyclopedia of Existence. The principle, the analogy, the purpose proposition, the seven steps and the cycle originate with him. Their wording was formulated and organised with ChatGPT at his direction. Freebuff wrote the record's structure and the scientific qualification, and raised the open questions. Where the split is uncertain, the table above says so.
