@@ -4,11 +4,12 @@
 | --- | --- |
 | Kind | Source record for one concept. **Not** a definition, and not a chapter. |
 | Identifier | `UFR-01`, **proposed**. Not entered in `framework/registry.md` yet. |
-| Status | `UNRESOLVED SOURCE — NAME AND ONE CLAIM HELD, DEFINITION ABSENT`. |
+| Status | `UNKNOWN — PROJECT HISTORY NOT YET SUPPLIED`. |
+| Evidence class | `UNRESOLVED SOURCE` — the name and one claim are held, and no definition is in this repository. Corrected field, revision 2; the meaning is unchanged. |
 | Origin | Shane Marshall. Named as his proposed organising principle. |
 | Wording by | Atlas (Freebuff). The name and its role are his; the two-register distinction is mine. |
 | Source material available | This conversation and the committed repository. **Nothing else.** |
-| Revision | 1. |
+| Revision | 2. |
 
 ## 1. What is held, exactly
 
@@ -65,8 +66,9 @@ The name contains a scope claim. Three readings are possible, and none is adopte
 | His name versus my analysis | The name and role are his; the register split is mine |
 | Established versus working definition | Neither exists for the organising claim |
 | Missing material versus undeveloped concept | **Mixed.** The term is his; whether a definition exists elsewhere is unknown |
+| A status versus an evidence class | Since revision 2, in two separate fields |
 
-**The last row is the difference from Fractoid and Fulcrumoid.** For those two, the instruction says a provisional definition exists. For Universal Frequency it says only that the principle is proposed. Both are recorded as gaps, and the gaps are not the same kind.
+**The fourth row is the difference from Fractoid and Fulcrumoid.** For those two, the instruction says a provisional definition exists, so their status is `NOT YET TRANSFERRED`. For Universal Frequency it says only that the principle is proposed, and whether a definition exists is unknown — so the status here is `UNKNOWN`. **Both are recorded as gaps, and the gaps are not the same kind.**
 
 ## 6. What this record does not do
 
@@ -86,3 +88,4 @@ The name contains a scope claim. Three readings are possible, and none is adopte
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | this commit | 12 December 2026 | First record: the name and role, the two registers, three readings of "universal", five questions, and the recovery condition. |
+| 2 | this commit | 12 December 2026 | **Field correction, no change of meaning.** `UNRESOLVED SOURCE` was a claim class occupying the Status field. Status is now `UNKNOWN — PROJECT HISTORY NOT YET SUPPLIED`, which differs from the other two records because whether a definition exists here is not known. The claim class has its own row. |
