@@ -17,7 +17,7 @@ CLOSED = {
     "D-12", "D-13", "D-18", "D-20", "D-21", "D-27", "D-28", "D-29",
 }
 PARTLY = {"D-04", "D-06", "D-19"}
-FIXED_TODAY = {"N1", "N2"}
+FIXED_TODAY = {"N1", "N2", "N8"}
 
 NEW = [
     ("N1", "MEDIUM", "learner-test-protocol.md:166", "Gate table omitted CAUTIOUS after the v3 change",
@@ -35,7 +35,12 @@ NEW = [
     ("N7", "LOW", "marker-packet.md section 5", "Worked example predates OVER-KEEP and Route C",
      "Text review", "None", "OPEN"),
     ("N8", "MEDIUM", "prototype/reconstruction.html CSS", "Revised-explanation field is 82 px and clips a 117 px answer",
-     "Browser measurement 19:45Z", "None", "OPEN"),
+     "Browser measurement 19:45Z", "min-height 84 to 140 px in both screens; re-measured 138/138 at 1440 and 390",
+     "CLOSED (verified in browser 20:02Z)"),
+    ("N9", "MEDIUM", "both screens", "A refresh destroys the whole session: no draft, no warning, no resume",
+     "Browser reload at 20:02Z: pred, why0 and result empty", "Proposed: beforeunload warning plus sessionStorage draft (participant-facing, not applied)", "OPEN"),
+    ("N10", "LOW", "both screens", "No input cap; finish took 847 ms at 10,000 characters in each field and grows faster than linear",
+     "Browser timing 20:02Z", "Proposed: cap or debounce longestRun", "OPEN"),
 ]
 
 

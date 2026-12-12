@@ -10,13 +10,14 @@ with the SHA-256 of the same path as committed at `8cadd70`, using
 | --- | --- | --- |
 | Tag resolves to the claimed commit | `git rev-parse audit-baseline-2026-12-12` | `8cadd702fb1edd06474fda18ba7c36ba32329369` |
 | The repair is downstream | `git merge-base --is-ancestor 8cadd70 HEAD` | exit 0 |
-| Manifest size | `wc -l baseline-sha256.txt` | 290 lines: 6 header, **284 file entries** |
+| Manifest size | `wc -l baseline-sha256.txt` | 290 lines: 5 header lines, 1 blank, **283 file entries** |
 | Manifest excludes itself | header says so; no self-entry | confirmed |
+| Baseline files at `8cadd70` | `git ls-tree -r --name-only 8cadd70 \| wc -l` | **284** |
 
-284 file entries is the correct count for the baseline: the repair commit adds four files
-(`control-pack.md`, `screen-tests.js`, `repair-log-2.md`, `screen-tests-after-repair.md`) and the audit
-subdirectory adds more, giving 288 tracked at `528c41e`. The two counts do not contradict; they measure
-two different commits.
+**Corrected 12 December 2026.** An earlier version of this file said 284 entries. The manifest holds
+**283** entries: 284 baseline files minus the manifest itself, which was created after the file list. A
+full sweep (`audit/2026-12-12/closure/tools/hash_sweep.py`) confirms the difference is exactly that one
+path. The two counts measure the same tree; 283 + 1 = 284.
 
 ## 2. Sample verification
 

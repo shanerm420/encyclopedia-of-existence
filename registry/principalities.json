@@ -1,0 +1,23 @@
+{
+  "schema": "freebuff-principality-register/1",
+  "measured_at_utc": "2026-12-12T20:05:00Z",
+  "source_of_names": "owner assignment, 12 December 2026",
+  "source_of_record": "src/framework/thirteenth-principality.md; src/framework/foundational-numbers.md",
+  "rule": "A name is not a definition. UNDEFINED means no definition file and no agreed definition exists. PROPOSED means a written interpretation exists and has not been reviewed.",
+  "counts": {"named": 13, "defined": 0, "clarified": 1, "validated": 0},
+  "principalities": [
+    {"id": 1, "name": "UNITY", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "label is a working interpretation, not a historical finding"]},
+    {"id": 2, "name": "DUALITY", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file"]},
+    {"id": 3, "name": "TRIAD", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "relation to the three perspectives is not stated"]},
+    {"id": 4, "name": "STRUCTURE", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file"]},
+    {"id": 5, "name": "HUMAN SCALE / UNRESOLVED ROLE", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "the label itself says the role is unresolved"]},
+    {"id": 6, "name": "RELATIONSHIP / PERFECT NUMBER", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "whether 'relationship' means the number 6 or a process is not stated"]},
+    {"id": 7, "name": "FOUNDATIONAL DIMENSIONS", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "the seven dimensions are named but not defined"]},
+    {"id": 8, "name": "RECURRENCE / BALANCE", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file"]},
+    {"id": 9, "name": "THREEFOLD COMPLETION", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "relation to 3 is arithmetic (3x3), not a definition"]},
+    {"id": 10, "name": "DECAD / DECIMAL COMPLETION", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file"]},
+    {"id": 11, "name": "BEYOND TEN", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "the linguistic irregularity is not a systems function"]},
+    {"id": 12, "name": "ORDERED MULTIPLICITY", "label_status": "WORKING_LABEL", "definition": null, "source": "none", "status": "UNDEFINED", "core_function": null, "evidence": "none", "unresolved": ["no definition file", "divisibility is established; the label is not"]},
+    {"id": 13, "name": "UNIVERSAL RECONNECTION", "label_status": "WORKING_LABEL", "definition": "Accounts for the integration, recognition, evaluation, verification and recursive correction of the consequences that arise throughout the system; includes intended, specified, understood, executed, actual, indirect, emergent, discovered and corrected states.", "source": "src/framework/thirteenth-principality.md, revision 2", "status": "PROPOSED", "core_function": "integration and recursive correction across the whole", "evidence": "written interpretation only; no worked instance and no independent review", "unresolved": ["author calls it a working interpretation", "nine-step chain not applied to any artefact", "relation to the six processes and seven dimensions is not mapped"]}
+  ]
+}

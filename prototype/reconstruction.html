@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="data:,">
 <title>Reconstruction — Two Reservoirs</title>
 <style>
   :root { --ink:#111; --mute:#666; --line:#d8d8d8; --bg:#faf9f7; --ok:#1a7f37; --warn:#9a3412; }
@@ -18,7 +19,8 @@
   input[type=number], textarea, select {
     font:inherit; width:100%; padding:9px 10px; border:1px solid var(--line);
     border-radius:6px; background:#fff; }
-  textarea { min-height:84px; resize:vertical; }
+  /* 84px clipped a 117px answer (audit 2026-12-12). 140px fits five lines. */
+  textarea { min-height:140px; resize:vertical; }
   label { display:block; font-size:15px; margin:10px 0 4px; }
   button { font:inherit; padding:9px 16px; border-radius:6px; border:1px solid var(--ink);
            background:var(--ink); color:#fff; cursor:pointer; }
