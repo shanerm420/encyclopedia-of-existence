@@ -151,7 +151,7 @@ Three readings are load-bearing:
 
 - **91 has three exact readings** — hexagon of side 7, triangle of side 13, centred hexagon. Same count, different drawings. They are not interchangeable: the dot patterns carry different symmetries (D₆ for the hexagon, D₃ for the triangle, D₆ for the centred hexagon), and a reader of a diagram sees the figure, not the number.
 - **365 has two exact centred readings.** First, the centred square: a centre dot, then 13 rings, ring k holding 4k dots, so 365 = 1 + 4(1 + … + 13) = 1 + 4·91 = 13² + 14². Second, the 8th centred 13-gon. The first is what the stated arithmetic produces; the second is an independent arithmetic fact. Neither is a meaning.
-- **42 has no regular figurate reading.** It is a rectangle, 6 by 7. It is not triangular (T(8) = 36, T(9) = 45) and not hexagonal (H(4) = 28, H(5) = 45).
+- **42 has no non-degenerate filled regular-polygon reading.** It is a rectangle, 6 by 7. It is not triangular (T(8) = 36, T(9) = 45) and not hexagonal (H(4) = 28, H(5) = 45).
 
 ## 4. Construction and symmetry
 
@@ -256,7 +256,7 @@ Two honest notes. This column is longer than the verified column, which is the n
 1. **The chain cannot be treated as four independent facts.** Because 6 and 7 are consecutive, 13 = 2·7 − 1, so 91 = T(13) = H(7) is forced. A later statement that separates "6 + 7 = 13" from "7 × 13 = 91" describes one relation twice.
 2. **The "+1" in 365 has an exact reading.** 4·91 + 1 is the centred square formula with n = 14: a centre dot plus 13 rings, ring k holding 4k. The same figure is 13² + 14².
 3. **91 has three exact figures, and a choice must be made between them.** Hexagon side 7, triangle side 13, centred hexagon. Same count, different symmetries, different diagrams.
-4. **42 has no regular figurate figure.** Its only exact arrangement in the standard families is a 6-by-7 grid.
+4. **42 has no non-degenerate filled regular-polygon figure.** Its only exact arrangement in the standard families is a 6-by-7 grid.
 5. **7 and 13 cannot be drawn exactly with compass and straightedge.** Any geometric claim about the heptagon or 13-gon rests on an approximation or on another construction method, and must say which.
 6. **No golden-ratio content exists in 6, 7 or 13.** φ belongs to the pentagon and decagon. A claim involving φ needs those figures, not these.
 7. **Of the six numbers, only 6 tiles the plane.** A tiling argument can use the hexagon; it cannot use the heptagon or the 13-gon.
