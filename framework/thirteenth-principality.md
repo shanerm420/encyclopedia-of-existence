@@ -4,6 +4,7 @@
 | --- | --- |
 | Kind | Proposed clarification of the framework. Not a chapter. Not a definition of the Thirteenth Principality. |
 | Status | Recorded on the development branch. Pending Shane Marshall's approval. Not merged. |
+| Revision | 2. See the revision history at the end. Revision 1 is unchanged and readable. |
 | Counts as | Neither final structure nor a settled law. A working interpretation, as its author says. |
 | Origin | Position stated by Shane Marshall, 12 December 2026, relayed through his instruction. |
 | Answers | The open question at the end of `framework/unintentional-consequences.md`, section "The Thirteenth Principality question". |
@@ -58,7 +59,52 @@ A test for later chapters: if a passage about the Thirteenth Principality would 
 - The name and the content of the other twelve principalities. None is defined, and none is guessed here.
 - The four transformations, the six foundational processes, the seven foundational dimensions, the 42-intersection matrix, Generative Arithmetic, Recursive Arithmetic, the filter and observer, the blanket effect, or the educational universe.
 - Whether the nine-step chain is the final form, or one of several.
-- Whether the Thirteenth Principality also carries correction for consequences that *were* anticipated but not reached. This is an open question for its author.
+- Whether the Thirteenth Principality also carries correction for consequences that *were* anticipated but not reached. This was an open question for its author. **Answered in revision 2, below.**
+
+## Revision 2: anticipated, unrealized and emergent consequences
+
+Supplied by Shane Marshall on 12 December 2026, after revision 1. It widens the scope above. Nothing in revision 1 is withdrawn.
+
+The Thirteenth Principality must account for consequences that were anticipated but never occurred, as well as for consequences that were never anticipated.
+
+Its scope includes ten cases:
+
+1. Intended outcomes that occur.
+2. Intended outcomes that fail to occur.
+3. Anticipated outcomes that occur.
+4. Anticipated outcomes that do not occur.
+5. Unanticipated outcomes that occur.
+6. Unanticipated outcomes that do not occur.
+7. Outcomes that alter the conditions, and the potential outcomes, of later interactions.
+8. Outcomes that produce further outcomes through recursive feedback.
+9. Potential outcomes that remain unrealized.
+10. Outcomes whose significance becomes clear only through later observation.
+
+Item 7 carries special weight: a consequence can change the conditions under which the next consequence occurs.
+
+### The wider object
+
+The Thirteenth Principality is not a mechanism for correcting mistakes. It accounts for the relationship between potentiality, intention, specification, execution, actuality, non-occurrence, observation, emergence, evaluation and reconstruction.
+
+### Three distinctions that must remain intact
+
+- A failed intention is not necessarily an unintended consequence.
+- An anticipated consequence that never occurs is not necessarily a failure.
+- An unexpected consequence is not necessarily harmful.
+
+### What revision 2 does not decide
+
+- Whether the ten cases form a complete set, or one of several groupings.
+- How non-occurrence is stated in a system with no counterfactual record. A system that never formed the expected outcome may leave no trace that it was expected.
+- Whether item 7 needs its own record, because it describes a change to the space of possible outcomes rather than one outcome.
+- The mechanics of items 8 to 10. Recursive feedback, unrealized potential and late recognition are named, not yet described.
+
+## Revision history
+
+| Revision | Commit | Date | What changed |
+| --- | --- | --- | --- |
+| 1 | `cca75f0` | 12 December 2026 | First record: the two-level answer, the nine-step chain, the distinction, the open questions. |
+| 2 | this commit | 12 December 2026 | Added the additional clarification: the ten cases, the wider object, the three distinctions, and four new open questions. The open question about anticipated but unreached consequences is marked answered. Revision 1 wording is unchanged. |
 
 ## Status of the claim
 
