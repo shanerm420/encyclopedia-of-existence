@@ -5,7 +5,7 @@
 | Kind | Process record. It keeps the correction, not only the corrected text. |
 | Status | Recorded on the development branch. Pending approval. Not merged. |
 | Rule | Earlier reports are never erased. A correction is appended, so a later reader sees what was said, what was found, and what changed. |
-| Revision | 3. Entries C-01 to C-06. |
+| Revision | 4. Entries C-01 to C-07. |
 
 ## Why this file exists
 
@@ -71,3 +71,13 @@ A record that only shows the final version hides how the project learned. These 
 | Discovered | From Shane Marshall's direction of 12 December 2026: preserve his conceptual authorship and record the wording work accurately. |
 | Corrected in | `framework/life-as-exploration.md` revision 3, whose provenance table now splits origin from formulation. `framework/roles-and-authorship.md` states the rule for every record in this repository. |
 | Status | Corrected. Origin: Shane Marshall. Formulation: with ChatGPT. File text: Freebuff. |
+
+## C-07 — The matrix cell named principalities, not processes and dimensions
+
+| | |
+| --- | --- |
+| Originally reported | `framework/registry.md`, revisions 2 to 5: "A cell will be written as `MX-42[P-03|P-07]`", and the element was called the 42-intersection matrix without saying what it intersects. |
+| What was wrong | The format implied that the forty-two intersections pair one principality with another. Nothing in the repository supported that reading. The working map states that the matrix is six processes by seven dimensions, so a cell pairs a process with a dimension. |
+| Discovered | From `framework/architecture-working-map.md` §3, recorded on 12 December 2026. |
+| Corrected in | `framework/registry.md` revision 6, which withdraws the old format and states `MX-42[FP-0n|FD-0n]`. |
+| Status | Corrected. No cell exists yet, and no identifier pair is real until both names exist. |
