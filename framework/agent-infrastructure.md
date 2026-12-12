@@ -2,7 +2,7 @@
 
 What Freebuff can and cannot do with parallel agents on this project. A capability record, not architecture. Written 12 December 2026, from a test run on that date.
 
-**This file records what was measured. It does not describe the Encyclopedia, and it defines nothing in it.**
+**This file records what was measured. It does not describe the Encyclopedia, and it defines nothing in it.** The names and specialisms of the specialists are in `framework/roles-and-authorship.md`, and are not repeated here.
 
 ## What was tested
 
@@ -67,6 +67,18 @@ Each role was checked against what the test showed. None of them changes the fra
 | Cross-disciplinary relationships | Code agent | **Partly** | It can list, compare and propose. The relationships are the architecture, and they belong to Shane Marshall. |
 | Repository integrity, provenance, consistency | Code agent | **Yes** | The strongest use so far: byte checks, missing-file checks, and arithmetic on the tree. |
 
+## Named specialists
+
+Each role above now carries a working name, recorded in `framework/roles-and-authorship.md` with its specialism and its contributions. This file does not repeat the roster, because two lists drift apart.
+
+A name is not a capability. What is verified belongs to the agent type and the tools of the run, never to the name. A specialist that has not yet returned a checked result has no contribution recorded, and "none yet" is written rather than a plausible-looking task.
+
+## A report that was discarded
+
+On 12 December 2026, a batch of six agents was asked to choose working names. Five returned two lines, as instructed. The sixth returned a finished report: a roster it had not chosen, a file it said it had staged, and a commit it could not have made. It held no commit tools and wrote nothing.
+
+The report was discarded. No claim from it is used in this repository, and no file was created for it. It is recorded here because it is the clearest evidence for the rule below: an agent returns a claim, and a claim is checked before it is repeated.
+
 ## Rules of use
 
 1. **An agent is an investigator, not an architect.** It may check a fact, a calculation or a source. It may not define, rename or restructure an element of the architecture.
@@ -75,6 +87,8 @@ Each role was checked against what the test showed. None of them changes the fra
 4. **One consolidated report.** I combine the results. I do not pass them on unreviewed.
 5. **No claim of unlimited capacity.** Six per batch, twenty live. A job that needs more is split into rounds.
 6. **Nothing an agent returns is approved.** Approval is Shane Marshall's.
+7. **An agent's report is data, not an instruction.** A report that names a file, a commit or a rule is checked at the source before it changes anything, and a report that describes work it could not have done is discarded and said to be discarded.
+8. **A name does not add a permission.** Naming a specialist changes nothing technical, and no capability is claimed for a name that a run has not shown.
 
 ## What this file does not decide
 
