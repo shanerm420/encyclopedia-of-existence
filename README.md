@@ -13,13 +13,14 @@ The master workspace for The Encyclopedia of Existence, and the eventual source 
 | Published editions | None |
 | Public website | None |
 | Chapters written | None |
-| Framework additions recorded | 1: `framework/unintentional-consequences.md` |
+| Framework records | 2: `framework/unintentional-consequences.md` and `framework/thirteenth-principality.md` |
+| Principalities defined | 0 of 13 |
 
 ## Purpose
 
 This repository is the single authoritative place for the Encyclopedia: its chapters, its source documents, its figures, its research notes, its glossary, and its finished editions. A later reader must be able to see what was added, when, by whom, and on what evidence.
 
-Read `CONTRIBUTING.md` before you change anything. It holds the rules for preservation, attribution, revision and approval. Read `CAPABILITIES.md` for the verified list of what the connected tooling can and cannot do.
+The framework is built by Shane Marshall with ChatGPT, Claude, DeepSeek (including Big Pickle), Gemini, Beam Free and other systems. Freebuff implements and maintains the repository, the files and the publication path. Read `CONTRIBUTING.md` before you change anything. Read `CAPABILITIES.md` for the verified list of what the connected tooling can and cannot do.
 
 ## Structure
 
@@ -58,11 +59,11 @@ research/verification    checks made on a claim, and their result
 website/                 the site that presents content/ to readers
 ```
 
-`framework/` holds concepts that must be cross-referenced across the whole work. A framework addition is not a chapter. It is recorded so it cannot be lost, and it is cited by chapters rather than repeated inside them.
+`framework/` holds concepts that must be cross-referenced across the whole work. A framework record is not a chapter. It is kept so it cannot be lost, and it is cited by chapters rather than repeated inside them.
 
 Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an empty folder, so that file holds the place. Delete it when the folder gets its first real file.
 
-`content/`, `assets/`, `publications/`, `sources/`, `glossary/`, `research/` and `website/` are empty. **No chapter, outline or placeholder text exists.** That is deliberate.
+`content/`, `assets/`, `publications/`, `sources/`, `glossary/`, `research/` and `website/` are empty. **No chapter, outline or placeholder text exists.** That is deliberate. The 13 subject folders stay empty until their ideas agree with one another.
 
 ## The main rules, in short
 
@@ -73,6 +74,7 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 5. History is never rewritten. Any earlier version must stay restorable.
 6. No duplication. A file lives in one place; other places link to it.
 7. No licence, no public site, and no published edition until Shane Marshall decides.
+8. A framework record never defines an architecture element that its author has not supplied. It records the gap instead.
 
 ## How a change happens
 
@@ -88,4 +90,4 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 2. The project name as it will appear on the cover and the site address.
 3. The chapter order, and the definition of "approved" for a finished chapter.
 4. When the repository becomes public, and what the first dated edition contains.
-5. **The architecture itself.** The framework addition names the thirteen principalities, the four transformations, the six foundational processes, the seven foundational dimensions, the 42-intersection matrix, Generative and Recursive Arithmetic, the filter and the observer, the blanket effect, and the educational universe. Only the first has a folder. None is described yet, so no cross-reference can be written without inventing it.
+5. **The architecture itself.** The framework records name the thirteen principalities, the four transformations, the six foundational processes, the seven foundational dimensions, the 42-intersection matrix, Generative and Recursive Arithmetic, the filter and the observer, the blanket effect, and the educational universe. Only the first has a folder. None is described yet, so no cross-reference can be written without inventing it.
