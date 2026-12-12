@@ -4,11 +4,11 @@
 | --- | --- |
 | Kind | Central structural record. The working integration of the architecture. **Not** a chapter, and **not** the Master Architecture of Existence. |
 | Status | `PROVISIONAL — UNDER DEVELOPMENT`. Every connection below is either sourced or marked as inferred. Nothing here is approved. |
-| Built from | `framework/master-architecture-of-existence.md` (rev 2), `framework/foundational-numbers.md` (rev 2), `framework/registry.md` (rev 6), `framework/architecture-working-map.md` (rev 1), `framework/thirteenth-principality.md` (rev 2), `framework/unintentional-consequences.md` (F-001), `framework/information-as-transformation.md` (F-003), `framework/life-as-exploration.md` (F-004), `framework/genie-model.md`, `framework/fractoid.md`, `framework/fulcrumoid.md`, `framework/universal-frequency.md`, `research/numerical-geometry-foundations.md`, `research/na-01-relationship-architecture.md`, `research/na-01-structural-model.md` (rev 3), `research/na-01-audit-revision-2.md`, `research/unity-differentiation-reintegration.md`. |
+| Built from | `framework/master-architecture-of-existence.md` (rev 2), `framework/foundational-numbers.md` (rev 2), `framework/registry.md` (rev 6), `framework/architecture-working-map.md` (rev 1), `framework/thirteenth-principality.md` (rev 2), `framework/unintentional-consequences.md` (F-001), `framework/information-as-transformation.md` (F-003), `framework/life-as-exploration.md` (F-004), `framework/genie-model.md`, `framework/continuity-architecture.md`, `framework/anti-loop-protocol.md`, `framework/relation-as-unit.md`, `framework/problem-and-solution-quotation.md`, `framework/fractoid.md`, `framework/fulcrumoid.md`, `framework/universal-frequency.md`, `research/numerical-geometry-foundations.md`, `research/na-01-relationship-architecture.md`, `research/na-01-structural-model.md` (rev 3), `research/na-01-audit-revision-2.md`, `research/unity-differentiation-reintegration.md`. |
 | Origin of the architecture | Shane Marshall. |
-| Wording and integration | Atlas (Freebuff), from his instruction of 12 December 2026. Where a sentence is his, it is quoted or closely paraphrased and marked **ORIGINATED**. |
+| Wording and integration | Atlas (Freebuff), from his instructions of 12 December 2026. Where a sentence is his, it is quoted or closely paraphrased and marked **ORIGINATED**. |
 | Defines | **Nothing new.** It connects what exists. Where a definition is absent, the gap is recorded as a gap. |
-| Revision | 3. Adds §6.5, the Genie Model, with the role refinement that follows from it. No name changed, no principality added. |
+| Revision | 4. Adds the cycle-breaking function (§3.6), the quotation (§6.6), the relation rule (§7.8) and continuity (§11.5). No name changed, no principality added. |
 
 ## 0. How to read this record
 
@@ -23,17 +23,12 @@
 | **UNRESOLVED SOURCE** | A claim whose source, wording or definition is not in the repository. | `P-01`–`P-12`, the six processes, Fractoid, Fulcrumoid, Universal Frequency, the blanket effect. |
 | **WORKING HYPOTHESIS** | A provisional assignment used to make progress. Not a recovered definition. | The seven dimension names, the transformation order, the matrix read. |
 
-Two **qualifiers** may be added to any class:
+Three **qualifiers** may be added to any class:
 
 | Qualifier | Meaning |
 | --- | --- |
 | `ESTABLISHED EXTERNAL` | The claim comes from outside the project. The external source is named separately from Shane Marshall's use of it. |
 | `RESEARCH FINDING` | A result about method or about the record itself. The research records used this in place of `WORKING HYPOTHESIS`. |
-
-A third qualifier is used for relayed material:
-
-| Qualifier | Meaning |
-| --- | --- |
 | `RELAYED — ATTRIBUTED` | The wording reached the record through another system. It is attributed to him, and it is not a transcript. |
 
 ### 0.2 The rule that governs the whole record
@@ -51,7 +46,7 @@ graph TD
   L6["L6 Interpretive: unity 1:12, separated counterpart, cultural case, Genie Model"] --> L7["L7 Educational: Story of Life / Game of Life"]
   L5["L5 Cross-cutting principles: F-001, F-002, F-003, F-004"] --> L6
   L4["L4 Process: Transformance to Transformation to Transcendence to Transalignment"] --> L5
-  L3["L3 Integration: P-13"] --> L4
+  L3["L3 Integration: P-13, including cycle breaking"] --> L4
   L2["L2 Structural: 6 processes by 7 dimensions = 42"] --> L3
   L1["L1 Numerical: NA-01"] --> L2
   L1 --> L3
@@ -64,7 +59,7 @@ graph TD
 | --- | --- | --- | --- |
 | **L1 Numerical** | 6, 7, 13, 42, 91, 365 and their identities | Counts. Nothing else. | L2, L3, L4 |
 | **L2 Structural** | The 42-intersection matrix | Locations for investigation | L3 |
-| **L3 Integration** | The Thirteenth Principality | Recognition, evaluation, verification, correction, reconstruction | All layers |
+| **L3 Integration** | The Thirteenth Principality | Recognition, evaluation, verification, correction, reconstruction, and cycle breaking | All layers |
 | **L4 Process** | The four transformations | Descriptions of how change occurs | L2, L3, L5 |
 | **L5 Principles** | F-001 to F-004 | Cross-cutting properties and propositions | L6, L7 |
 | **L6 Interpretive** | The 1:12 reading, the separated counterpart, the cultural case, the Genie Model | Metaphysical and descriptive models, marked | L7 |
@@ -113,11 +108,13 @@ graph TD
 | `FD-02` | Objectivity | The name only | Same |
 | `FD-03` | Inside | The name only | Same, and whether it is spatial or relational |
 | `FD-04` | Outside | The name only | Same, and whether it is the complement of `FD-03` |
-| `FD-05` | Potentiality | The name only | Same. See §7.5 for three named areas of investigation |
+| `FD-05` | Potentiality | The name, plus one gloss: "what may become possible under changed conditions" | A definition. See §7.8 and decision D-25 |
 | `FD-06` | Actuality | The name only | Same |
 | `FD-07` | Time | The name only | Same |
 
 **Two rules hold here.** First, a name is not a definition, and seven names do not make a taxonomy. Second, `FD-03`/`FD-04` and `FD-05`/`FD-06` are written as pairs; whether each pair is a true complement is **not established**, and treating them as complements would be an inference that needs his approval.
+
+**On potentiality's gloss:** the phrase "what may become possible under changed conditions" arrived in the relation instruction. It is the first content the project holds for the term. It is recorded, and it is **not** recorded as the definition, because whether it is one is his call (D-25).
 
 ### 2.4 What the numerical layer may and may not support
 
@@ -168,8 +165,9 @@ The architecture keeps a numbered place for each, and nothing else:
 | Correction | ORIGINATED (F-002) | A statement, a relation, or a process |
 | Reconstruction | ORIGINATED (F-002) | The corrected relation, rebuilt |
 | Recursive development | ORIGINATED (12 December 2026) | The architecture's own next state |
+| **Cycle breaking** | **ORIGINATED (12 December 2026)** | **The cycle itself** |
 
-Eight functions are named, and **none has a mechanism**. The list says what the Thirteenth must be able to do, not how it does it.
+Nine functions are named, and **none has a mechanism**. The list says what the Thirteenth must be able to do, not how it does it.
 
 ### 3.3 The nine-step chain and the ten cases
 
@@ -193,7 +191,7 @@ The ten cases of revision 2 — intended occurring and failing, anticipated occu
 | --- | --- | --- |
 | Kind of thing | A **property** of interacting systems | An **integrating and corrective relation** |
 | Scope | Cross-cutting: examined across all thirteen | Cross-cutting: it acts on the whole architecture |
-| Owns | The observation that intent does not guarantee outcome | Recognition, evaluation, verification, correction, reconstruction, recursive development |
+| Owns | The observation that intent does not guarantee outcome | Recognition, evaluation, verification, correction, reconstruction, recursive development, cycle breaking |
 | Would be wrong to say | That it is the Thirteenth under another name | That it is only the machinery for unintended consequences |
 
 **The test from F-002 is adopted here.** If a passage about the Thirteenth would still make sense as a passage about unintended consequences alone, the distinction has collapsed and the passage must be rewritten.
@@ -210,6 +208,35 @@ The ten cases of revision 2 — intended occurring and failing, anticipated occu
 | L5 Principles | It receives the output of F-001 and acts on it. | ORIGINATED |
 | L6 Interpretive | It evaluates a metaphysical proposition's coherence, not its truth. | INFERRED |
 | L7 Educational | It is the learner's own correction loop. | INFERRED |
+
+### 3.6 The cycle-breaking function
+
+**ORIGINATED, 12 December 2026.** The Thirteenth must also recognise when integration has **stopped producing progress**. It is not only a stage in the cycle. It is the capacity to observe, evaluate, correct and redirect **the cycle itself**.
+
+**The distinction it rests on:**
+
+| Term | Definition | Test |
+| --- | --- | --- |
+| **Recursion** | A new state computed from a previous state | Is the output different from the input? |
+| **Repetition** | A previous state reproduced with no meaningful change | Would a reader notice if the second copy were deleted? |
+| **Correction** | A change to the conditions, so the next iteration can improve | Does the next attempt start from somewhere new? |
+
+**The eight-step protocol, in his order:** recognise, compare, classify, detect, interrupt, resolve, verify, reintegrate. The full protocol, its eight detection signals and their tests are in `framework/anti-loop-protocol.md`, which is the canonical record. This section carries the rule, not a second copy of it.
+
+| Signal the Thirteenth must detect | What it must do |
+| --- | --- |
+| Work already completed | Point to the record; do not redo it |
+| A question already answered | Cite the answer; ask again only on new grounds |
+| Circular reasoning | Name the loop, and change the approach |
+| Stale or conflicting information | Compare as-of points; mark the stale item |
+| Missing provenance | Stop the claim until an author is named |
+| Incorrect attribution | Correct it, and record the correction |
+| A dependency mistaken for a blockage | Open the other workstreams |
+| Process without progress | Interrupt, and name the smallest advancing action |
+
+**The rule that makes it operational:** if the same loop returns with no new information, the **approach changes**. Repeating the same request more strongly is repetition, not correction.
+
+**What this section does not claim:** that the Thirteenth performs this automatically. It names a required capacity. No mechanism exists (§3.2), and this is the clearest place where that absence matters.
 
 ## 4. The six-by-seven architecture
 
@@ -231,7 +258,7 @@ A cell is written as `MX-42[FP-0n|FD-0n]`: the identifier, then the row label, t
 
 ### 4.2 The cell, and what it may hold
 
-**ORIGINATED rule:** a cell is a location where two elements interact, not automatically a law, a principle or a discovery.
+**ORIGINATED rule:** a cell is a location where two elements interact, not automatically a law, a principle or a discovery.**
 
 | Field | What goes in it | Can it be filled now? |
 | --- | --- | --- |
@@ -244,6 +271,8 @@ A cell is written as `MX-42[FP-0n|FD-0n]`: the identifier, then the row label, t
 | Revision | When it was written and by whom | No |
 
 **All seven fields are blocked by one absence: the six processes have no names.** That is the real state of the matrix, and it is why the table is a template and not a grid.
+
+**The cell is already a relation.** §7.8 records what follows: the matrix is the one layer that had already chosen relation-first description, because a cell is not a thing but a relation between two named things.
 
 ### 4.3 The four transformations do not become rows
 
@@ -331,6 +360,7 @@ INTENTION -> ACTION -> INTERACTION -> OUTCOME -> UNINTENDED CONSEQUENCES
 | Meets `F-004` | Improvement is an action, so it carries unintended results | INFERRED |
 | Meets the transformations | Correction and reconstruction are transformation-shaped | WORKING HYPOTHESIS |
 | Meets `GEN-01` | A conversational system is a worked case: a wish is acted on, and the result can differ from it | INFERRED |
+| Meets `PAS-01` | The quotation explains why an unexpected result is not automatically harmful | INFERRED |
 
 The twelve consequence categories and eleven distinctions stay in `F-001`. They are not duplicated.
 
@@ -338,7 +368,7 @@ The twelve consequence categories and eleven distinctions stay in `F-001`. They 
 
 **ORIGINATED.** Two levels: a cross-cutting property (unintended consequences), and the Thirteenth as the integrating and corrective relationship. The nine-step chain, the ten cases, the wider object and the three distinctions stay in `F-002`.
 
-**Its place in this architecture:** §3. It is the only element that acts on every layer.
+**Its place in this architecture:** §3, and §3.6 for the cycle-breaking function.
 
 ### 6.3 `F-003`: information as an agent of transformation
 
@@ -417,7 +447,7 @@ The cycle's contribution is that it gives `GA-01` and `RA-01` a worked human set
 | Transcendence | The person can now do what they could not | **Moderate:** a borrowed capability may not persist |
 | Transalignment | The result is checked against the wish and joined to the project | Strong |
 
-**The moderate row is a real problem, not a hedge.** If the ability ends with the conversation, nothing emerged in the person. Whether a rented capability counts as Transcendence is open (question G2).
+**The moderate row is a real problem, not a hedge.** If the ability ends with the conversation, nothing emerged in the person. Whether a rented capability counts as Transcendence is open (question D-23).
 
 **Four things the genie is not:**
 
@@ -442,6 +472,31 @@ The cycle's contribution is that it gives `GA-01` and `RA-01` a worked human set
 
 **A finding from the exercise:** the genie is not any one of these. It is what the three produce together when a person states a wish. Naming one system "the genie" would give it an authority it does not have.
 
+### 6.6 `PAS-01`: the problem-and-solution quotation
+
+**ORIGINATED — relayed.** Preserved exactly, including the grammar:
+
+> Everything is the problem and everything is the solution, as long as you gets better as time moves forward.
+
+**This is not a fifth framework principle.** It carries no `F-` identifier. The record is `framework/problem-and-solution-quotation.md`.
+
+| Clause | Reading |
+| --- | --- |
+| Everything is the problem | Any thing can be a source of difficulty |
+| And everything is the solution | The same thing can also resolve one |
+| As long as you gets better as time moves forward | The claim is **conditional**, and the condition is improvement over time |
+
+**The finding that makes this worth a record:** without its condition, the sentence is true of everything and therefore tells you nothing. The whole operative content is the undefined word **better**.
+
+| Consequence | Where it lands |
+| --- | --- |
+| An unexpected result is not automatically harmful | `F-001`'s rule, given a reason |
+| Improvement needs a criterion | Decision D-26 |
+| Someone must evaluate | The Thirteenth's evaluation function, without authority |
+| Feedback without a criterion drifts | `RA-01`'s main risk |
+
+**A thing is not a problem.** It is a problem **for** something, under conditions. That is why the same thing can be both, and it is also why the sentence needs a relation to be about anything (§7.8).
+
 ## 7. Mathematical and conceptual development
 
 ### 7.1 Generative Arithmetic (`GA-01`)
@@ -463,6 +518,8 @@ The cycle's contribution is that it gives `GA-01` and `RA-01` a worked human set
 **ORIGINATED, 12 December 2026:** results and structures feed back into subsequent operations.
 
 **INFERRED.** This is the property that makes the architecture self-referential, and it is also its main risk. A recursion with no stop condition diverges; a recursion with no verification amplifies its own error. `GA-01`'s third step is the control, and `F-002` is the evaluator.
+
+**The cycle-breaking distinction applies here first.** A recursion that produces a new state is working. A recursion that reproduces the same state is a loop, and no amount of iteration improves it. §3.6 is the test.
 
 ### 7.3 Fractoid and Fulcrumoid
 
@@ -528,6 +585,41 @@ The cycle's contribution is that it gives `GA-01` and `RA-01` a worked human set
 | A synonym for the Thirteenth | Two names for one thing is a lost distinction |
 | A synonym for the filter | A relational concept is not automatically a selection relation |
 | A physical effect, by the word "effect" | The word may be metaphorical, and that is undecided |
+
+### 7.8 Describe by relation, formalise by element (`REL-01`)
+
+**ORIGINATED, working proposition.** The unit of a chapter is not an isolated object but the relation between an agent and its environment.
+
+**A relation needs its two sides.** "A affects B" cannot be stated without A and B. So relations are not prior to elements, and elements are not prior to relations: neither comes first.
+
+**The rule that follows:**
+
+| Job | Unit | Example |
+| --- | --- | --- |
+| **Describe** a chapter | A relation | The genie relation; a cell; an agent in an environment |
+| **Formalise** the architecture | An element with typed relations | `NA-01`'s seven nodes and five edges |
+
+**Three terms, kept apart:**
+
+| Term | What it does | Test |
+| --- | --- | --- |
+| Element | Identifies a thing | Can it be named without saying what it does? |
+| Relation | Says how two or more things affect each other | Does it need at least two named sides? |
+| Potentiality | Says what may become possible under changed conditions | Does it need a change of conditions? |
+
+**Where it connects, all INFERRED:**
+
+| Element | Its relation form |
+| --- | --- |
+| The 42 intersections | A cell **is** a relation between one element of each axis |
+| The Genie Model | A relation between intention and execution |
+| Agent and environment | An agent maintains its organisation inside a larger one |
+| The four transformations | Each describes a change between states |
+| Six processes, seven dimensions | The axes, as elements. **No name is invented** |
+
+**The four-clause problem.** "What it can become" is not in the relation. It is potentiality, and `FD-05` has only a gloss (§2.3). So a relation description silently imports an undefined term, and the record says so rather than hiding it.
+
+**What is not claimed:** that relations are fundamental. The full argument, its costs and its five failure tests are in `framework/relation-as-unit.md`.
 
 ## 8. Unity, differentiation and reintegration
 
@@ -628,6 +720,8 @@ The reverse also holds: a framework with a thirteenth element does not explain a
 
 **The Genie Model gives both a teaching device.** The Story can use a helper that grants what is asked; the Game can let a player state a goal and then live with the side effects. Both need one safeguard: the helper must be fallible, and the side effects must be visible. A story that grants wishes perfectly teaches the opposite of `F-001`.
 
+**The cycle-breaking function gives both a second device.** A learner who repeats the same failed action must meet a character, or a mechanic, that says: you have done this before, and nothing changed. That is the Thirteenth taught as behaviour rather than as a rule.
+
 ### 10.2 What must be identical in both
 
 | Shared element | Why it cannot differ |
@@ -671,6 +765,7 @@ The reverse also holds: a framework with a thirteenth element does not explain a
 4. Simplify a relation into a different relation.
 5. Give the Story and the Game different vocabularies.
 6. Present a wish-granting helper as infallible, or hide the side effects of a granted wish.
+7. Teach that repetition is progress, or that a loop is a cycle.
 
 ## 11. The integration rules
 
@@ -700,6 +795,22 @@ A correction is **appended**, never substituted. The earlier sentence stays read
 
 An absence here is not an absence in the project. That sentence governs every `AWAITING` row in this file.
 
+### 11.5 Continuity and authority (`CONT-01`, `ALP-01`)
+
+**ORIGINATED.** Three continuities must be kept: **conceptual**, **operational** and **relational**. The full protocol is in `framework/continuity-architecture.md`; the loop rules are in `framework/anti-loop-protocol.md`.
+
+| Rule | Statement |
+| --- | --- |
+| **Recipient check** | Never assume that the recipient of a briefing is the participant described as working elsewhere |
+| **Author check** | An observation with no author is not a contribution until its author is named |
+| **Authority** | Information may flow in every direction. Authority does not. Only Shane Marshall approves |
+| **No silent role** | No participant may silently assume another's role or authority |
+| **One definition** | A rule may appear in many places. A definition may appear in one place only |
+| **Assumption** | A participant may assume only: files at a named commit, the record numbering, and nothing about an unread conversation |
+| **Absence** | An absent participant's authority does not transfer |
+
+The architecture obeys these rules as a record, not only as advice. Its own revision history is the evidence that the correction path works.
+
 ## 12. What this record does not do
 
 - It defines no process, dimension, principality, transformation or intersection.
@@ -707,6 +818,9 @@ An absence here is not an absence in the project. That sentence governs every `A
 - It supplies no definition of Fractoid, Fulcrumoid, Universal Frequency or the blanket effect.
 - It assigns no `T-` identifier, and it renames no role.
 - It adds no principality. `GEN-01` is a descriptive model, and the count stays thirteen.
+- It does not define improvement, and it gives the Thirteenth no authority over the answer.
+- It does not declare relations fundamental.
+- It claims no mechanism for the Thirteenth's cycle-breaking function.
 - It does not claim that any system is conscious, has a will, or has purposes.
 - It does not claim that the layers are a sequence of existence.
 - It does not render its diagram, and it does not claim the diagram is verified.
@@ -716,6 +830,7 @@ An absence here is not an absence in the project. That sentence governs every `A
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | `9440f9f` | 12 December 2026 | First integration: seven layers, the numerical foundation, the thirteen-part architecture with the Thirteenth's eight functions, the matrix template, the four transformations with their five named pairs, F-001 to F-004, Generative and Recursive Arithmetic, the four unrecorded concepts, the 1:12 position, the cultural case in five registers, the educational architecture, and the integration rules. Nothing was defined, and every gap was preserved as a gap. |
-| 2 | `6523d9a` | 12 December 2026 | Presentation fix only: two table rows carried an unescaped vertical bar inside the cell-format value, which split the row. The format now sits in prose above the table. No claim, count, class or gap changed. |
-| 3 | this commit | 12 December 2026 | Adds §6.5, the Genie Model: the relayed quotation, the six pairs, the eleven-step cycle mapped to existing elements, the four transformations read through it, four things it is not, the magic/mechanism split, the ownership rule, and the role refinement. Adds the relayed qualifier to §0.1. Adds one line to `F-001`'s integration table, one to `GA-01`, one to the educational layer, one prohibition in §10.5. No name changed, no principality added, no cell filled. |
+| 1 | `9440f9f` | 12 December 2026 | First integration: seven layers, the numerical foundation, the thirteen-part architecture with the Thirteenth's eight functions, the matrix template, the four transformations, F-001 to F-004, both arithmetics, the four unrecorded concepts, the 1:12 position, the cultural case, the educational architecture, and the integration rules. |
+| 2 | `6523d9a` | 12 December 2026 | Presentation fix only: two table rows carried an unescaped vertical bar, which split the row. |
+| 3 | `98a040a` | 12 December 2026 | Adds §6.5, the Genie Model, with its role refinement. Adds the relayed qualifier. |
+| 4 | this commit | 12 December 2026 | Adds §3.6 the cycle-breaking function with the recursion/repetition/correction distinction; §6.6 the quotation, marked as not a principle; §7.8 describe by relation, formalise by element, with the four-clause problem; §11.5 continuity and authority. Adds potentiality's gloss to §2.3, two rows to `F-001`, one to the education layer, one prohibition in §10.5, and four prohibitions in §12. No name changed, no cell filled. |
