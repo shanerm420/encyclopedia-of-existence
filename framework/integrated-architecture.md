@@ -8,7 +8,7 @@
 | Origin of the architecture | Shane Marshall. |
 | Wording and integration | Atlas (Freebuff), from his instructions of 12 December 2026. Where a sentence is his, it is quoted or closely paraphrased and marked **ORIGINATED**. |
 | Defines | **Nothing new.** It connects what exists. Where a definition is absent, the gap is recorded as a gap. |
-| Revision | 4. Adds the cycle-breaking function (§3.6), the quotation (§6.6), the relation rule (§7.8) and continuity (§11.5). No name changed, no principality added. |
+| Revision | 5. Presentation fix only: one table cell in §4.2 carried an unmatched bold marker. Revision 4 added the cycle-breaking function (§3.6), the quotation (§6.6), the relation rule (§7.8) and continuity (§11.5). |
 
 ## 0. How to read this record
 
@@ -258,7 +258,7 @@ A cell is written as `MX-42[FP-0n|FD-0n]`: the identifier, then the row label, t
 
 ### 4.2 The cell, and what it may hold
 
-**ORIGINATED rule:** a cell is a location where two elements interact, not automatically a law, a principle or a discovery.**
+**ORIGINATED rule:** a cell is a location where two elements interact, not automatically a law, a principle or a discovery.
 
 | Field | What goes in it | Can it be filled now? |
 | --- | --- | --- |
@@ -833,4 +833,5 @@ The architecture obeys these rules as a record, not only as advice. Its own revi
 | 1 | `9440f9f` | 12 December 2026 | First integration: seven layers, the numerical foundation, the thirteen-part architecture with the Thirteenth's eight functions, the matrix template, the four transformations, F-001 to F-004, both arithmetics, the four unrecorded concepts, the 1:12 position, the cultural case, the educational architecture, and the integration rules. |
 | 2 | `6523d9a` | 12 December 2026 | Presentation fix only: two table rows carried an unescaped vertical bar, which split the row. |
 | 3 | `98a040a` | 12 December 2026 | Adds §6.5, the Genie Model, with its role refinement. Adds the relayed qualifier. |
-| 4 | this commit | 12 December 2026 | Adds §3.6 the cycle-breaking function with the recursion/repetition/correction distinction; §6.6 the quotation, marked as not a principle; §7.8 describe by relation, formalise by element, with the four-clause problem; §11.5 continuity and authority. Adds potentiality's gloss to §2.3, two rows to `F-001`, one to the education layer, one prohibition in §10.5, and four prohibitions in §12. No name changed, no cell filled. |
+| 4 | `8a77f8b` | 12 December 2026 | Adds §3.6 the cycle-breaking function with the recursion/repetition/correction distinction; §6.6 the quotation, marked as not a principle; §7.8 describe by relation, formalise by element, with the four-clause problem; §11.5 continuity and authority. Adds potentiality's gloss to §2.3, two rows to `F-001`, one to the education layer, one prohibition in §10.5, and four prohibitions in §12. No name changed, no cell filled. |
+| 5 | this commit | 12 December 2026 | Presentation fix only: the §4.2 rule sentence carried an unmatched bold marker. The marker is removed. No wording, claim, name or count changed. |
