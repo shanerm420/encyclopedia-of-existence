@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's assignment of 12 December 2026, deliverable D: preserve the provenance of new concepts |
 | What it is not | Not a glossary. Not a definition source. Not an approval mechanism |
 | Identifiers | **None.** Rows are keyed by a slug, not by a `P-` number. A `P-` number is Shane Marshall's to give |
-| Revision | 2 |
+| Revision | 3 |
 
 ## 1. Why this register exists
 
@@ -62,9 +62,9 @@ These are recorded, not created here. Where a definition is absent, the row says
 | `checkpoint-structure` | Three checkpoints: alignment, working results, consolidated completion | Shane Marshall | Atlas | `ORIGINATED` | `RECORDED` | In use |
 | `no-arbitrary-exclusions` | No subject-matter exclusion that is not argued | Shane Marshall | Atlas | `ORIGINATED` | `RECORDED` | Bounds the scope map |
 
-## 5. Group C — concepts formulated by Atlas
+## 5. Group C — concepts formulated in this work
 
-**Every row here is a formulation, not an origin.** None is an element. None may be cited as Shane Marshall's position.
+**Every row here is a formulation, not an origin.** None is an element. None may be cited as Shane Marshall's position. Origin names the person who first stated it; formulation names the person who worded the record.
 
 | Slug | The concept | Origin | Formulation | Status | Approval | Note |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -77,6 +77,9 @@ These are recorded, not created here. Where a definition is absent, the row says
 | `four-is-not-four` | A four-stage chain is not a four-part transformation | Atlas | Atlas | `WORKING HYPOTHESIS` | `RECORDED` | A refusal, recorded in the cannabis index |
 | `absent-register-finding` | An absent register is a finding, not a gap | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Proposed amendment A1, from trial 01 |
 | `effect-before-mechanism` | A function claim may stand while its mechanism is unknown | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Proposed amendment A2, from trial 01 |
+| `identity-classification-definition` | Identity asks which subject; classification asks what kind; definition asks what the term means | Axiom | Atlas, in `research/identity-question.md` §3 | `WORKING HYPOTHESIS` | `AWAITING` | Axiom's distinction. Three worked cases: Pluto, 91, placebo |
+| `identity-kinds` | An identity claim states which kind it is and who settled it | Axiom | Atlas, in `research/identity-question.md` §4 | `WORKING HYPOTHESIS` | `AWAITING` | Axiom's qualification: scientific, institutional, legal, historical, socially constructed |
+| `identity-is-prior` | Identity is a prior question with its own evidence standard, not a fourth register and not a neutral layer | Atlas | Atlas | `WORKING HYPOTHESIS` | `AWAITING` | Both stated hypotheses rejected in `research/identity-question.md` |
 
 ## 6. Group D — external concepts used, not coined
 
@@ -105,7 +108,7 @@ These are established outside the project. They get no row, because a row would 
 | `P-01` to `P-12` | **Absent.** No text, no titles | Shane Marshall supplies them |
 | Referents of 91, 365, 13, the four, the one | **Absent.** Arithmetic only | Shane Marshall supplies them. No meaning is assigned meanwhile |
 | Criterion for improvement (D-26) | **Open** | A measurable definition of "better" |
-| **A fourth register for identity** | **Open, and not proposed as a change.** Trial 01 found that the three registers answer what it does, what people do with it and what it means, but not what it is | Shane Marshall's ruling. The three registers are his distinction; a fourth is his to add or refuse |
+| **A fourth register for identity** | **Open, and not proposed as a change.** Investigated in `research/identity-question.md`: both stated hypotheses were rejected. The surviving finding is that identity is a prior question, and that identity, classification and definition are three different claims | Shane Marshall's ruling. The three registers are his distinction; a fourth is his to add or refuse |
 | **Scope map location** | **Open.** Proposed at `framework/universal-scope-map.md`, with no identifier and no principality status | Shane Marshall's ruling |
 
 **The rule for this table:** an absence is a finding. It is recorded, dated, and left open. It is never filled by inference, and never filled by a plausible guess.
@@ -136,4 +139,5 @@ These are established outside the project. They get no row, because a row would 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | `309e98c` | 12 December 2026 | First register: 13 rows from Shane Marshall, 5 from the assignment, 7 formulations, 6 external concepts, and 7 recorded absences. |
-| 2 | this commit | 12 December 2026 | Adds two formulation rows from trial 01 (A1, A2), the standardised mean difference to Group D, and two open decisions to §7: a fourth register for identity, and the scope map location. |
+| 2 | `8aeca3d` | 12 December 2026 | Adds two formulation rows from trial 01 (A1, A2), the standardised mean difference to Group D, and two open decisions to §7: a fourth register for identity, and the scope map location. |
+| 3 | this commit | 12 December 2026 | Adds three rows from the identity investigation, two of them Axiom's; cites `research/identity-question.md` in the §7 identity row; renames Group C to cover formulations by Atlas or Axiom. |
