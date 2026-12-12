@@ -56,12 +56,21 @@ One artifact, one owner, one path. The owner is fixed when the assignment is wri
 | `marker-packet.md` | marker-packet agent, then coordinator (revision 2) |
 | `protocol-bias-audit.md` | protocol-bias-audit agent; errata appended by coordinator |
 | `protocol-revision-plan.md` | coordinator |
+| `control-pack.md` | coordinator (written 12 December 2026) |
+| `prototype/reconstruction.html` | coordinator (revision 3) |
+| `prototype/reconstruction-diamond.html` | coordinator (revision 3) |
+| `prototype/screen-tests.js` | coordinator (written 12 December 2026) |
 | `OWNERSHIP.md` | coordinator |
 
 **Revision 2 of the three study documents** was applied by the coordinator on the repository owner's
 instruction, after the owners' assignments had ended. The old and new text is recorded in
 `protocol-revision-plan.md`. The v1 wording of every changed line is quoted there, and the audit quotes
 the leading lines in full.
+
+**Revision 3** of the protocol, the marker packet, the recruitment pack and the two screens was applied by
+the coordinator on the repository owner's 12 December 2026 repair instruction, after the audit. The old
+text is preserved at commit `8cadd70`; the change log is protocol §11 and plan §11. The control pack and
+the screen tests are new files and are listed above.
 
 ## Recorded failures
 

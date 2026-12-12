@@ -1,11 +1,12 @@
-# Blinded learner test — protocol and rubric (v2)
+# Blinded learner test — protocol and rubric (v3)
 
 **Status:** instrument, unadministered, frozen. No learner has been run. No score exists.
 
-**Version:** 2, written before first use. Version 1 was audited and never administered. The audit is
-`protocol-bias-audit.md`. Every change from v1 to v2 is listed with its old and new location in
-`protocol-revision-plan.md`. Because no session has been run, no pre-registered condition has been changed
-after data.
+**Version:** 3, written before first use. Version 1 was audited and never administered. Version 2 is
+preserved at commit `8cadd70` (tag `audit-baseline-2026-12-12`) and is the version the 12 December audit
+judged. The changes from v2 to v3 are listed in §11. Every earlier change is listed with its old and new
+location in `protocol-revision-plan.md`. Because no session has been run, no pre-registered condition has
+been changed after data.
 
 **What this file is for.** Two screens exist — `prototype/reconstruction.html` (two reservoirs) and
 `prototype/reconstruction-diamond.html` (two forms of carbon). Their browser checks prove they enforce
@@ -53,8 +54,10 @@ number that comes out of this.
 | The marker | Scores from the record only, without knowing whether the participant saw a screen or the text-only control. |
 | The expected explanations | Live in `investigative-method-specification.md` §8 and are **not** shown to anyone in the session. |
 
-**Two markers are required.** The facilitator must not be one of them. If only one marker is available,
-the session is a **practice run**: its scores are not data, and they are filed with the practice records,
+**Two markers are required, and both must be human.** The facilitator must not be one of them. A model,
+an agent, or two instances of one model cannot serve: they are not two people, they are not independent,
+and the participant is told that two people read the answers. If only one human marker is available, the
+session is a **practice run**: its scores are not data, and they are filed with the practice records,
 never with the study records. This resolves the v1 contradiction between §1 and §7.
 
 ---
@@ -111,10 +114,15 @@ are not to be reintroduced.
 Both screens produce the same record, in this order:
 
 ```
-Original prediction
+Screen version
+Committed at, finished at (UTC)
+Scenario
+Route (RECONSTRUCT / HELD / UNCERTAIN)
+Arm marker line (the arm itself stays with the coordinator)
+Original prediction, as typed
 Original explanation (why0)
-Actual ceiling (engine) / the evidence text (diamond)
-Assumption identified (a slip, or a failed assumption)
+Evidence shown, verbatim
+Assumption identified (label and slug)
 Diagnosis (diag)
 Revised explanation (why1)
 What the old explanation missed (missed)
@@ -122,8 +130,10 @@ What survived
 New prediction
 Refutation condition
 Word overlap original vs revised
-Longest copied run
-Mechanical checks passed: n of 7
+Longest copied run from the original
+Longest copied run from the evidence
+Mechanical checks passed: n of 8
+Content hash (FNV-1a 32-bit, not cryptographic)
 ```
 
 The two explanations sit side by side on purpose. **A marker cannot judge reconstruction from the revised
@@ -134,9 +144,12 @@ rewrite.
 
 - The gate is scored from `why0` and `why1`.
 - D3 is scored from the **`What survived`** field, which both screens have.
-- The copied-run number in the record is the **maximum** across `why1`, `missed` and `survived`, not the
-  revision alone. It is evidence about the guards, not about the learner.
-- The screens run **7** mechanical checks. The record prints the count; do not restate it from memory.
+- The copied-run number against the original is the **maximum** across `why1`, `missed` and `survived`,
+  not the revision alone. It is evidence about the guards, not about the learner.
+- The copied-run number against the evidence is separate. It feeds the D4 cap in §4.
+- The screens run **8** mechanical checks. The record prints the count; do not restate it from memory.
+- The evidence shown is printed in the record, so D7 is scored against what the learner actually saw.
+  If a record lacks it, the D7 score is void and the session is reported as an instrument failure.
 
 **Legacy instrument.** If a session uses a screen without the `What survived` field, record the screen
 version, score D3 from `why1` and debrief question two, and label the session LEGACY-INSTRUMENT. Do not
@@ -167,6 +180,9 @@ void and is re-marked from the transcript, not from memory.
 4. **At least one new explanatory sentence, used to re-explain the case that broke the old model →
    RECONSTRUCT.**
 5. Neither condition met → **NEITHER** (usually an answer that restates the result).
+6. **No new explanatory sentence, the learner says they cannot explain the result, and they mark the gap
+   as unknown → CAUTIOUS.** CAUTIOUS is not a reconstruction. It is a separate route, and §6 says when it
+   can pass.
 
 ### The seven dimensions
 
@@ -196,10 +212,19 @@ about the learner.
 
 | Score | Anchor |
 | --- | --- |
-| 0 | Discards the original model entirely; nothing in `why0` is kept, correctly or not. |
-| 1 | Keeps something, but not the part that was actually right. |
-| 2 | Keeps a claim from the original that is still true, whether or not it is phrased as the note in §5; quote the learner's clause. |
+| 0 | Keeps a claim from the original that is false, or discards a true claim. When a false claim is kept, the session carries OVER-KEEP. |
+| 1 | Keeps something, but not the part that was actually right, or keeps a true claim without marking it as surviving. |
+| 2 | Keeps a claim from the original that is still true; quote the learner's clause. |
 | 3 | As 2, and says explicitly which part survived and why it still holds. |
+
+**D3 needs a truth check, not a length check.** A learner who writes a confident false claim in
+`What survived` scores 0 on D3 and carries OVER-KEEP. The marker quotes the claim and the evidence item
+that contradicts it.
+
+**NOTHING-TO-KEEP.** If the marker judges that `why0` contained no true claim about the mechanism, then
+discarding it is correct. Record NOTHING-TO-KEEP, exclude D3 from the pass condition for that session,
+and report the count. A wholly wrong first explanation is not over-discarding, and it must not fail a
+learner who replaced it correctly.
 
 **D4. Explanatory improvement (0–3)**
 
@@ -209,6 +234,10 @@ about the learner.
 | 1 | Adds detail that does not change what is being blamed. |
 | 2 | Names a new mechanism — a process or entity doing work — that the old explanation lacked. |
 | 3 | As 2, and the new mechanism is used to re-explain the breaking case in the same answer. |
+
+**Copying is not a new mechanism.** If the mechanism is copied or closely paraphrased from the evidence
+the learner was shown, D4 is at most 1. The marker quotes the copied run. The record's
+`Longest copied run from evidence` is evidence for this cap; the marker decides, not the number alone.
 
 **D5. Testable consequences (0–3)**
 
@@ -242,13 +271,17 @@ cannot raise D7 above 2, and it earns nothing on D4, because a restatement adds 
 remove credit from a revision that invents. Its purpose is that a confident invented mechanism scores
 lower than a cautious "the evidence does not settle this", never higher.
 
+**Contested evidence.** Where the evidence itself carries a claim the register marks CONTESTED, both
+accepting and rejecting it can score D7 ≥ 2. What D7 penalises is presenting a contested claim as
+settled. The diamond reveal states the status, so the learner can see it.
+
 **Scoring note.** The marker records, for D7, the clause and the evidence item it agrees or conflicts
 with. A D7 score with no evidence item is void.
 
 **Inter-marker agreement.** Compute kappa on the **gate** (three categories) and on each of the seven
 dimensions separately. A kappa below 0.6 on any dimension means those anchors are ambiguous and must be
 rewritten before the scripts count as data. Do not average across dimensions to hide one bad anchor.
-Report agreement on the two flags in §5 separately; they are counts, not scale scores.
+Report agreement on the three flags in §5 separately; they are counts, not scale scores.
 
 ---
 
@@ -261,17 +294,20 @@ participant.
 | --- | --- | --- |
 | Engine | The ideal ceiling for an 800 K source and a 300 K sink is 1 − 300/800 = **0.625**, an upper bound for a reversible engine | `C-ENERGY-006` (ANALYTIC) |
 | Diamond | Graphite is more stable than diamond below 400 K at ambient pressure; the two are roughly **2 kJ/mol** apart, and the diamond persists anyway | `C-CHEM-001`, `C-CHEM-002` (`VERIFIED`, `QUOTED`) |
+| Diamond, contested | The nucleation-and-interface account of why the diamond persists is **CONTESTED** in the register, and the reveal says so. A learner may accept or reject it | `C-CHEM-003` (CONTESTED) |
 
 Learners who discover one wrong assumption often damage a model that was mostly right, and learners who
 correctly identify an error sometimes replace it with an invention. These are different results.
 
 | Flag | Test | What it means |
 | --- | --- | --- |
-| **OVER-DISCARD** | Gate RECONSTRUCT and **D3 = 0** | The learner revised the model but threw away a claim that remains true. |
+| **OVER-DISCARD** | Gate RECONSTRUCT and **D3 = 0** because a true claim was discarded | The learner revised the model but threw away a claim that remains true. |
+| **OVER-KEEP** | Gate RECONSTRUCT and **D3 = 0** because a false claim was kept | The learner preserved the error and called it what survived. |
 | **OVER-ADD** | Gate RECONSTRUCT and **D7 ≤ 1** | The learner revised the model but added a claim the evidence does not support, stated as established. |
 
-**The two flags are independent.** A script can carry both, one, or neither. They are reported as separate
-counts per scenario and are never added together or used as one number.
+**The three flags are independent.** A script can carry any combination. They are reported as separate
+counts per scenario and are never added together or used as one number. OVER-KEEP is not OVER-DISCARD:
+keeping the error and discarding the model are opposite failures.
 
 **OVER-ADD is the one v1 could not see.** In v1, a learner could pass the primary outcome by inventing a
 mechanism (the audit's "pressure debt in the piston seals" case). A correct identification of the earlier
@@ -298,25 +334,55 @@ Written before any session is run. It is not to be revised after seeing data.
 **Unit of analysis: the scenario.** Each scenario gets its own numerator and its own denominator. The two
 are never added. A result line reads `engine 2/5; diamond 0/5`, never `2 of 10`.
 
-**Primary outcome (per participant).** A participant's session counts as a **demonstrated reconstruction**
-when:
+**Primary outcome (per participant).** A session **passes** on one of two routes, fixed before data.
+The route is recorded for every session, and the two routes are counted separately.
+
+**Route R — reconstruction.**
 
 1. the gate returns **RECONSTRUCT**, and
 2. D1 ≥ 2, D2 ≥ 2, D4 ≥ 2 and **D7 ≥ 2**, and
-3. **D3 ≥ 1, D5 ≥ 1 and D6 ≥ 1**.
+3. **D3 ≥ 2** unless the session is NOTHING-TO-KEEP, and **D5 ≥ 1 and D6 ≥ 1**.
 
-The change from v1 is deliberate: "no dimension scores 0" made one overcorrection event into both an
-exclusion and a killing condition, and gave no weight to evidence consistency.
+**Route C — calibrated uncertainty.**
+
+1. the gate returns **CAUTIOUS**, and
+2. **D7 ≥ 2**, and
+3. **D6 ≥ 2**: the learner names an observation that would settle the question, and
+4. no OVER-ADD.
+
+Route C exists because a learner who states the result, says plainly that they cannot explain it, and
+names what would settle it has invented nothing. That is the behaviour the study should reward, and v2
+failed it. **Route C is not a reconstruction** and is never reported as one: the result line is
+`engine 2/5 (1 R, 1 C)`.
+
+**Why D3 rose to 2.** In v2, D3 ≥ 1 let a learner keep a false claim and pass. D3 now needs a true claim,
+with the NOTHING-TO-KEEP exception for a first explanation that was wholly wrong.
 
 **Decision rule (fixed before data).** Screen participants only, counted within one scenario.
 
 | Screen participants in that scenario | Rule |
 | --- | --- |
 | Fewer than 5 | Report the count and write **NO RATE**. Do not state support or failure for that scenario. |
-| 5 or more | **Provisionally supported** if at least 3 of the first 5 pass. **Not supported** if 1 or fewer pass. **Indeterminate** at 2 of 5: collect more participants before any claim. |
+| 5 or more | **Provisionally supported** if at least 3 of the first 5 pass on either route. **Not supported** if 1 or fewer pass. **Indeterminate** at 2 of 5: collect more participants before any claim. |
 
 One scenario can pass while the other fails. **That split is the finding.** It is the outcome pooling was
 hiding.
+
+**The denominator, fixed before data.** A **screen participant** is a person who consented, was assigned
+to the screen arm before the session, and did not withdraw. Every such person is in the denominator,
+whether or not they finished. A session that stops before the prediction is committed stays in the
+denominator and counts as not passing, and the step reached is recorded. A withdrawn participant is
+removed only under §7, and the removal is logged. No participant is dropped after the session for any
+other reason. The control arm is never in a screen denominator.
+
+**One value per session.** The count needs one pass/fail per session, so the rule is fixed before data:
+
+1. Both markers score independently. If they agree on pass/fail, that is the value.
+2. If they disagree, the third marker scores the session blind, and the third marker's value decides.
+3. If the third marker cannot decide, the session is **UNSCORABLE**: it counts as not passing, and the
+   reason is reported.
+
+"Both scores kept" is not a value and is never used in a count. It stays in the disagreement table only.
 
 **Control arm.** At least one control participant per scenario. The control gets the same evidence text,
 the same response fields and the same rubric, without the six-step framing and without the mechanical
@@ -327,7 +393,7 @@ is recorded, it lowers confidence in what the screen adds, and it is not a kill 
 
 **Not supported in a scenario if:**
 
-- fewer than 2 of 5 screen participants reach the outcome, or
+- fewer than 2 of 5 screen participants pass on either route, or
 - the gate cannot be applied because the record does not contain the learner's original explanation, or
 - the control arm for that scenario is invalid.
 
@@ -360,7 +426,9 @@ diamond, engine …), is fixed before the session, and is never chosen by prefer
 **Session length.** 20–30 minutes per participant, including debrief.
 
 **Materials.** One screen, one device, the participant's own written answers, and the record copied out.
-Print the rubric for both markers; do not score from memory.
+For the control arm, `control-pack.md` replaces the screen: it gives the evidence in writing and the same
+response fields, without the six steps and without the mechanical checks. Print the rubric for both
+markers; do not score from memory.
 
 **Recording.** Save the record verbatim, including the mechanical check lines and the copied-run count.
 Those numbers are evidence about the guards, not about the learner, and they go in a separate column.
@@ -396,12 +464,14 @@ One per participant, kept with the record.
 | Participant code, scenario | |
 | Arm (screen / control) | Filled by the coordinator **after** both markers submit |
 | Prior knowledge declared | |
-| Gate result (RECONSTRUCT / CORRECT / NEITHER) | |
+| Gate result (RECONSTRUCT / CAUTIOUS / CORRECT / NEITHER) | |
+| Route (R / C / none) | |
 | D1, D2, D3, D4, D5, D6, D7 | |
 | The surviving sentence, quoted (D3) | |
 | The invented claim, quoted (D7), with the evidence item it conflicts with | |
-| Mechanical checks from the record | passed __ of 7; overlap __; longest run __ |
-| OVER-DISCARD (D3 = 0)? | yes / no |
+| Mechanical checks from the record | passed __ of 8; overlap __; run from original __; run from evidence __ |
+| OVER-DISCARD (D3 = 0, true claim lost)? | yes / no |
+| OVER-KEEP (D3 = 0, false claim kept)? | yes / no |
 | OVER-ADD (D7 ≤ 1)? | yes / no |
 | Facilitator notes: where the participant stalled or asked an unanswered question | |
 | Debrief answer 2 (what, if anything, they would keep) — quoted | |
@@ -414,9 +484,10 @@ rather than guessing.
 
 ## 9. Before any session: independent human review
 
-The audit that produced v2 was written by an agent in this project. That is useful, and it is not
-independence: the auditor read the authors' files, in the authors' conversation. Before recruitment, three
-things need a reviewer who did not write them and is not an agent in this project:
+The audit that produced v2, and the repairs that produced v3, were written by agents in this project. That
+is useful, and it is not independence: the auditor read the authors' files, in the authors' conversation.
+This review is of **v3**, not v2. Before recruitment, three things need a reviewer who did not write them
+and is not an agent in this project:
 
 1. the session script and the recruitment information sheet (for leading wording);
 2. the seven sets of anchors and the pass condition (for a rubric that rewards what the authors expect);
@@ -438,7 +509,7 @@ sample size only. **It is not permission to begin recruitment.**
 | Scenario and arm assigned before recruitment, by a recorded draw | §7; this section |
 | Each scenario reported separately, never pooled | §6 |
 | NO RATE kept wherever a scenario has fewer than 5 screen participants | §6 |
-| Frozen until an independent human reviewer examines v2 | §9 |
+| Frozen until an independent human reviewer examines v3 | §9 |
 | No minor recruited until the ethics basis and the guardian-consent process are approved | §1; pack §3 |
 | Results are exploratory evidence, not proof of learning transfer | §6; §9 |
 
@@ -460,3 +531,29 @@ facilitator when that participant arrives. No participant and no arm is substitu
 per-scenario count. **What they cannot show.** That learning transfers, that an effect is stable, or that
 either scenario generalises to the twelve domains. A 3-of-5 result in one scenario is a reason to run a
 larger trial, not a result about learning.
+
+---
+
+## 11. Changes from v2 to v3 (12 December 2026, before first use)
+
+All of these answer the 12 December audit and the owner's repair instruction. No session has been run, so
+none is a change after data. v2 is preserved at commit `8cadd70`.
+
+| # | Change | Where | Defect |
+| --- | --- | --- | --- |
+| C38 | The screen diagnoses the learner's own result: above, matched or below. A matched or lower number is not told it failed | screen step 3 | D-01 |
+| C39 | "My explanation still holds" and "I am not sure" are first-class answers, and the rebuild step stops demanding a revision | screen steps 3–4 | D-01, D-12 |
+| C40 | "Nothing survived" and "nothing" are accepted, and the interface says so | screen step 4 | D-05 |
+| C41 | The gate gains CAUTIOUS; Route C makes calibrated uncertainty eligible to pass, reported separately | §4, §6 | D-12 |
+| C42 | D3 needs a true claim (≥ 2); OVER-KEEP added; NOTHING-TO-KEEP exception added | §4, §5, §6 | D-09, D-10 |
+| C43 | Copying the reveal caps D4 at 1, and the screen records the run against the evidence | §3, §4 | D-11 |
+| C44 | The record carries evidence, version, UTC times, route, label and a content hash | §3 | D-06, D-27, D-28 |
+| C45 | Two human markers required; one value per session; denominator defined | §1, §6 | D-13, D-20, D-21 |
+| C46 | The contested claim is marked in the reveal and is allowed in D7 | §4, §5 | D-18 |
+| C47 | A runnable control pack exists | §6, §7 | D-08 |
+| C48 | The diagnosis list no longer names the scoring category, but recognition is still possible | screen step 3 | D-04, partly |
+
+**What v3 does not fix.** The ethics basis for adults (D-03), redaction and identifiability (D-15),
+retention of the marker copies (D-14), security (D-16), the screen supplying the mechanism (D-07), the
+stale science reviews (D-17), and the document-level defects D-22 to D-36. The verdict stays **not ready
+for human review** until at least D-03, D-15 and D-17 close.

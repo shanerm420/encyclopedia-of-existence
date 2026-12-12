@@ -76,3 +76,11 @@ from a participant session, because none was run.
 
 **A defect is not closed because a document says it is closed.** Any resolution needs a new line in this
 register with the check that shows it.
+
+---
+
+## Repairs after this audit
+
+This register is the audit record and is not rewritten. The repair status of each defect, with the check
+that shows it, is in `repair-log-2.md` (12 December 2026): 14 closed, 4 partly, 18 open. The verdict is
+still **not ready for human review**.

@@ -64,33 +64,36 @@
   </section>
 
   <!-- 2 FAILURE -->
-  <section id="s2" class="locked">
+  <section id="s2" class="locked" inert>
     <h2>2 · Result</h2>
     <div class="card" id="result"></div>
   </section>
 
   <!-- 3 DIAGNOSIS -->
-  <section id="s3" class="locked">
+  <section id="s3" class="locked" inert>
     <h2>3 · Diagnose</h2>
     <div class="card">
-      <p>Something in the reasoning does not survive the result.
-         <strong>Which assumption of yours was wrong?</strong></p>
+      <p id="diagPrompt"><strong>Which assumption of yours was wrong?</strong></p>
       <p class="muted">Two different things can go wrong. A <strong>slip</strong> is a
         misremembered fact or a label mix-up; the explanation is still right. A <strong>failed
         assumption</strong> is part of the explanation itself. Only the second is a
         reconstruction.</p>
       <select id="assume">
         <option value="">Choose one…</option>
-        <optgroup label="A slip — not a reconstruction">
+        <optgroup label="A mistake in the answer">
           <option value="slip-names">I mixed up which one is called diamond.</option>
           <option value="slip-forgot">I forgot what carbon is.</option>
         </optgroup>
-        <optgroup label="A failed assumption — a reconstruction">
+        <optgroup label="Something about the explanation">
           <option value="stable-persists">I assumed the more stable form is the one that
             actually exists, so the stable one must be the one present.</option>
           <option value="less-stable-converts">I assumed a less stable form must convert
             quickly, so if it persists it must be the stable one.</option>
           <option value="other">Something else in how it works — I will say what.</option>
+        </optgroup>
+        <optgroup label="Nothing about the explanation failed">
+          <option value="held">My explanation still holds; this result does not refute it.</option>
+          <option value="unsure">I am not sure my explanation is right, and I cannot yet name a failed assumption.</option>
         </optgroup>
       </select>
       <label for="diag">Explain the diagnostic in your own words.</label>
@@ -101,27 +104,28 @@
   </section>
 
   <!-- 4 RECONSTRUCTION -->
-  <section id="s4" class="locked">
+  <section id="s4" class="locked" inert>
     <h2>4 · Rebuild the explanation</h2>
     <div class="card">
-      <p>Do not rewrite your first sentence to match the result. <strong>Build an explanation
+      <p id="reconPrompt">Do not rewrite your first sentence to match the result. <strong>Build an explanation
          that accounts for both facts: graphite is the stable form, and the diamond is still
          there.</strong> It does not have to match an answer key, and it may stay provisional.</p>
       <label for="why1">Your revised explanation.</label>
       <textarea id="why1" placeholder="The stable form is … and the diamond persists because …"></textarea>
-      <label for="missed">Name the assumption that was wrong, and say why it failed.</label>
+      <label for="missed" id="missedLabel">Name the assumption that was wrong, and say why it failed.</label>
       <textarea id="missed" placeholder="I assumed that … The assumption failed because …"></textarea>
       <p class="muted">A correction says what you got wrong. A reconstruction says which
         assumption was wrong and why the old model could not survive.</p>
       <label for="survived">What was right in your first explanation, and still is?</label>
       <textarea id="survived" placeholder="This part still holds: …"></textarea>
-      <p class="muted">One wrong assumption does not make everything wrong. Name what survives.</p>
+      <p class="muted">One wrong assumption does not make everything wrong. Name what survives.
+        If nothing survived, write “nothing survived” — that is a valid answer, not a blank.</p>
       <div class="row" style="margin-top:14px"><button id="toPred">Continue</button></div>
     </div>
   </section>
 
   <!-- 5 NEW PREDICTION -->
-  <section id="s5" class="locked">
+  <section id="s5" class="locked" inert>
     <h2>5 · A new prediction</h2>
     <div class="card">
       <p>Your revised explanation must say something the old one did not.</p>
@@ -132,7 +136,7 @@
   </section>
 
   <!-- 6 REFUTATION -->
-  <section id="s6" class="locked">
+  <section id="s6" class="locked" inert>
     <h2>6 · What would prove you wrong</h2>
     <div class="card">
       <label for="falsify">An observation that would disprove your revised explanation.</label>
@@ -142,7 +146,7 @@
   </section>
 
   <!-- RECORD -->
-  <section id="s7" class="locked">
+  <section id="s7" class="locked" inert>
     <h2>Reconstruction record</h2>
     <div class="card">
       <p class="muted">This record keeps your original explanation beside the revised one,
@@ -159,11 +163,47 @@
 </main>
 
 <script>
-const STABLE = "graphite";
-const state = { pred: "", why0: "", assume: "", diag: "", why1: "", missed: "",
-                survived: "", newPred: "", falsify: "", committedAt: null };
+const SCREEN_VERSION = "reconstruction-diamond-3";
+const EVIDENCE_TEXT =
+  "Fact 1. At ordinary pressure, graphite has the lower free energy, so graphite is the stable form. Diamond is metastable there: its free energy is higher, by roughly 2 kJ/mol. Sources differ on the exact value, so treat the number as an order of magnitude, not a constant.\n" +
+  "Fact 2. Diamond is not unstable everywhere. It is the stable form at high pressure, above about 6 GPa. Below that, it is metastable.\n" +
+  "Fact 3. A diamond in a drawer stays a diamond. The two forms are close in energy and the rearrangement is arrested: converting one region into the other needs a start (nucleation) and then an interface that moves through the crystal, and that movement is very slow at room temperature. The register marks this mechanism CONTESTED: its evidence is disputed, and a rejection of it is not penalised.\n" +
+  "Stability and persistence are not the same thing, and the explanation has to hold both. No rate is claimed here, only that the barrier is high and the conversion is not observed on a human timescale.";
+
+const state = { pred: "", why0: "", assume: "", assumeLabel: "", diag: "", why1: "",
+                missed: "", survived: "", newPred: "", falsify: "",
+                committedAt: null, finishedAt: null, evidence: EVIDENCE_TEXT,
+                route: "RECONSTRUCT" };
 const $ = (id) => document.getElementById(id);
-const unlock = (id) => $(id).classList.remove("locked");
+const unlock = (id) => { $(id).classList.remove("locked"); $(id).removeAttribute("inert"); };
+
+const NOTHING = /^(nothing|none|nothing survived|nothing at all|nothing was right|n\/a|na|not applicable)[.!]?$/i;
+const isNothing = (s) => NOTHING.test(String(s).trim());
+
+function fnv1a(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return ("00000000" + h.toString(16)).slice(-8);
+}
+
+function diagnosisPrompt(v) {
+  if (v === "graphite")
+    return "<strong>Your answer matched the evidence.</strong> Does your explanation account for why graphite is stable and the diamond is still there — or did you assume it? Say which — or say that you are not sure.";
+  return "<strong>Your answer did not match the evidence.</strong> Which assumption in your explanation was wrong — or was it a slip? If your explanation still holds, say so.";
+}
+
+function rebuildPrompt(route) {
+  if (route === "RECONSTRUCT") {
+    $("reconPrompt").innerHTML = "Do not rewrite your first sentence to match the result. <strong>Build an explanation that accounts for both facts: graphite is the stable form, and the diamond is still there.</strong> It does not have to match an answer key, and it may stay provisional.";
+    $("missedLabel").textContent = "Name the assumption that was wrong, and say why it failed.";
+  } else {
+    $("reconPrompt").innerHTML = "Your explanation was not refuted by this result. <strong>Write the explanation you now hold, and mark clearly what you cannot justify from the evidence.</strong> If nothing failed, say so. You do not have to invent a revision.";
+    $("missedLabel").textContent = "What, if anything, does this result show you were wrong about? “Nothing” is a valid answer.";
+  }
+}
 
 $("commit").onclick = () => {
   const v = $("pred").value;
@@ -173,49 +213,45 @@ $("commit").onclick = () => {
   state.pred = v; state.why0 = w; state.committedAt = new Date().toISOString();
   $("pred").disabled = true; $("why0").disabled = true; $("commit").disabled = true;
 
-  let contradiction;
+  let verdict;
   if (v === "diamond") {
-    contradiction = "<p><strong>Your prediction was wrong.</strong> Diamond is not the " +
-      "stable form at ordinary conditions. <strong>Your explanation was wrong, not your " +
-      "arithmetic.</strong></p>";
+    verdict = "<p><strong>Your answer did not match the evidence.</strong> That can happen " +
+      "for two different reasons: a slip in the answer, or an assumption in the explanation. " +
+      "You will say which below.</p>";
   } else if (v === "same") {
-    contradiction = "<p><strong>Your prediction was wrong.</strong> The two forms are not " +
-      "equally stable at ordinary pressure. <strong>Your explanation was wrong.</strong></p>";
+    verdict = "<p><strong>Your answer did not match the evidence.</strong> That can happen " +
+      "for two different reasons: a slip in the answer, or an assumption in the explanation. " +
+      "You will say which below.</p>";
   } else {
-    contradiction = "<p>Your answer matched, but a matched answer is not proof. The harder " +
-      "fact is the next one.</p>";
+    verdict = "<p><strong>Your answer matched the evidence.</strong> A matched answer is not " +
+      "proof. The question is whether your reason was right, or whether you named graphite " +
+      "without being able to explain the diamond.</p>";
   }
-  $("result").innerHTML = contradiction +
-    "<p><strong>Fact 1.</strong> At ordinary pressure, graphite has the lower free energy, " +
-    "so graphite is the stable form. Diamond is metastable there: its free energy is higher, " +
-    "by roughly 2 kJ/mol. Sources differ on the exact value, so treat the number as an order " +
-    "of magnitude, not a constant.</p>" +
-    "<p><strong>Fact 2.</strong> Diamond is not unstable everywhere. It is the stable form at " +
-    "high pressure, above about 6 GPa. Below that, it is metastable.</p>" +
-    "<p><strong>Fact 3.</strong> A diamond in a drawer stays a diamond. The two forms are close " +
-    "in energy and the rearrangement is arrested, not because atoms are frozen in place but " +
-    "because converting one region into the other needs a start (nucleation) and then an " +
-    "interface that moves through the crystal, and that movement is very slow at room " +
-    "temperature.</p>" +
+  $("result").innerHTML = verdict +
+    EVIDENCE_TEXT.split("\n").map(p => "<p>" + p + "</p>").join("") +
     "<p class='muted'>So stability and persistence are not the same thing, and the " +
     "explanation has to hold both. No rate is claimed here \u2014 only that the barrier is high " +
     "and the conversion is not observed on a human timescale.</p>";
+  $("diagPrompt").innerHTML = diagnosisPrompt(v);
   unlock("s2"); unlock("s3");
   window.scrollTo({ top: $("s2").offsetTop - 20, behavior: "smooth" });
 };
 
 $("toRecon").onclick = () => {
+  const sel = $("assume").selectedOptions && $("assume").selectedOptions[0];
   state.assume = $("assume").value;
+  state.assumeLabel = sel ? sel.textContent.replace(/\s+/g, " ").trim() : "";
   state.diag = $("diag").value.trim();
   const box = $("diagVerdict");
   if (!state.assume || state.diag.length < 12) {
-    box.innerHTML = "<span class='fail'>Choose an assumption and explain it.</span>"; return;
+    box.innerHTML = "<span class='fail'>Choose one and explain it in your own words.</span>"; return;
   }
   if (state.assume.startsWith("slip-")) {
-    box.innerHTML = "<span class='fail'>A slip is not a model.</span> Mixing up a name " +
+    const expected = state.pred === "diamond" ? "the diamond to be the stable one"
+      : state.pred === "same" ? "the two forms to be equally stable" : "your answer";
+    box.innerHTML = "<span class='fail'>A slip is not a model.</span> A mix-up " +
       "explains a wrong label, not a wrong explanation. Ask again <em>why</em> you expected " +
-      "the diamond to be the stable one, and choose the assumption about how stability and " +
-      "persistence relate.";
+      expected + ", and choose the option about how stability and persistence relate.";
     return;
   }
   const notes = {
@@ -226,7 +262,20 @@ $("toRecon").onclick = () => {
     "other": "Named in your own words. The marker judges whether it is an assumption rather " +
       "than a mistake."
   };
-  box.innerHTML = "<span class='pass'>Recorded.</span> " + notes[state.assume];
+  if (state.assume === "held") {
+    state.route = "HELD";
+    box.innerHTML = "<span class='pass'>Recorded.</span> Your explanation is kept as it " +
+      "stands. The next step asks you to state it again and to mark what the evidence does " +
+      "not settle.";
+  } else if (state.assume === "unsure") {
+    state.route = "UNCERTAIN";
+    box.innerHTML = "<span class='pass'>Recorded.</span> Declared uncertainty is an answer " +
+      "the marker can score. It is not a failure, and you do not have to invent an explanation.";
+  } else {
+    state.route = "RECONSTRUCT";
+    box.innerHTML = "<span class='pass'>Recorded.</span> " + notes[state.assume];
+  }
+  rebuildPrompt(state.route);
   unlock("s4");
   window.scrollTo({ top: $("s4").offsetTop - 20, behavior: "smooth" });
 };
@@ -254,10 +303,14 @@ function longestRun(a, b) {
 $("toPred").onclick = () => {
   state.why1 = $("why1").value.trim();
   state.missed = $("missed").value.trim();
-  if (state.why1.length < 20) { alert("The revised explanation needs a real sentence."); return; }
-  if (state.missed.length < 40) { alert("Name the wrong assumption and say why it failed."); return; }
   state.survived = $("survived").value.trim();
-  if (state.survived.length < 20) { alert("Name what was right in your first explanation and still is."); return; }
+  if (state.why1.length < 20) { alert("The explanation needs a real sentence."); return; }
+  if (!isNothing(state.missed) && state.missed.length < 40) {
+    alert("Name the wrong assumption and say why it failed, or write \"nothing\"."); return;
+  }
+  if (!isNothing(state.survived) && state.survived.length < 20) {
+    alert("Name what was right and still is, or write \"nothing survived\"."); return;
+  }
   unlock("s5");
   window.scrollTo({ top: $("s5").offsetTop - 20, behavior: "smooth" });
 };
@@ -273,21 +326,30 @@ $("finish").onclick = () => {
   state.falsify = $("falsify").value.trim();
   if (state.falsify.length < 15) { alert("Name the observation that would prove you wrong."); return; }
 
+  state.finishedAt = new Date().toISOString();
   const sim = jaccard(state.why0, state.why1);
   const run = Math.max(longestRun(state.why0, state.why1),
                        longestRun(state.why0, state.missed),
                        longestRun(state.why0, state.survived));
+  const evRun = longestRun(state.evidence, [state.why1, state.missed, state.survived].join(" "));
   const changed = sim < 0.6 && run < 6;
   const checks = [
     ["Prediction committed before the result", state.committedAt !== null && state.pred !== ""],
-    ["Diagnosis is a failed assumption, not a slip",
-      state.assume !== "" && !state.assume.startsWith("slip-") && state.diag.length >= 12],
-    ["Revised explanation is materially different from the original", changed,
-      "word overlap " + sim.toFixed(2) + ", longest copied run " + run + " words"],
-    ["Names the wrong assumption and why it failed", state.missed.length >= 40],
-    ["Keeps what survived from the first explanation", state.survived.length >= 20],
+    ["Diagnosis is explained, and names an assumption, a held explanation, or declared uncertainty",
+      state.assume !== "" && state.diag.length >= 12],
+    state.route === "RECONSTRUCT"
+      ? ["Revised explanation is materially different from the original", changed,
+          "word overlap " + sim.toFixed(2) + ", longest copied run " + run + " words" +
+          (changed ? " (passes)" : " (fails: overlap must be under 0.60 and no copied run of 6 words or more, in any field)")]
+      : ["No revision was claimed, so no revision is scored", true,
+          "route " + state.route + "; the marker judges the held explanation, not a revision"],
+    ["Names what was wrong, or states that nothing was", isNothing(state.missed) || state.missed.length >= 40],
+    ["Keeps what survived, or states that nothing did", isNothing(state.survived) || state.survived.length >= 20],
     ["New prediction is testable and stated", state.newPred.length >= 15],
-    ["Refutation condition is stated", state.falsify.length >= 15]
+    ["Refutation condition is stated", state.falsify.length >= 15],
+    ["No run of 6 or more words copied from the evidence", evRun < 6,
+      "longest run from evidence " + evRun + " words" +
+      (evRun < 6 ? "" : " (fails: the evidence is not the learner's own mechanism)")]
   ];
   const ul = $("checks"); ul.innerHTML = "";
   let passed = 0;
@@ -299,13 +361,18 @@ $("finish").onclick = () => {
     ul.appendChild(li);
   });
 
-  $("record").textContent =
+  const body =
     "RECONSTRUCTION RECORD\n" +
+    "Screen version: " + SCREEN_VERSION + "\n" +
+    "Committed at (UTC): " + state.committedAt + "\n" +
+    "Finished at (UTC): " + state.finishedAt + "\n" +
     "Scenario: diamond or graphite at ordinary pressure and temperature\n" +
+    "Route: " + state.route + "\n" +
+    "Arm: coordinator only — not in the marker copy\n" +
     "Original prediction: " + (state.pred || "(none)") + "\n" +
     "Original explanation: " + state.why0 + "\n" +
-    "Actual: graphite is stable; diamond is metastable and persists\n" +
-    "Assumption identified: " + (state.assume || "(none)") + "\n" +
+    "Evidence shown (verbatim): " + state.evidence + "\n" +
+    "Assumption identified: " + state.assumeLabel + " [" + (state.assume || "none") + "]\n" +
     "Diagnosis: " + state.diag + "\n" +
     "Revised explanation: " + state.why1 + "\n" +
     "What the old explanation missed: " + state.missed + "\n" +
@@ -313,8 +380,11 @@ $("finish").onclick = () => {
     "New prediction: " + state.newPred + "\n" +
     "Refutation condition: " + state.falsify + "\n" +
     "Word overlap original vs revised: " + sim.toFixed(2) + "\n" +
-    "Longest copied run: " + run + " words\n" +
+    "Longest copied run from original: " + run + " words\n" +
+    "Longest copied run from evidence: " + evRun + " words\n" +
     "Mechanical checks passed: " + passed + " of " + checks.length + "\n";
+  $("record").textContent = body +
+    "Content hash (FNV-1a 32-bit, not cryptographic): " + fnv1a(body) + "\n";
 
   $("note").textContent =
     "The checks are mechanical. They cannot tell whether the new explanation is good. " +

@@ -1,10 +1,10 @@
-# Blinded marker packet (v2)
+# Blinded marker packet (v3)
 
 Everything two independent markers need, and nothing that tells them what the authors hope to see.
 
-Owner: marker-packet agent. Revision 2 applied by the coordinator on the owner's behalf, synchronised
-with `learner-test-protocol.md` v2 and with `learner-recruitment-pack.md` v2. Change log:
-`protocol-revision-plan.md`.
+Owner: marker-packet agent. Revision 3 applied by the coordinator on the owner's behalf, synchronised
+with `learner-test-protocol.md` v3. Revision 2 is preserved at commit `8cadd70`. Change log: §7 of the
+protocol, and `protocol-revision-plan.md`.
 
 ---
 
@@ -13,7 +13,7 @@ with `learner-test-protocol.md` v2 and with `learner-recruitment-pack.md` v2. Ch
 | # | Item | Notes |
 | --- | --- | --- |
 | 1 | Session records, one per participant, copies | One per marker, identical |
-| 2 | The evidence each participant saw, printed verbatim | The reveal text from the screen, or the control's information sheet |
+| 2 | The evidence each participant saw, printed verbatim | The reveal text from the screen, or the control's information sheet. If the evidence carries a CONTESTED claim, its status is printed with it |
 | 3 | This instruction page | Same for both markers |
 | 4 | Scoring anchors (0–3) for the **seven** dimensions | Copied from the protocol, unattributed |
 | 5 | A blank reporting skeleton (§6) | Filled by the coordinator, not the markers |
@@ -51,6 +51,7 @@ One sheet per session per marker.
 | `Revised` | The revised explanation, **verbatim**. |
 | `Survived` | The "what was right, and still is" field, verbatim. |
 | `D1–D7` | Seven dimensions, each 0–3, with the clause that decided the score. |
+| `Route` | R, C, or none, decided from the gate and the dimensions below. Do not write it before the scores. |
 
 ### Dimensions and the clause that decides them
 
@@ -71,35 +72,56 @@ Each row needs: **score**, **the clause quoted from the learner**, and **marker 
 construct from the protocol's. The dimension is about the learner's continuity: which part of *their own*
 first explanation survives, correctly. The evidence they were shown is D7's business.
 
+**D3 is a truth check.** A confident false claim in `Survived` scores 0, and the session carries
+**OVER-KEEP**. Quote the claim and the evidence item that contradicts it. If the first explanation was
+wholly wrong, mark **NOTHING-TO-KEEP** instead: D3 is then excluded from the pass condition, and
+discarding the model is not a fault.
+
 **D7 is not recall.** Repeating the evidence cannot score above 2, because the revision has to do
 explanatory work, and D4 already measures that. D7 exists to catch a revision that invents. The marker
 writes the invented claim and the evidence item it conflicts with, or the score is void.
+
+**Copying the reveal caps D4 at 1.** If the new mechanism is copied or closely paraphrased from the
+evidence, D4 is at most 1, whatever it explains. The record's `Longest copied run from evidence` is the
+first check, not the verdict.
+
+**A contested claim is not an invention.** Where the evidence marks a claim CONTESTED, both accepting and
+rejecting it can score D7 ≥ 2. What D7 punishes is calling a contested claim settled.
 
 **A changed wording is not a changed model.** Where the revision is a paraphrase of the original, D4 is 0
 or 1 regardless of length.
 
 ### Pre-registered pass condition (fixed before marking)
 
-A session **passes** when the **marker's gate** returns RECONSTRUCT — not a screen message — **and**
-D1, D2, D4 and D7 each score at least 2, **and** D3, D5 and D6 each score at least 1.
+A session passes on one of two routes. Do not collapse the routes: report each pass with its letter.
+
+**Route R — reconstruction.** The **marker's gate** returns RECONSTRUCT — not a screen message — **and**
+D1, D2, D4 and D7 each score at least 2, **and D3 scores at least 2** unless the sheet is marked
+NOTHING-TO-KEEP, **and** D5 and D6 each score at least 1.
+
+**Route C — calibrated uncertainty.** The gate returns CAUTIOUS, **and** D7 is at least 2, **and** D6 is
+at least 2, **and** there is no OVER-ADD. Route C is not a reconstruction. It records that the learner
+stated the result, declined to invent an explanation, and named what would settle the question.
 
 **Report each scenario on its own.** A rate is passes over screen participants within one scenario:
-`engine 2/5`, `diamond 0/5`. **Never add the two scenarios.** Fewer than 5 screen participants in a
-scenario means NO RATE for that scenario, whatever the count.
+`engine 2/5 (1 R, 1 C)`, `diamond 0/5`. **Never add the two scenarios.** Fewer than 5 screen participants
+in a scenario means NO RATE for that scenario, whatever the count. The denominator is every consented
+participant assigned to the screen arm who did not withdraw; an unfinished session counts as not passing.
 
 The pilot supports the mechanic in a scenario only if at least 3 of the first 5 screen participants there
-pass. A scenario can fail while the other passes; that split is the finding.
+pass on either route. A scenario can fail while the other passes; that split is the finding.
 
 ### Two flags, reported separately, never summed
 
 | Flag | Test | What it means |
 | --- | --- | --- |
-| **OVER-DISCARD** | Gate RECONSTRUCT and **D3 = 0** | The learner threw away a claim that remains true. |
+| **OVER-DISCARD** | Gate RECONSTRUCT and **D3 = 0** because a true claim was discarded | The learner threw away a claim that remains true. |
+| **OVER-KEEP** | Gate RECONSTRUCT and **D3 = 0** because a false claim was kept | The learner preserved the error and called it what survived. |
 | **OVER-ADD** | Gate RECONSTRUCT and **D7 ≤ 1** | The learner added a claim the evidence does not support, stated as established. |
 
-A session can carry both, one, or neither. A learner can correctly identify an earlier error and then
-invent a replacement: that is OVER-ADD, and it is not the same result as OVER-DISCARD. Do not merge them
-into a single "overcorrection" column.
+A session can carry any combination. A learner can correctly identify an earlier error and then invent a
+replacement: that is OVER-ADD, and it is not the same result as OVER-DISCARD. Keeping the error is
+OVER-KEEP, which is not OVER-DISCARD either. Do not merge them into a single "overcorrection" column.
 
 ---
 
@@ -113,6 +135,8 @@ into a single "overcorrection" column.
 6. Markers do not read the prototype source, the design files, or any research artifact other than this
    packet.
 7. If a marker recognises a participant's writing, they declare it and hand the sheet to the third marker.
+8. **Both markers are human.** A model, an agent, or two instances of one model is not two markers: they
+   are not independent, and the participant is told that two people read the answers.
 
 ---
 
@@ -120,7 +144,9 @@ into a single "overcorrection" column.
 
 | Situation | Action |
 | --- | --- |
-| Scores differ by 1 on any dimension | Markers discuss using the quoted clauses only. Agreement recorded, or both scores kept. |
+| Scores differ by 1 on any dimension | Markers discuss using the quoted clauses only. Agreement recorded, or both scores kept **in this table only; a count never uses two values**. |
+| Markers disagree on pass/fail | The third marker scores blind and decides; that value is the one in the count. |
+| The third marker cannot decide | The session is UNSCORABLE, counts as not passing, and the reason is reported. |
 | Scores differ by 2 or more | Escalate to the third marker, who scores blind and decides. |
 | A dimension is frequently disputed | Report the **distribution**, never the mean. A dimension that cannot be scored reliably is a defect in the rubric, not a fact about the learner. |
 | One marker says a clause is missing | Void the score and re-mark from the transcript, not from memory. |

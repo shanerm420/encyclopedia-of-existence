@@ -1,0 +1,249 @@
+// Screen tests for the two reconstruction screens.
+// Runs the real page script in a small DOM stub. No dependency, no network, no browser.
+// Use: node prototype/screen-tests.js
+//
+// What these tests establish: the screen branches on the learner's own result, accepts
+// "nothing survived", records the evidence and a hash, and does not force a diagnosis.
+// What they cannot establish: that a learner reconstructs, or that the rubric is valid.
+
+const fs = require("fs");
+const path = require("path");
+
+let passed = 0;
+const failures = [];
+function ok(cond, msg) {
+  if (cond) { passed++; return; }
+  failures.push(msg);
+}
+function has(hay, needle, msg) { ok(String(hay).includes(needle), msg + " — missing: " + JSON.stringify(needle)); }
+function hasNot(hay, needle, msg) { ok(!String(hay).includes(needle), msg + " — must not contain: " + JSON.stringify(needle)); }
+
+class El {
+  constructor(id) {
+    this.id = id; this.value = ""; this.disabled = false;
+    this._html = ""; this._text = ""; this.children = [];
+    this.attrs = new Set(["inert"]);
+    const set = new Set(id === "s1" ? [] : ["locked"]);
+    this.classList = {
+      add: (c) => set.add(c),
+      remove: (c) => set.delete(c),
+      contains: (c) => set.has(c)
+    };
+    this._locked = () => set.has("locked");
+  }
+  get innerHTML() { return this._html; }
+  set innerHTML(v) { this._html = String(v); this._text = String(v).replace(/<[^>]*>/g, ""); this.children = []; }
+  get textContent() { return this._text; }
+  set textContent(v) { this._text = String(v); this._html = ""; }
+  appendChild(c) { this.children.push(c); }
+  removeAttribute(a) { this.attrs.delete(a); }
+}
+
+function loadScreen(file) {
+  const html = fs.readFileSync(path.join(__dirname, file), "utf8");
+  const m = html.match(/<script>([\s\S]*?)<\/script>/);
+  if (!m) throw new Error("no <script> block in " + file);
+  const labels = new Map();
+  const re = /<option value="([^"]+)">([\s\S]*?)<\/option>/g;
+  let x;
+  while ((x = re.exec(html))) labels.set(x[1], x[2].replace(/\s+/g, " ").trim());
+
+  const ids = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "pred", "why0", "commit", "result",
+    "diagPrompt", "assume", "diag", "toRecon", "diagVerdict", "reconPrompt", "why1", "missed",
+    "missedLabel", "survived", "toPred", "newPred", "toFalsify", "falsify", "finish",
+    "record", "checks", "note", "copy"];
+  const els = {};
+  ids.forEach((id) => { els[id] = new El(id); });
+  Object.defineProperty(els.assume, "selectedOptions", {
+    get() {
+      const v = this.value;
+      return v ? [{ textContent: labels.get(v) || v }] : [];
+    }
+  });
+  const alerts = [];
+  const document = {
+    getElementById: (id) => (els[id] || (els[id] = new El(id))),
+    createElement: () => new El("li")
+  };
+  const window = { scrollTo: () => {} };
+  const navigator = { clipboard: { writeText: () => {} } };
+  // eslint-disable-next-line no-new-func
+  new Function("document", "window", "navigator", "alert", m[1])(
+    document, window, navigator, (msg) => alerts.push(String(msg))
+  );
+  return { html, els, alerts };
+}
+
+const ENGINE_WHY0 = "Because the hot reservoir is at 800 K, so most of the heat can become work.";
+const ENGINE_WHY1 = "A reversible engine must reject some heat to the cold reservoir, so the cold temperature sets the ceiling with the hot one. The best possible fraction is one minus the ratio 300 over 800.";
+const ENGINE_MISSED = "I assumed only the hot reservoir set the limit. The cold reservoir cannot be at zero kelvin, so some heat must always be rejected.";
+const ENGINE_SURVIVED = "The hot reservoir still matters: raising its temperature raises the ceiling.";
+const ENGINE_NEWPRED = "If I raise the hot reservoir to 900 K, the ceiling becomes one minus 300 over 900.";
+const ENGINE_FALSIFY = "An engine with these reservoirs that returned more than 0.625 of the heat as work.";
+
+function engineRun(file, spec) {
+  const { els, alerts } = loadScreen(file || "reconstruction.html");
+  els.pred.value = spec.pred;
+  els.why0.value = spec.why0 || ENGINE_WHY0;
+  els.commit.onclick();
+  const result = els.result.textContent;
+  const diagPrompt = els.diagPrompt.textContent;
+  if (spec.assume === undefined) return { els, alerts, result, diagPrompt, stopped: "commit" };
+
+  els.assume.value = spec.assume;
+  els.diag.value = spec.diag || "I said the hot reservoir alone sets the limit, and that is the assumption that failed.";
+  els.toRecon.onclick();
+  const diagVerdict = els.diagVerdict.textContent;
+  if (els.s4.classList.contains("locked")) return { els, alerts, result, diagPrompt, diagVerdict, stopped: "diagnosis" };
+
+  els.why1.value = spec.why1 || ENGINE_WHY1;
+  els.missed.value = spec.missed !== undefined ? spec.missed : ENGINE_MISSED;
+  els.survived.value = spec.survived !== undefined ? spec.survived : ENGINE_SURVIVED;
+  els.toPred.onclick();
+  if (els.s5.classList.contains("locked")) {
+    return { els, alerts, result, diagPrompt, diagVerdict, stopped: "revision", alertsAfter: alerts.slice() };
+  }
+
+  els.newPred.value = spec.newPred || ENGINE_NEWPRED;
+  els.toFalsify.onclick();
+  els.falsify.value = spec.falsify || ENGINE_FALSIFY;
+  els.finish.onclick();
+  return {
+    els, alerts, result, diagPrompt, diagVerdict,
+    record: els.record.textContent,
+    checks: els.checks.children.map((c) => c.innerHTML)
+  };
+}
+
+function diamondRun(spec) {
+  const { els, alerts } = loadScreen("reconstruction-diamond.html");
+  els.pred.value = spec.pred;
+  els.why0.value = spec.why0 || "Graphite, because the soft one is the normal form and diamonds are special.";
+  els.commit.onclick();
+  const result = els.result.textContent;
+  const diagPrompt = els.diagPrompt.textContent;
+  els.assume.value = spec.assume || "held";
+  els.diag.value = spec.diag || "I am not sure my explanation is right. I cannot yet say which assumption failed.";
+  els.toRecon.onclick();
+  const diagVerdict = els.diagVerdict.textContent;
+  if (els.s4.classList.contains("locked")) return { els, alerts, result, diagPrompt, diagVerdict, stopped: "diagnosis" };
+
+  els.why1.value = spec.why1 || "Graphite is the stable form, and a diamond is metastable. It persists because the rearrangement is arrested at room temperature.";
+  els.missed.value = spec.missed !== undefined ? spec.missed : "Nothing";
+  els.survived.value = spec.survived !== undefined ? spec.survived : "Nothing survived";
+  els.toPred.onclick();
+  els.newPred.value = spec.newPred || "If the pressure rises above 6 GPa, diamond becomes the stable form.";
+  els.toFalsify.onclick();
+  els.falsify.value = spec.falsify || "A diamond in a drawer that turned into graphite on a human timescale.";
+  els.finish.onclick();
+  return {
+    els, alerts, result, diagPrompt, diagVerdict,
+    record: els.record.textContent,
+    checks: els.checks.children.map((c) => c.innerHTML)
+  };
+}
+
+// ---- Engine: a correct prediction must not be told it failed -------------------------
+{
+  const r = engineRun(null, { pred: "0.625", assume: "held", missed: "Nothing", survived: "Nothing survived", why1: "The ceiling is set by both reservoirs: one minus 300 over 800. I cannot yet derive why every reversible engine must obey it." });
+  has(r.result, "matched the ceiling", "engine 0.625: result says matched");
+  has(r.diagPrompt, "matched the ceiling", "engine 0.625: diagnosis prompt is about a match");
+  hasNot(r.diagPrompt, "above the ceiling", "engine 0.625: prompt does not assert a failure");
+  hasNot(r.diagPrompt, "higher than the ceiling", "engine 0.625: prompt does not assert a failure (old wording)");
+  has(r.diagVerdict, "Recorded", "engine 0.625: held explanation recorded");
+  ok(!r.els.s4.classList.contains("locked"), "engine 0.625: step 4 unlocks without a failed assumption");
+  hasNot(r.els.reconPrompt.textContent, "what your old one missed", "engine 0.625: no demand to rebuild");
+  has(r.els.missedLabel.textContent, "Nothing", "engine 0.625: 'nothing' is offered for the missed field");
+  has(r.record, "Route: HELD", "engine 0.625: record carries the route");
+  has(r.record, "What survived: Nothing survived", "engine 0.625: 'nothing survived' is accepted");
+  has(r.record, "Mechanical checks passed: 8 of 8", "engine 0.625: all eight checks pass on a clean held record");
+}
+
+// ---- Engine: above the ceiling, a failed assumption -----------------------------------
+{
+  const r = engineRun(null, { pred: "0.75", assume: "one-reservoir" });
+  has(r.result, "above the ceiling", "engine 0.75: result says above the ceiling");
+  has(r.diagPrompt, "above the ceiling", "engine 0.75: prompt names the direction");
+  has(r.diagPrompt, "slip", "engine 0.75: prompt allows a slip");
+  has(r.record, "Route: RECONSTRUCT", "engine 0.75: record carries the reconstruction route");
+  has(r.record, "Assumption identified: Only the hot reservoir sets the limit. [one-reservoir]",
+    "engine 0.75: record keeps the label and the slug");
+  has(r.record, "Screen version: reconstruction-3", "engine 0.75: record names the screen version");
+  ok(/Committed at \(UTC\): \d{4}-\d{2}-\d{2}T/.test(r.record), "engine 0.75: record has a UTC timestamp");
+  has(r.record, "Evidence shown (verbatim):", "engine 0.75: record carries the evidence");
+  ok(/Content hash \(FNV-1a 32-bit, not cryptographic\): [0-9a-f]{8}/.test(r.record),
+    "engine 0.75: record carries a content hash");
+  has(r.record, "Longest copied run from evidence:", "engine 0.75: record separates evidence copying");
+}
+
+// ---- Engine: below the ceiling -------------------------------------------------------
+{
+  const r = engineRun(null, { pred: "0.50", assume: "unsure", why1: "I think the ceiling is about 0.625, but I cannot explain why the cold reservoir matters. I am not sure my answer is right.", missed: "Nothing", survived: "Nothing survived" });
+  has(r.result, "below the ceiling", "engine 0.50: result says below the ceiling");
+  hasNot(r.diagPrompt, "above the ceiling", "engine 0.50: prompt does not assert a failure");
+  has(r.diagPrompt, "does not refute", "engine 0.50: prompt says the result does not refute the number");
+  has(r.diagVerdict, "Declared uncertainty", "engine 0.50: uncertainty is recorded as an answer");
+  has(r.record, "Route: UNCERTAIN", "engine 0.50: record carries the uncertainty route");
+}
+
+// ---- Engine: a slip is refused, and the message uses the learner's own number --------
+{
+  const r = engineRun(null, { pred: "0.75", assume: "slip-arithmetic" });
+  ok(r.stopped === "diagnosis", "engine slip: step 4 stays locked after a slip");
+  has(r.diagVerdict, "0.75", "engine slip: message quotes the learner's number, not a hard-coded one");
+  hasNot(r.diagVerdict, "0.80", "engine slip: no invented number");
+}
+
+// ---- Engine: copying the reveal is caught -------------------------------------------
+{
+  const probe = engineRun(null, { pred: "0.625", assume: "held", why1: "placeholder" });
+  const evidence = probe.els.result.textContent.split("Your prediction:")[0].split("The question is")[0];
+  const r = engineRun(null, {
+    pred: "0.75", assume: "one-reservoir",
+    why1: "The ideal ceiling for these two reservoirs is an upper bound for a reversible engine, not an efficiency any real plant reaches. The ceiling is one minus 300 over 800.",
+    missed: ENGINE_MISSED, survived: ENGINE_SURVIVED
+  });
+  const evidenceCheck = r.checks.find((c) => c.includes("copied from the evidence")) || "";
+  has(evidenceCheck, "FAIL", "engine copy: copying the reveal fails the evidence guard");
+}
+
+// ---- Diamond: a correct answer must not be told its reasoning failed ----------------
+{
+  const r = diamondRun({ pred: "graphite" });
+  has(r.result, "matched the evidence", "diamond correct: result says matched");
+  has(r.diagPrompt, "matched the evidence", "diamond correct: prompt is about a match");
+  hasNot(r.diagPrompt, "did not match", "diamond correct: prompt does not assert a failure");
+  has(r.els.reconPrompt.textContent, "not refuted", "diamond correct: no demand to rebuild");
+  has(r.record, "Route: HELD", "diamond correct: record carries the route");
+  has(r.record, "Mechanical checks passed: 8 of 8", "diamond correct: all eight checks pass");
+}
+
+// ---- Diamond: a wrong answer gets the failure prompt --------------------------------
+{
+  const r = diamondRun({
+    pred: "diamond", assume: "stable-persists",
+    why0: "Diamond, because it is the hard, valuable form and it lasts forever.",
+    why1: "Graphite has the lower free energy at ordinary pressure, so graphite is stable. Diamond persists because the rearrangement needs a start and a moving interface, and that is very slow at room temperature.",
+    missed: "I assumed that what is present is what is stable. The diamond persists even though it is not stable.",
+    survived: "Diamond is a form of carbon, and that is still true."
+  });
+  has(r.result, "did not match the evidence", "diamond wrong: result says did not match");
+  has(r.diagPrompt, "did not match", "diamond wrong: prompt names the direction");
+  has(r.record, "Route: RECONSTRUCT", "diamond wrong: record carries the reconstruction route");
+  has(r.result, "CONTESTED", "diamond reveal: the contested mechanism is marked as contested");
+}
+
+// ---- Diamond: the reveal shows the contested status ---------------------------------
+{
+  const r = diamondRun({ pred: "graphite" });
+  has(r.result, "CONTESTED", "diamond: Fact 3 carries the CONTESTED status");
+}
+
+// ---- Report --------------------------------------------------------------------------
+const total = passed + failures.length;
+if (failures.length) {
+  console.log("FAIL " + failures.length + " of " + total);
+  failures.forEach((f, i) => console.log("  " + (i + 1) + ". " + f));
+  process.exit(1);
+}
+console.log("PASS " + passed + " of " + total);

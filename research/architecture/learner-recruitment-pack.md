@@ -1,7 +1,11 @@
 # Learner recruitment and consent pack (v2)
 
 **Status:** prepared, not used. No participant has been recruited. This pack supports
-`learner-test-protocol.md` v2; it does not replace it and it contains no rubric.
+`learner-test-protocol.md` v3; it does not replace it and it contains no rubric.
+
+**Version note (12 December 2026).** The protocol is now v3. This pack's consent and recruitment text is
+unchanged, because the v3 changes are to scoring, the record and the markers. The two-people statement in
+§2 is now backed by a rule that both markers are human.
 
 **Who this is for.** A facilitator who has read the protocol and will run sessions without help from the
 authors of the screens.

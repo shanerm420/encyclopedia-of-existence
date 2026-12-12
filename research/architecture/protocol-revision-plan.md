@@ -1,8 +1,10 @@
-# Protocol revision plan — v1 to v2
+# Protocol revision plan — v1 to v3
 
 **Status:** revision applied to the three study documents; **study still frozen**. No session has been run,
-no participant has been recruited, no prototype file has changed. This plan is the record of what changed
-and where.
+no participant has been recruited. This plan is the record of what changed and where.
+
+**v3 note (12 December 2026).** The v1 → v2 body below is preserved as written. §11 records the v2 → v3
+repairs that answer the 12 December audit; those repairs do change prototype files.
 
 **Sample size:** 12 sessions authorized on 12 December 2026, 6 per scenario. **Recruitment is not
 authorized.** See §10.
@@ -228,7 +230,7 @@ Until steps 1–3 are done, the study stays frozen. Until step 4 is decided, no 
 | Condition: allocation | Scenario alternates by recruitment order; the arm for each position is drawn and recorded before the first session in that scenario |
 | Condition: reporting | Each scenario separate; never pooled |
 | Condition: NO RATE | Kept wherever a scenario has fewer than 5 screen participants |
-| Condition: review | Frozen until an independent human reviewer examines v2 |
+| Condition: review | Frozen until an independent human reviewer examines the current protocol (v3) |
 | Condition: minors | No minor until the ethics basis and the guardian-consent process are approved |
 | Condition: labelling | Results are exploratory evidence, not proof of learning transfer |
 
@@ -245,3 +247,29 @@ verdict: v2 is not yet fit to run, because no independent human has examined it.
 **Where the 12 sessions are fixed.** Protocol §10 states the conditions in full and §7 carries the
 allocation; the pack's checklist carries the same numbers; the packet is not told the sample, because it
 does not need the number to mark a script.
+
+---
+
+## 11. v2 to v3 — repair after the 12 December audit
+
+Version 2 is preserved at commit `8cadd70`. Version 3 changes only what the audit and the owner's repair
+instruction required. No session has been run, so none of it is a change after data.
+
+| # | Change | v2 | v3 | Defect |
+| --- | --- | --- | --- | --- |
+| C38 | The diagnosis step branches on the learner's own result | screen step 3 always named a failure | above / matched / below, each with its own prompt | D-01 |
+| C39 | "Held" and "unsure" are diagnosis answers | no such option | added, and the rebuild step stops demanding a revision | D-01, D-12 |
+| C40 | "Nothing survived" accepted | a 20-character minimum refused it | accepted, and the interface says so | D-05 |
+| C41 | CAUTIOUS gate and Route C | calibrated uncertainty could not pass | CAUTIOUS gate, Route C in §6 | D-12 |
+| C42 | D3 needs a true claim | D3 ≥ 1, so a false claim could pass | D3 ≥ 2, OVER-KEEP, NOTHING-TO-KEEP | D-09, D-10 |
+| C43 | Copying the reveal | D4 = 2 and D7 = 2 | D4 capped at 1, evidence run recorded | D-11 |
+| C44 | Record | no evidence, version, time or hash | all four, plus route and label | D-06, D-27, D-28 |
+| C45 | Marker rules | "two markers", "both scores kept" | two human markers, one value per session, denominator defined | D-13, D-20, D-21 |
+| C46 | Contested science | Fact 3 stated as established | marked CONTESTED in the reveal; D7 allows rejection | D-18 |
+| C47 | Control arm | prose only | `control-pack.md` | D-08 |
+
+**What v3 changes in this plan's own conditions.** The review condition in §10 now applies to v3. The
+sample, the allocation and the freeze are unchanged.
+
+**What v3 does not close.** D-03 (ethics basis for adults), D-07, D-14, D-15, D-16, D-17 and the
+document-level defects. The study is still **not ready for human review**.
