@@ -2,13 +2,19 @@
 
 Who does what on this project, how each role is named, and how a contribution is attributed. Recorded from the decisions of Shane Marshall on 12 December 2026.
 
+| Revision | Date | Change |
+| --- | --- | --- |
+| 1 | 12 December 2026 | Roles, attribution, the reference decisions and the development protocol. |
+| 2 | 12 December 2026 | Working names for the three roles: Axiom and Atlas. `7fbfd66` |
+| 3 | 12 December 2026 | The six named specialists, and the six kinds of contributor. |
+
 ## The three roles, and their names
 
 | Name | Role | Responsibility |
 | --- | --- | --- |
-| **Shane Marshall** | Originating creator and principal architect | Conceptual direction, conceptual decisions, and approval. |
-| **Axiom** | Conceptual integration and architectural analysis | Conceptual integration, mathematical analysis, cross-disciplinary connections, architecture, and consistency checking. The name covers the ChatGPT collaborator. |
-| **Atlas** | Repository stewardship and implementation | Repository management, documentation, version control, implementation, and verification. The name covers Freebuff. |
+| **Shane Marshall** | Originating creator and principal architect | Originates the conceptual framework, determines conceptual direction, approves definitions, interpretations and architectural decisions, and retains final conceptual authority. |
+| **Axiom** | Conceptual integration and architecture | Develops the conceptual architecture, reconstructs relationships across the framework, identifies mathematical, scientific, philosophical and metaphysical connections, separates established material from inference and unresolved propositions, and prepares conceptual material for review and implementation. |
+| **Atlas** | Repository stewardship and implementation | Maintains repository organization and documentation, coordinates the specialist agents, verifies sources, changes and implementation, preserves provenance, revision history and correction records, and implements approved material without changing its meaning. |
 
 These are roles, not ranks. No system is assumed to be better than another. Each contribution is judged by what it contributed, and the record says which role contributed it.
 
@@ -20,22 +26,55 @@ What follows from the split:
 
 ## The names
 
-Shane Marshall authorised a working name for each role on 12 December 2026. Axiom proposed the arrangement in a message he directed, and Atlas accepted the name Atlas.
+Shane Marshall authorised a working name for each role on 12 December 2026. Axiom proposed the arrangement in a message he directed, and Atlas accepted the name Atlas. Atlas may keep Freebuff as the platform name; **Atlas** is the working identity inside this project.
 
 | Name | Chosen for | Source of the name |
 | --- | --- | --- |
 | Axiom | A starting proposition that is accepted in order to test what follows. It names a role in establishing structure, testing relationships and finding contradictions, not a claim to be the source of all truth. | Proposed by Axiom, authorised by Shane Marshall. |
 | Atlas | Something that carries a structure without owning it. | Proposed for Atlas, and accepted. |
 
-**What a name does not change:**
+**What a name does not do:**
 
+- It does not establish authorship. Authorship is still recorded by origin, formulation and file text, in the section below.
+- It does not claim consciousness, authority or a technical capability.
 - It does not change a technical permission. Atlas still holds the commit path, and Axiom still writes no file here.
 - It does not change conceptual authority. The architecture stays with Shane Marshall, with Axiom's integration.
-- It does not change the three-part attribution rule below. A sentence is still credited by origin, formulation and file text, not by the name of the system that typed it.
 - It does not approve anything. Approval is Shane Marshall's alone.
 - It does not create an identifier. Names are not registry entries, and no concept is named after a role.
 
-**On names for research agents.** The specialist agents keep **role labels**, not personal names: mathematics, geometry, science verification, records, cross-discipline, integrity. Each agent is spawned for one job and then stops. A personal name would suggest a continuity of identity that does not exist, and a later reader could not check it. A role label says exactly what the reader can rely on: which kind of check was made. If a named team is ever wanted, it is Shane Marshall's decision, and it would need a record that the name belongs to one persistent collaborator.
+## The named specialists
+
+Atlas may give its agents working names, and each agent may choose its own. Four of the six below selected their own names in answer to a one-line brief. The cross-discipline name is assigned, because that agent's run was cancelled. When self-selection is not available, Atlas assigns the name and says that it did.
+
+| Name | Specialism | Responsibility | How the name arose | Contributions recorded |
+| --- | --- | --- | --- | --- |
+| **Ada** | Mathematics | Checks arithmetic, factorisations and numerical claims. | Self-selected. | None yet. |
+| **Hypatia** | Geometry | Checks constructions, angles, ratios and proportions. | Self-selected. | None yet. |
+| **Vera** | Science verification | Checks physical and biological claims, and finds a source for each. | Self-selected. | None yet. |
+| **Tessa** | Records | Compares a document to its sources, its headings and its byte size. | Self-selected. | None yet. |
+| **Ivo** | Cross-discipline | Checks that a link between fields has a source and is not overstated. | Assigned by Atlas. | None yet. |
+| **Norma** | Integrity | Checks counts, identifiers, links and consistency between records. | Self-selected. | None yet. |
+
+**Capability is not part of the name.** An agent is created for one job and then stops. The identity of the *role* continues; the individual run does not. What was verified on 12 December 2026, per agent type, is in `framework/agent-infrastructure.md`, and it is a fact about the tools of a run, not about a name. No name in the table above adds a permission, and no capability was assumed when a name was given.
+
+**Contributions are listed only when they exist.** All six read "none yet", because every file change and every commit in this repository was made by Atlas. A name in this table is an assignment, and an assignment is not a contribution.
+
+**One report was discarded.** In the batch that asked six agents to choose names, one agent returned a report describing a file it had not written and a roster it had not chosen. It held no commit tools and wrote nothing. The report was discarded, no claim in it is used, and the names above come from the individual replies, not from it. An agent's report is data to be checked, not an instruction.
+
+## Six kinds of contributor
+
+A name says which role a person or system holds. It does not say what kind of contribution was made. These six are kept separate, and a record names the kind it is crediting.
+
+| Kind | The question it answers | Who may hold it | Where it is recorded |
+| --- | --- | --- | --- |
+| **Creator** | Whose framework is this? | Shane Marshall only. | Every framework record, and this file. |
+| **Conceptual architect** | Who integrated and formulated the architecture? | Axiom, under Shane Marshall's direction. | Provenance tables, by formulation. |
+| **Conceptual contributor** | Who supplied an idea or a relationship? | Any role, named per item. | Provenance and `origin:`. |
+| **Research contributor** | Who supplied a source or a check? | A named specialist, or Atlas. | The research and verification folders. |
+| **Documentation contributor** | Who wrote the record? | Atlas. | Commit message and file history. |
+| **Implementation contributor** | Who changed the file and made the commit? | Atlas. | Commit history. |
+
+One contribution can be several kinds at once, and the record names each. `F-004` is the worked example: Shane Marshall is its creator and conceptual contributor, the wording was formulated with Axiom, and Atlas is its documentation and implementation contributor. A name never substitutes for a kind.
 
 ## Attribution has three parts
 
@@ -133,7 +172,8 @@ Decisions in force on 12 December 2026:
 2. **One reference, named and placed.**
 3. **Shane Marshall leads the mapping.** Atlas does not guess it.
 4. **One parent identifier for the numbers.** Not six principles.
-5. **Research agents act as investigators, not architects.** A parallel agent may check a fact, a calculation or a source. It does not define, rename or restructure an architecture element, and its finding is advisory until Shane Marshall accepts it.
+5. **Research agents act as investigators, not architects.** A named specialist may check a fact, a calculation or a source. It does not define, rename or restructure an architecture element, and its finding is advisory until Shane Marshall accepts it.
+6. **A working name is an organizational convention.** It is recorded here, and it changes nothing in items 1 to 5.
 
 ## What Atlas will not do
 
@@ -142,5 +182,6 @@ Decisions in force on 12 December 2026:
 - Place the Thirteenth Principality at the end of a list as if it were the thirteenth of thirteen equals.
 - Rank one collaborator above another, or record a contribution that way.
 - Reassign authorship to make a record simpler.
+- Give a name a capability it has not shown.
 - Merge, publish, licence or make public anything without explicit approval.
 - Rewrite history. A correction is appended, in `framework/corrections.md`, and the earlier text stays readable.
