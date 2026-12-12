@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's construction installment 02, 12 December 2026 |
 | What it is not | Not a plan. The chapters, episodes and specifications are written |
 | Identifiers | **None.** `D01` to `D03` are local names in this file |
-| Revision | 1 |
+| Revision | 2 |
 
 ## 0. Source verification first, because it changed two claims
 
@@ -15,14 +15,14 @@
 
 | Claim | Source, and whether opened | What it actually establishes | What it does not |
 | --- | --- | --- | --- |
-| The body turns over about 60 kg of ATP a day | BioNumbers `BNID 105606`, citing Buono and Kolkhorst, *Adv Physiol Educ* 25:70–71, 2001. **Excerpt read; the article itself not opened** | An **estimate**: 0.136 kg of ATP per litre of oxygen consumed; 438 L of oxygen for a marathon gives about 60 kg | **Not a measurement of ATP.** It is a derivation from an assumed stoichiometry of 36 ATP per glucose. The figure is a calculation, not an observation |
+| The body turns over about 60 kg of ATP a day | BioNumbers `BNID 105606`, citing Buono and Kolkhorst, *Adv Physiol Educ* 25:70–71, 2001. **Excerpt read; the article itself not opened** | An **estimate**: 0.136 kg of ATP per litre of oxygen consumed; 438 L of oxygen for a marathon gives about 60 kg | **Not a measurement of ATP.** It is a derivation from an assumed stoichiometry, and the assumption was 36 ATP per glucose |
 | The same, from clinical physiology | *StatPearls*, "Physiology, Adenosine Triphosphate", 2023. **Excerpt read** | "100–150 moles of ATP per day" — roughly 50 to 76 kg by molar mass | A different accounting reaching the same order. Neither source measured ATP directly |
 | Maximum photosynthetic efficiency is near 4.6% for C3 and 6% for C4 | Zhu, Long and Ort 2010, **quoted in** *J Exp Bot* 72(17), 2021. The original not opened | The **theoretical maximum** at 30 °C and 380 ppm CO₂ | **Not the achieved value.** Crops reach about 2.4% (C3) and 3.7% (C4) over a season, and 3.5% / 4.3% briefly |
 | The C4 advantage disappears as CO₂ approaches 700 ppm | Same secondary source | A **falsifiable prediction** | Not tested here |
 
-**What this changes.** `D01` §3.4 marked the ATP figure `UNRESOLVED`. It is now **`ESTABLISHED AS AN ESTIMATE`** — which is a weaker and more precise label than either `UNRESOLVED` or `ESTABLISHED EXTERNAL`. The number is a calculation from oxygen use, and saying so is the honest form.
+**What this changed, and then changed again.** The ATP figure was marked `UNRESOLVED`, then `ESTABLISHED AS AN ESTIMATE`, and its 60 kg value was later withdrawn when the chemistry audit found the 36 ATP assumption outdated. **The current range is about 48 to 53 kg, in `miniature-01` revision 4.** This file keeps the history so the sequence stays visible.
 
-The second lesson is the sharper one. **A theoretical ceiling and an achieved yield differ by a factor of two**, and the popular version of the photosynthesis number silently swaps them.
+**A theoretical ceiling and an achieved yield differ by a factor of two**, and the popular version of the photosynthesis number silently swaps them.
 
 ## 1. `D02` — Matter and chemical change
 
@@ -74,13 +74,28 @@ Chemistry is the study of which rearrangements of atoms are possible, which are 
 | "Equilibrium means equal amounts." | It means equal rates. The amounts can be very lopsided |
 | "Chemical reactions destroy matter." | Atoms are conserved. Mass loss in an open vessel is gas leaving |
 | "Natural chemicals are safer than synthetic ones." | The property belongs to the molecule, not to its origin. This is the same error as judging a claim by its source |
-| "Diamonds are forever." | Diamond is metastable. It converts to graphite, extremely slowly at room conditions |
+| "Diamonds are forever." | **Atmospheric-pressure diamond is metastable, not stable.** See §1.6: it is the clearest case in this chapter of thermodynamics and kinetics giving different answers |
 
-### 1.6 Open questions
+### 1.6 Diamond and graphite — stability, persistence, and quasi-degeneracy
+
+**Three statements that are often run together, and should not be.**
+
+| Question | The answer at room temperature and atmospheric pressure | Class |
+| --- | --- | --- |
+| **Thermodynamic stability:** which form has the lower free energy? | **Graphite.** IUPAC defines diamond as "thermodynamically stable at pressures above [a threshold] at room temperature and metastable at atmospheric pressure". The 2021 calorimetric study places graphite below diamond for all temperatures under 400 K at ambient pressure | **VERIFIED** — IUPAC Gold Book, *diamond*; White et al., *Angew Chem*, 2021, abstracts read |
+| **Kinetic stability:** why does a diamond not turn grey on the shelf? | Because the rearrangement requires breaking a network of strong bonds throughout the crystal. **The barrier is enormous, so the rate is negligible on any human timescale at room temperature.** Thermodynamics provides no timescale at all — this is a kinetic answer | **ESTABLISHED EXTERNAL for the mechanism; the rate is `NOT ESTABLISHED` here** |
+| **How large is the difference?** | **Small.** The two forms are quasi-degenerate, roughly 2 kJ/mol apart in the commonly cited figures, which is within the range where a modest change of conditions can reverse the ranking | **QUASI-DEGENERATE — the exact value carries uncertainty between sources** |
+
+**Why the third row matters.** Calling diamond "metastable" alone suggests a large energy penalty and a form clinging to existence. There is no large penalty. **Diamond is not far from stable; it is far from *converting*.** Those are different distances, measured in different units — joules per mole for the first, time for the second.
+
+**The general shape of this case, which recurs across the Encyclopedia:** a substance can be thermodynamically disfavoured and practically permanent. **Any claim that something "cannot exist" because it is not the most stable form is wrong**, and any claim that it "must convert" because it is not the most stable form is also wrong.
+
+### 1.7 Open questions
 
 1. **How to predict a catalyst from first principles.** Design is still largely empirical.
 2. **How far the periodic table extends** before nuclei fall apart.
 3. **Whether every stable molecule that could exist has been described.** The space is enormous and mostly unmapped.
+4. **The exact free-energy difference between diamond and graphite at ambient conditions**, and how it varies with temperature. The 2021 work revised the values; a reader should not treat any single number as settled.
 
 ## 2. `D03` — Life: cells, inheritance, evolution
 
@@ -107,7 +122,7 @@ Life is chemistry that copies itself, with errors that are sometimes inherited. 
 
 **2. Energy is coupled.** `ATP` is recharged by a flow of protons across a membrane. **The cell does not store much energy; it stores the ability to make more.**
 
-**3. Information is copied with error.** DNA is copied by pairing rules. Errors occur at a measurable rate, and the rate itself is a evolved property.
+**3. Information is copied with error.** DNA is copied by pairing rules. Errors occur at a measurable rate, and the rate itself is an evolved property.
 
 **4. Selection needs variation, inheritance and differential success.** Remove any one and evolution by selection stops. **This is a mechanical condition, not a philosophical one.**
 
@@ -131,7 +146,7 @@ Life is chemistry that copies itself, with errors that are sometimes inherited. 
 | "Humans evolved from monkeys." | Humans and monkeys share an ancestor. Neither is ancestral to the other |
 | "Evolution is random." | Mutation is undirected; selection is not random |
 | "Individuals evolve." | Populations evolve. An individual's genes do not change in response to need |
-| "If it is复杂, it must be designed." | Complexity can arise without a designer, given variation and selection. **The argument is about mechanism, not about the conclusion's comfort** |
+| "If it is complex, it must be designed." | Complexity can arise without a designer, given variation and selection. **The argument is about mechanism, not about the conclusion's comfort** |
 | "Natural selection always improves." | It improves local fit. It cannot plan, and it can trap a population in a poor solution |
 
 ### 2.6 Open questions
@@ -140,7 +155,7 @@ Life is chemistry that copies itself, with errors that are sometimes inherited. 
 2. **How much of a complex trait is drift versus selection.** Disputed per trait.
 3. **Where the species boundary genuinely fails.** Horizontal transfer makes the tree partly a web.
 
-## 3. Twelve new relationships (`R17` to `R28`)
+## 3. Twelve relationships (`R17` to `R28`)
 
 | # | From | To | Type | Connection | Limit | Status |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -264,7 +279,7 @@ The answer is the whole episode: **the mistake is not good or bad. It is only a 
 | Objective | The learner sees that undirected variation plus differential survival produces non-random change |
 | Mechanic | A population of 40 strings. Each generation: copy with a small error rate, then keep a fraction defined by a hidden environment rule |
 | Interaction | The player cannot choose the mutation. The player may change the environment between rounds |
-| Rules | Errors are blind to the environment's rule. Selection keeps strings that match it better. Popul­ation size is adjustable, and small populations visibly drift |
+| Rules | Errors are blind to the environment's rule. Selection keeps strings that match it better. Population size is adjustable, and small populations visibly drift |
 | State | Strings, generation, population size, environment rule, match score |
 | Feedback | At the end, the game shows **the mutations that helped and the mutations that were neutral and vanished anyway** |
 | Progression | 1: fixed environment. 2: environment changes mid-run. 3: small population, where drift beats selection |
@@ -293,9 +308,9 @@ Pathways:     energy -> chemistry -> life -> information (D04, not yet built)
 
 | Domain | Built | Chapter sections | Episode | Game | Sources inspected |
 | --- | --- | --- | --- | --- | --- |
-| `D01` Energy | Yes | 7 | 01 | 01 | 2 claims, excerpts |
-| `D02` Matter | Yes | 6 | 02 | 02 | 0 |
-| `D03` Life | Yes | 6 | 03 | 03 | 0 |
+| `D01` Energy | Yes | 7 | 01 | 01 | 7 claims |
+| `D02` Matter | Yes | 7 | 02 | 02 | **1 claim** (diamond) |
+| `D03` Life | Yes | 6 | 03 | 03 | **1 claim** (ATP yield) |
 
 **Domains built: 3 of 12. Relationships: 28 of 50. Episodes: 3 of 12. Games: 3 of 12.**
 
@@ -304,14 +319,14 @@ Pathways:     energy -> chemistry -> life -> information (D04, not yet built)
 | Item | Status |
 | --- | --- |
 | Independent quality review (Workstream 7) | **Not done.** No reviewer has seen this file |
-| Source inspection for `D02` and `D03` | **Not done.** Every claim is marked `ESTABLISHED EXTERNAL — source not opened` |
-| The zero-width character in `miniature-01.md` | **Not fixed.** A 19,568-byte rewrite would displace construction, as instructed |
+| Source inspection for most `D02` and `D03` claims | **Not done.** One claim each |
 | Nine domains, 22 relationships, 9 episodes, 9 games | Named, not written |
 
-**`D02` and `D03` contain no inspected source.** That is the largest weakness in this installment, and no table in it can repair that.
+**`D02` and `D03` remain mostly uninspected.** Two claims do not make a chapter verified.
 
 ## 10. Revision history
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
-| 1 | this commit | 12 December 2026 | Second installment: `D02` and `D03` at chapter depth, 12 new relationships with two failed as explanations, episodes 02 and 03, game specifications 02 and 03, and a source record that changed the ATP label |
+| 1 | `b00628d` | 12 December 2026 | Second installment: `D02` and `D03` at chapter depth, 12 new relationships with two failed as explanations, episodes 02 and 03, game specifications 02 and 03, and a source record |
+| 2 | this commit | 12 December 2026 | **Diamond corrected from a one-line misconception to §1.6: thermodynamic stability, kinetic persistence and quasi-degeneracy separated, with IUPAC and the 2021 study cited.** Three accidental characters removed: the Chinese characters `复杂` in the `D03` misconceptions table and a soft hyphen inside "Population". The ATP row now records that its 60 kg value was withdrawn |
