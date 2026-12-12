@@ -6,7 +6,7 @@
 | Status | `PROJECT HISTORY — FOUNDATIONAL MATERIAL`. The documentation structure, the identifiers and the cross-references are **not** decided here. |
 | Supplied by | Shane Marshall, 12 December 2026. |
 | Recorded by | Freebuff, to keep the material in the repository instead of only in conversation. |
-| Revision | 1. |
+| Revision | 2. See **Revision history**. |
 
 ## What this record does, and does not do
 
@@ -36,9 +36,13 @@ The numbers must be considered together, not as unrelated numerical curiosities.
 
 ## What the repository held before this record
 
+This section describes the repository **before this record was created**. It is kept as a dated statement of a gap, not as a description of the present repository.
+
 Four of the six numbers appeared, only as words inside labels: "six foundational processes", "seven foundational dimensions", "thirteen principalities", "42-intersection matrix".
 
 **91 and 365 appeared nowhere. No identity was recorded. No geometry was recorded.**
+
+**Status of that statement.** It was true when it was written, and it is not true now. The table above records 91 and 365 with the wording supplied by Shane Marshall. The two sentences are kept, dated, so that the record of the gap survives alongside the record that closed it. They describe the repository as it stood before this record existed.
 
 The absence was a gap in this repository, not in the project.
 
@@ -75,3 +79,10 @@ Symbolic meaning must not be presented as mathematical proof.
 4. Whether 91 and 365 belong to the architecture now, or are held for a later stage.
 
 No map is drawn here.
+
+## Revision history
+
+| Revision | Date | Change |
+| --- | --- | --- |
+| 1 | 12 December 2026 | Original holding record: the numbers as stated, the stated identities, the geometric material as named, the four distinctions, and the questions open for the architect. |
+| 2 | 12 December 2026 | The section **What the repository held before this record** is now dated, and a note states that its two sentences describe the repository before this record existed. This corrects a reader's likely inference that 91 and 365 are absent now, which is false since revision 1. No stated number, identity, wording or open question was changed. Authorised by Shane Marshall. |
