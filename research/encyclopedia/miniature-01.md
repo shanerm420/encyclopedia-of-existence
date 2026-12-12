@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's Major Construction Sprint 01, 12 December 2026 |
 | What it is not | Not a plan. Not an outline of a plan. The domain text, the relationships and the episode are written content |
 | Identifiers | **None.** Domains are addressed as `D01` in this document only; no registry entry exists |
-| Revision | 3 |
+| Revision | 4 |
 
 ## 1. What is here, and what is not
 
@@ -93,13 +93,15 @@ The single most useful idea in this domain is not "energy" but **energy quality*
 | --- | --- | --- |
 | Human daily food energy | about 8,400,000 J, from about 2,000 kcal | ESTABLISHED EXTERNAL — source not opened |
 | The body's energy currency | ATP, recharged continuously rather than stored in bulk | ESTABLISHED EXTERNAL — source not opened |
-| ATP turnover per day in an adult | **about 48 to 53 kg, conditional on the calculation below** — from 438 L of oxygen at 0.117 to 0.129 kg of ATP per litre. **Not a measured mass.** Four assumptions: an ATP yield of 29 to 32 per glucose, standard-temperature gas volume, complete oxidation, and a chosen shuttle pathway. **The 60 kg figure in revision 1 was higher because it used 36 ATP per glucose, an older convention** | **ESTABLISHED AS AN ESTIMATE** |
+| ATP turnover per day in an adult | **about 48 to 53 kg, conditional on the calculation below** — from 438 L of oxygen at **0.109 to 0.121 kg** of ATP per litre. **Not a measured mass.** Four assumptions: an ATP yield of 29 to 32 per glucose, standard-temperature gas volume, complete oxidation, and a chosen shuttle pathway. **The 60 kg figure in revision 1 was higher because it used 36 ATP per glucose, an older convention** | **ESTABLISHED AS AN ESTIMATE** |
 | Net efficiency of human walking | roughly 20 to 25% | ESTABLISHED EXTERNAL — source not opened |
 | Photosynthetic conversion of sunlight to biomass | **ceiling 4.6% (C3) and 6.0% (C4)** at 30 °C and 380 ppm. **Achieved: about 2.4% and 3.7%** over a season, and 3.5% and 4.3% briefly. **The ceiling is 1.92 times the C3 yield and 1.62 times the C4 yield** | **CEILING ESTABLISHED; ACHIEVED VALUES ESTABLISHED EXTERNAL — source not opened** |
 
 **The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.**
 
 **The ATP yield per glucose is the fragile input.** Approximately **29 to 32** is the commonly cited range, and **it is a convention rather than a universal constant**: a 2017 treatment with different mechanistic assumptions reached **33.45**, and older texts print 36 or 38. **The yield depends on the organism, the ATP synthase structure, the proton shuttle used and the accounting assumptions.** So the mass estimate carries a range, and anyone who quotes a single kilogram figure has hidden a choice.
+
+**The conversion, shown so it can be checked.** At 29 ATP: `29 × 507.18 = 14,708 g per 134.4 L = 0.1094 kg/L`, and `438 × 0.1094 = 47.9 kg`. At 32 ATP: `0.1208 kg/L`, and `438 × 0.1208 = 52.9 kg`. At the withdrawn 36: `0.1359 kg/L`, or 59.5 kg.
 
 **The general rule this chapter produced, and it applies to every derivation in the Encyclopedia:** a derivation is only as reliable as its inputs, assumptions, definitions and boundary conditions — and a widely printed input can be decades out of date while remaining widely printed.
 
@@ -283,5 +285,6 @@ The family's refrigerator is on the other side of the wall. It hums. Sena asks w
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | `ae79bec` | 12 December 2026 | First construction installment: `D01` at chapter depth, 16 classified relationships, episode 01, spec 01, entry points, framework integration with three refusals, and an honest status table for the eleven unwritten domains |
-| 2 | `184bee4` | 12 December 2026 | Six corrections applied from `audit-01` rev 2: the ATP status changed to an estimate with its three assumptions; photosynthesis split into ceiling and achieved, with both ratios; the lithium-ion figure widened to above 150 Wh/kg at cell level with the pack boundary stated; grid losses added with their scope; plant efficiency given as 37% with the heat-rate formula; Game 01 rebuilt with two reservoirs, absolute temperatures and two readouts. One zero-width space removed from the §3.6 heading |
-| 3 | this commit | 12 December 2026 | **ATP yield corrected from 36 to the 29–32 convention, with the 33.45 alternative named; the mass estimate falls from 60 kg to about 48–53 kg; the assumptions become four; a fourth open question added for the yield itself and a fifth for the un-reconstructed clinical figure; a new misconception row for the yield; `R02` annotated as a correct relationship carrying a wrong constant** |
+| 2 | `184bee4` | 12 December 2026 | Six corrections applied from `audit-01` rev 2: the ATP status changed to an estimate; photosynthesis split into ceiling and achieved; the lithium-ion figure widened with the pack boundary stated; grid losses added; plant efficiency given as 37% with the heat-rate formula; Game 01 rebuilt with two reservoirs. One zero-width space removed |
+| 3 | `ad73427` | 12 December 2026 | **ATP yield corrected from 36 to the 29–32 convention, with the 33.45 alternative named; the mass estimate fell from 60 kg to about 48–53 kg; the assumptions became four; a new misconception row for the yield; `R02` annotated as a correct relationship carrying a wrong constant** |
+| 4 | this commit | 12 December 2026 | **Arithmetic error in revision 3 corrected.** It gave the per-litre rate as **0.117 to 0.129 kg**, which does not correspond to 29–32 ATP; the correct range is **0.109 to 0.121 kg**. The conversion is now shown step by step so it can be checked. The 48–53 kg result was unaffected because it was computed from the yield directly, not from the wrong intermediate |
