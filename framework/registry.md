@@ -35,7 +35,7 @@ This registry does not define anything. A definition lives in its own record. Th
 | `F-001` | The Principle of Unintentional Consequences | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall | Shane Marshall for the principle and the categories; Freebuff for the file structure and the table headings | 12 Dec 2026 | `framework/unintentional-consequences.md` (v1, blob `6974bbe9`) |
 | `F-002` | The Thirteenth Principality as the integrating and recursive-correction relationship | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall, whose stated position is "both, at two levels" | Shane Marshall for the position; ChatGPT for the wording of the first clarification and of the revision 2 clarification, as relayed in his instructions | 12 Dec 2026, revised same day | `framework/thirteenth-principality.md` (v2) |
 | `F-003` | Information as an agent of transformation. Shane Marshall's own term is "spells". | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the observation and the term | Shane Marshall for the quoted sentences; AI collaborators for the formal title; Freebuff for the record's structure | 12 Dec 2026 | `framework/information-as-transformation.md` (v1) |
-| `F-004` | Life as the medium of exploration and self-directed improvement. Title attribution uncertain. | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the principle, the observation, the analogy, the purpose proposition, the seven steps and the cycle | Shane Marshall for the quoted parts; ChatGPT for the wording that carried them; Freebuff for the record's structure, the scientific qualification, the cross-reference marks and the open questions. Split recorded part by part in the file. | 12 Dec 2026, revised same day | `framework/life-as-exploration.md` (v2, blob `ee0cd409`) |
+| `F-004` | Life as the medium of exploration and self-directed improvement. Title attribution uncertain. | `PROVISIONAL — UNDER DEVELOPMENT` | Shane Marshall for the principle, the observation, the analogy, the purpose proposition, the seven steps and the cycle | Shane Marshall for the quoted parts; ChatGPT for the formulation of the wording that carried them; Freebuff for the record's structure, the scientific qualification, the cross-reference marks and the open questions. Split recorded part by part in the file. | 12 Dec 2026, revised same day | `framework/life-as-exploration.md` (v3, blob `0700519`) |
 
 ### Components recorded inside F-001
 
@@ -82,6 +82,8 @@ Not separate identifiers. They are named in that file, and they are not yet defi
 
 `P-01` to `P-12` are reserved as a range. Their earlier status was `NAME ONLY`. It is corrected in revision 2: absence here does not establish absence from the project.
 
+The identifiers carry a numbering. The numbering is not a claim about the structure. `P-13` is mapped across the whole system, and is not the last of thirteen equals. That position comes from `F-002` and from the decision of 12 December 2026 recorded in `framework/roles-and-authorship.md`.
+
 ## Architecture elements named but not defined
 
 Each is named in a committed record. None has a definition here. Each holds an identifier so that a later record can take it without renumbering.
@@ -104,9 +106,18 @@ Each is named in a committed record. None has a definition here. Each holds an i
 
 `QL-01` is new in revision 2. It was named in the instruction that became `F-003`. It has a name and nothing else, and Freebuff has not been told that a definition exists.
 
+The ranges are separate structures. Four transformations, six processes, seven dimensions, thirteen principalities and forty-two intersections are related, and they are not interchangeable. No record may use one in place of another.
+
 ## Foundational numbers and geometry
 
-Not registered as concepts, and given no identifiers. The six numbers, the three stated identities and the geometry list are held in `framework/foundational-numbers.md` as project material, with no interpretation and no documentation structure. Giving them identifiers is the architect's decision, not this registry's.
+Held in `framework/foundational-numbers.md`: the six numbers, the three stated identities and the geometry list. No interpretation is recorded there, and no documentation structure.
+
+Decision of 12 December 2026, recorded in `framework/roles-and-authorship.md`:
+
+- The six numbers **will receive identifiers, eventually, as one connected numerical architecture**, with their individual relationships preserved.
+- They are not six unrelated principles.
+- No six separate philosophical meanings are assigned before the numbers are mapped.
+- Until that instruction arrives, they hold **no identifier**, and this registry invents none.
 
 ## Rules this registry keeps
 
@@ -143,4 +154,5 @@ Recorded openly, so that a later reader can see the gaps rather than assume a co
 | --- | --- | --- | --- |
 | 1 | `656a222` | 12 December 2026 | First registry: 2 framework concepts, 13 principality identifiers, 10 architecture identifiers, the status values, the rules, and the provenance gaps. |
 | 2 | `db1b7b9` | 12 December 2026 | Adds `F-003` and `QL-01`. Adds the statuses `NOT YET TRANSFERRED` and `UNKNOWN`, and narrows `NAME ONLY`. Changes the twelve principalities and ten architecture elements from `NAME ONLY` to `UNKNOWN — PROJECT HISTORY NOT YET SUPPLIED`. |
-| 3 | this commit | 12 December 2026 | Adds `F-004` with its part-by-part provenance, and its components. Adds the section for the foundational numbers, which are held without identifiers. Adds the `F-004` title and the 91/365 gaps to the provenance table. Corrects the earlier omission of `F-004` from this registry. |
+| 3 | `d2a6f32` | 12 December 2026 | Adds `F-004` with its part-by-part provenance, and its components. Adds the section for the foundational numbers, which are held without identifiers. Adds the `F-004` title and the 91/365 gaps to the provenance table. Corrects the earlier omission of `F-004` from this registry. |
+| 4 | this commit | 12 December 2026 | Records the decision that the six numbers will take identifiers later, as one connected numerical architecture. States that the five structure ranges are not interchangeable. States that `P-13` is mapped across the system, not the last of equals. Updates the `F-004` provenance column to origin and formulation. |
