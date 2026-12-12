@@ -7,7 +7,7 @@
 | Origin | Shane Marshall's Major Construction Sprint 01, 12 December 2026 |
 | What it is not | Not a plan. Not an outline of a plan. The domain text, the relationships and the episode are written content |
 | Identifiers | **None.** Domains are addressed as `D01` in this document only; no registry entry exists |
-| Revision | 2 |
+| Revision | 3 |
 
 ## 1. What is here, and what is not
 
@@ -93,11 +93,15 @@ The single most useful idea in this domain is not "energy" but **energy quality*
 | --- | --- | --- |
 | Human daily food energy | about 8,400,000 J, from about 2,000 kcal | ESTABLISHED EXTERNAL — source not opened |
 | The body's energy currency | ATP, recharged continuously rather than stored in bulk | ESTABLISHED EXTERNAL — source not opened |
-| ATP turnover per day in an adult | **50 to 76 kg, derived twice from different accountings** — 100 to 150 mol, and 0.136 kg of ATP per litre of oxygen times 438 L. **A calculation under three assumptions — 36 ATP per glucose, standard-temperature gas volume, complete oxidation. Not a measurement.** | **ESTABLISHED AS AN ESTIMATE** |
+| ATP turnover per day in an adult | **about 48 to 53 kg, conditional on the calculation below** — from 438 L of oxygen at 0.117 to 0.129 kg of ATP per litre. **Not a measured mass.** Four assumptions: an ATP yield of 29 to 32 per glucose, standard-temperature gas volume, complete oxidation, and a chosen shuttle pathway. **The 60 kg figure in revision 1 was higher because it used 36 ATP per glucose, an older convention** | **ESTABLISHED AS AN ESTIMATE** |
 | Net efficiency of human walking | roughly 20 to 25% | ESTABLISHED EXTERNAL — source not opened |
 | Photosynthetic conversion of sunlight to biomass | **ceiling 4.6% (C3) and 6.0% (C4)** at 30 °C and 380 ppm. **Achieved: about 2.4% and 3.7%** over a season, and 3.5% and 4.3% briefly. **The ceiling is 1.92 times the C3 yield and 1.62 times the C4 yield** | **CEILING ESTABLISHED; ACHIEVED VALUES ESTABLISHED EXTERNAL — source not opened** |
 
-**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.** Both routes give it: the molar accounting and the oxygen accounting. Two derivations that agree are stronger evidence than one, and they are still not a measurement.
+**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.**
+
+**The ATP yield per glucose is the fragile input.** Approximately **29 to 32** is the commonly cited range, and **it is a convention rather than a universal constant**: a 2017 treatment with different mechanistic assumptions reached **33.45**, and older texts print 36 or 38. **The yield depends on the organism, the ATP synthase structure, the proton shuttle used and the accounting assumptions.** So the mass estimate carries a range, and anyone who quotes a single kilogram figure has hidden a choice.
+
+**The general rule this chapter produced, and it applies to every derivation in the Encyclopedia:** a derivation is only as reliable as its inputs, assumptions, definitions and boundary conditions — and a widely printed input can be decades out of date while remaining widely printed.
 
 ### 3.5 Storage, and why it is the hard problem
 
@@ -124,13 +128,16 @@ Electricity must be used as it is made. Storage is the attempt to break that rul
 | "Renewables cannot supply firm power." | The claim confuses a source with a system. Sources vary; storage and transmission make a system firm | INFERRED |
 | "A battery stores electricity." | It stores chemical energy and converts it back at a loss both ways | ESTABLISHED EXTERNAL — source not opened |
 | "Basal metabolism is the body's main energy use." | For a sedentary adult it is the largest single share; for an active one, movement can exceed it | **UNRESOLVED** — depends on the activity level, and I have not measured either |
+| "The ATP yield is 36 per glucose." | **29 to 32 is the common range, and it is a convention.** 36 and 38 are older figures resting on different assumptions about proton pumping and shuttles | **CONTESTED IN TEXTBOOKS, SETTLED IN DIRECTION** |
 
 ### 3.7 What remains open
 
 1. **How much storage a fully renewable grid needs** depends on weather correlation over decades, and the published estimates span orders of magnitude.
 2. **Whether fusion reaches net electricity** is an engineering question with a date that keeps moving. No claim here.
 3. **What reference conditions the 0.136 kg per litre figure uses.** If the oxygen volume is reported at body temperature rather than standard conditions, the mass estimate shifts by about 13%. **The original article has not been read.**
-4. **EROI values** for any technology are disputed because the boundary of "invested" is a choice. A ratio without a stated boundary is not a measurement.
+4. **The exact ATP yield.** Between 29 and 33, organism-dependent. **A range is the honest answer and an integer is not.**
+5. **Whether the clinical 100 to 150 mol per day figure changes** under the revised yield. **It has not been reconstructed, and scaling it by a percentage would be a guess.**
+6. **EROI values** for any technology are disputed because the boundary of "invested" is a choice. A ratio without a stated boundary is not a measurement.
 
 ## 4. The relationship network — 16 written
 
@@ -154,6 +161,8 @@ Electricity must be used as it is made. Storage is the attempt to break that rul
 | R14 | `D06` | `D09` | Causal | Crop failures move populations and end dynasties | Climate is one cause among many |
 | R15 | `D08` | `D11` | Structural | Language is compressed shared reference, so it saves the cost of re-deriving | The compression metaphor is not a measurement |
 | R16 | `D05` | `D10` | Functional | Every engineering calculation is applied mathematics | Mathematics does not choose the material |
+
+**`R02` is now a worked example of its own limit.** The relationship is mechanistic and correct, and the number that carries it — the ATP yield — turned out to be a convention. **A correct relationship can carry a wrong constant.**
 
 **Two of these are marked contested** (`R13`, and `R08`'s weak causal claim). **That marking is the honest part.** A relationship network that contains no contest is a network that was not examined.
 
@@ -258,7 +267,7 @@ The family's refrigerator is on the other side of the wall. It hums. Sena asks w
 | Sixteen relationships are written and classified | **True** |
 | One story episode and one game specification are written | **True** |
 | Eleven domains, 34 relationships, 11 episodes and 11 specifications exist | **False. They are named, not written** |
-| Any external claim in this file has been checked against an opened source | **In part.** Four claims were put against EIA and NASA material; **the rest were not** |
+| Any external claim in this file has been checked against an opened source | **In part.** Seven claims were put against source material; **the rest were not** |
 | The framework is validated by this domain | **False. Three concepts are refused** |
 
 ## 10. What the next installment must do
@@ -267,11 +276,12 @@ The family's refrigerator is on the other side of the wall. It hums. Sena asks w
 2. The next 17 relationships, so that the network reaches 33.
 3. Episodes 02 and 03, continuing the hum.
 4. Specs 02 and 03.
-5. Open one primary source for the `ESTABLISHED AS AN ESTIMATE` figures, or delete them.
+5. Reconstruct the clinical 100 to 150 mol per day figure from its own derivation, rather than scaling it.
 
 ## 11. Revision history
 
 | Revision | Commit | Date | What changed |
 | --- | --- | --- | --- |
 | 1 | `ae79bec` | 12 December 2026 | First construction installment: `D01` at chapter depth, 16 classified relationships, episode 01, spec 01, entry points, framework integration with three refusals, and an honest status table for the eleven unwritten domains |
-| 2 | this commit | 12 December 2026 | Six corrections applied from `audit-01` rev 2: the ATP status changed to an estimate with its three assumptions; photosynthesis split into ceiling and achieved, with both ratios; the lithium-ion figure widened to above 150 Wh/kg at cell level with the pack boundary stated; grid losses added with their scope; plant efficiency given as 37% with the heat-rate formula; Game 01 rebuilt with two reservoirs, absolute temperatures and two readouts. One zero-width space removed from the §3.6 heading |
+| 2 | `184bee4` | 12 December 2026 | Six corrections applied from `audit-01` rev 2: the ATP status changed to an estimate with its three assumptions; photosynthesis split into ceiling and achieved, with both ratios; the lithium-ion figure widened to above 150 Wh/kg at cell level with the pack boundary stated; grid losses added with their scope; plant efficiency given as 37% with the heat-rate formula; Game 01 rebuilt with two reservoirs, absolute temperatures and two readouts. One zero-width space removed from the §3.6 heading |
+| 3 | this commit | 12 December 2026 | **ATP yield corrected from 36 to the 29–32 convention, with the 33.45 alternative named; the mass estimate falls from 60 kg to about 48–53 kg; the assumptions become four; a fourth open question added for the yield itself and a fifth for the un-reconstructed clinical figure; a new misconception row for the yield; `R02` annotated as a correct relationship carrying a wrong constant** |
