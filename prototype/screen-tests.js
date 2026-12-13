@@ -9,6 +9,19 @@
 const fs = require("fs");
 const path = require("path");
 
+// Defect I-01: the scoring functions live in one file now. Load it before the page
+// script, exactly as the browser does with <script src="score-core.js">.
+const CORE = fs.readFileSync(path.join(__dirname, "score-core.js"), "utf8");
+
+// Defect N4: the version now carries a hash of the file, so the tests read it
+// instead of hard-coding a literal that changes with every edit.
+function versionOf(file) {
+  const html = fs.readFileSync(path.join(__dirname, file), "utf8");
+  const m = html.match(/const SCREEN_VERSION = "([^"]+)"/);
+  return m ? m[1] : "";
+}
+const ENGINE_VERSION = versionOf("reconstruction.html");
+
 let passed = 0;
 const failures = [];
 function ok(cond, msg) {
@@ -68,7 +81,7 @@ function loadScreen(file, storage) {
   const window = { scrollTo: () => {} };
   const navigator = { clipboard: { writeText: () => {} } };
   // eslint-disable-next-line no-new-func
-  new Function("document", "window", "navigator", "alert", "sessionStorage", m[1] +
+  new Function("document", "window", "navigator", "alert", "sessionStorage", CORE + "\n" + m[1] +
     "\nwindow.__hooks = { longestRun: longestRun, jaccard: jaccard };")(
     document, window, navigator, (msg) => alerts.push(String(msg)), storage || null
   );
@@ -169,7 +182,7 @@ function diamondRun(spec) {
   has(r.record, "Route: RECONSTRUCT", "engine 0.75: record carries the reconstruction route");
   has(r.record, "Assumption identified: Only the hot reservoir sets the limit. [one-reservoir]",
     "engine 0.75: record keeps the label and the slug");
-  has(r.record, "Screen version: reconstruction-3", "engine 0.75: record names the screen version");
+  has(r.record, "Screen version: " + ENGINE_VERSION, "engine 0.75: record names the screen version");
   ok(/Committed at \(UTC\): \d{4}-\d{2}-\d{2}T/.test(r.record), "engine 0.75: record has a UTC timestamp");
   has(r.record, "Evidence shown (verbatim):", "engine 0.75: record carries the evidence");
   ok(/Content hash \(FNV-1a 32-bit, not cryptographic\): [0-9a-f]{8}/.test(r.record),
@@ -354,14 +367,14 @@ function throwingStorage() {
 // ---- N9: a damaged or stale draft is ignored ------------------------------------------
 {
   const store = fakeStorage();
-  store.setItem("freebuff-draft:reconstruction-3", "{not json");
+  store.setItem("freebuff-draft:" + ENGINE_VERSION, "{not json");
   const r = loadScreen("reconstruction.html", store);
   ok(r.els.why0.value === "", "draft: invalid JSON is ignored");
   ok(r.els.draftNote === undefined, "draft: invalid JSON creates no restore note");
 }
 {
   const store = fakeStorage();
-  store.setItem("freebuff-draft:reconstruction-3", JSON.stringify({ v: "reconstruction-2", state: { why0: "old" } }));
+  store.setItem("freebuff-draft:" + ENGINE_VERSION, JSON.stringify({ v: "reconstruction-2", state: { why0: "old" } }));
   const r = loadScreen("reconstruction.html", store);
   ok(r.els.why0.value === "", "draft: a draft from another screen version is not restored");
 }

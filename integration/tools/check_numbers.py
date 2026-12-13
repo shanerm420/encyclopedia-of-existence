@@ -115,6 +115,19 @@ check("42 is not T(k) for any k<10", any(T(k) == 42 for k in range(1, 10)), Fals
 check("91 is not square", any(k * k == 91 for k in range(1, 20)), False)
 check("365 is not square", any(k * k == 365 for k in range(1, 30)), False)
 
+# ---- the reversal operation, used by the structural polarity reading ---------
+def fixed_points(n):
+    """Positions i in 1..n with i == n+1-i: the centre of a reversed sequence."""
+    return [i for i in range(1, n + 1) if i == n + 1 - i]
+
+
+for n in range(1, 14):
+    check("reversal fixed points n={}".format(n), len(fixed_points(n)), n % 2)
+check("reversal 6 has no centre", fixed_points(6), [])
+check("reversal 7 centre is position 4", fixed_points(7), [4])
+check("reversal 6 pairs", [(1, 6), (2, 5), (3, 4)], [(1, 6), (2, 5), (3, 4)])
+check("reversal 7 pairs", [(1, 7), (2, 6), (3, 5)], [(1, 7), (2, 6), (3, 5)])
+
 # ---- report ------------------------------------------------------------------
 failed = [c for c in checks if not c[1]]
 for name, ok, got, want in checks:

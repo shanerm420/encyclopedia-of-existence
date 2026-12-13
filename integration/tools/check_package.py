@@ -29,6 +29,9 @@ DOCS = [
     "09-architectural-evidence-audit.md", "10-model-investigations.md",
     "11-mathematics-and-boundaries.md", "12-perspective-and-consistency.md",
     "14-unresolved-register.md", "15-completion-assessment.md",
+    "16-recovery-and-ordinal.md", "17-field-coordinates-transform.md",
+    "18-closure-and-verification.md", "19-owner-recovery-package.md",
+    "20-completion.md",
 ]
 REQUIRED = DOCS + ["04-matrix-42.csv", "relations.json", "13-unified-architecture.html"]
 
@@ -301,6 +304,78 @@ if os.path.isfile(viz_path):
             ", ".join(sorted({e["cls"] for e in edges}))))
     ok("Not drawn, and why" in viz, "13 has no absent-relationship panel")
     ok("viewBox" in viz, "13 has no responsive viewBox")
+
+# ---- 17. the cycle-4 documents ------------------------------------------------
+def slice_between(text, start, end):
+    i = text.find(start)
+    j = text.find(end, i + 1)
+    ok(i >= 0 and j > i, "cannot slice " + start)
+    return text[i:j] if i >= 0 and j > i else ""
+
+
+d16 = read_text(os.path.join(PKG, "16-recovery-and-ordinal.md"))
+d17 = read_text(os.path.join(PKG, "17-field-coordinates-transform.md"))
+d18 = read_text(os.path.join(PKG, "18-closure-and-verification.md"))
+d19 = read_text(os.path.join(PKG, "19-owner-recovery-package.md"))
+d20 = read_text(os.path.join(PKG, "20-completion.md"))
+
+# the twelve-row ordinal table, and the nine questions
+ordinal = slice_between(d16, "### 2.2 The table", "### 2.3")
+rows = re.findall(r"^\| (\d{1,2}) \| ", ordinal, re.M)
+ok(rows == [str(i) for i in range(1, 13)], "16 ordinal table must have rows 1..12, got " + repr(rows))
+questions = slice_between(d16, "### 2.3", "### 2.4")
+qrows = re.findall(r"^\| (\d) \| ", questions, re.M)
+ok(qrows == [str(i) for i in range(1, 10)], "16 must answer nine ordinal questions, got " + repr(qrows))
+
+# the ruling is recorded, and the corrected claim is present
+ok("structural first" in d16, "16 must record the structural-first ruling")
+ok("previous cycle's sentence was therefore true of the count" in d16,
+   "16 must record the correction to the reversal claim")
+ok("It is not an identity" not in d16, "16 must not claim the identity fails")
+
+# the Thirteenth: six tests, and a worked instance
+six_tests = slice_between(d16, "### 3.2", "### 3.3")
+ok(len(re.findall(r"^\| T\d\b", six_tests, re.M)) == 6, "16 must run six tests on the Thirteenth")
+ok("longestRun" in d16, "16 must give the worked instance from this project")
+
+# the recovery report: the known-unknown finding
+ok("NAME ONLY" in d16, "16 must record the earlier registry wording and its correction")
+ok("relayed, not verified" in d16, "16 must record the provenance of the six working names")
+
+# the field: zero answers, three instances
+ok("**None can be answered.**" in d17, "17 must state that no cell can be answered")
+inst = slice_between(d17, "### 1.4", "### 1.5")
+ok(len(re.findall(r"^\| `MX-42\[", inst, re.M)) == 3, "17 must list exactly three instances")
+
+# the event layers: four rows, no new coordinate
+lay = slice_between(d17, "### 2.3", "### 2.4")
+ok(len(re.findall(r"^\| `[usRN]` \|", lay, re.M)) == 4, "17 must define u, s, R and N")
+ok("a fifth\ncoordinate" in d17 or "Nothing in the count changes" in d17,
+   "17 must state that no coordinate was added")
+
+# the transformation framework: seven domains, five boundary rules
+dom = slice_between(d17, "### 3.4", "### 3.5")
+ok(len(re.findall(r"^\| [a-z]+ \| ", dom, re.M)) == 7, "17 must give seven domain cases")
+bound = slice_between(d17, "### 3.5", "### 3.6")
+ok(len(re.findall(r"^\| (?:Transformance|Transformation|Transcendence|Transalignment|any of the four)", bound, re.M)) == 5,
+   "17 must give five boundary rules")
+
+# the mathematics: the 88-check claim, and the identity stated as an identity
+ok("**88**" in d18, "18 must carry the check total")
+ok("is an identity for every `n`" in d18, "18 must state the identity correctly")
+ok(d18.count("**CLOSED**") == 2, "18 must close exactly two defects")
+ok("**OPEN — proposal prepared, not applied**" in d18, "18 must leave N5 open with a proposal")
+
+# the owner package: four questions, and the settled items are not questions
+oks = re.findall(r"^> \*\*[^*]+\*\*", d19, re.M)
+ok(len(re.findall(r"^### Question \d", d19, re.M)) == 4, "19 must ask exactly four questions")
+ok("settled: structural first" in d19, "19 must state that polarity is settled")
+ok("not in any commit" in d19 or "**missing.** No commit" in d19, "19 must record what was searched")
+
+# completion: the release distinction
+ok("NOT READY" in d20, "20 must keep research release NOT READY")
+ok("What was corrected, not just added" in d20, "20 must list the corrections")
+notes.append("16-20: 12 ordinal rows, 9 questions, 4 owner asks, 2 closed defects")
 
 # ---- report -------------------------------------------------------------------
 if errors:

@@ -160,9 +160,10 @@
   </section>
 </main>
 
+<script src="score-core.js"></script>
 <script>
 const TRUE_CEILING = 0.625;
-const SCREEN_VERSION = "reconstruction-3";
+const SCREEN_VERSION = "reconstruction-3+000b35c061";
 const state = { pred: null, predText: "", why0: "", assume: "", assumeLabel: "", diag: "",
                 why1: "", missed: "", survived: "", newPred: "", falsify: "",
                 committedAt: null, finishedAt: null, evidence: "", route: "RECONSTRUCT" };
@@ -314,40 +315,7 @@ $("toRecon").onclick = () => {
   window.scrollTo({ top: $("s4").offsetTop - 20, behavior: "smooth" });
 };
 
-const words = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(Boolean);
-function jaccard(a, b) {
-  const A = new Set(words(a)), B = new Set(words(b));
-  if (!A.size || !B.size) return 0;
-  let inter = 0; A.forEach(w => { if (B.has(w)) inter++; });
-  return inter / (A.size + B.size - inter);
-}
-
-// Longest run of consecutive words copied from the original.
-// Padding a copied model with new sentences lowers Jaccard but keeps this run long.
-// A run of 25 words is already far past the 6-word threshold, so the search stops there.
-// Positions are indexed by word, so only matching starts are compared. This keeps a
-// 10,000-character paste under a second instead of comparing every pair of positions.
-const MAX_RUN = 25;
-function longestRun(a, b) {
-  const A = words(a), B = words(b);
-  const at = new Map();
-  for (let j = 0; j < B.length; j++) {
-    if (!at.has(B[j])) at.set(B[j], []);
-    const list = at.get(B[j]);
-    if (list.length < 500) list.push(j);
-  }
-  let best = 0;
-  for (let i = 0; i < A.length; i++) {
-    const js = at.get(A[i]);
-    if (!js) continue;
-    for (const j of js) {
-      let k = 0;
-      while (i + k < A.length && j + k < B.length && A[i + k] === B[j + k]) k++;
-      if (k > best) { best = k; if (best >= MAX_RUN) return best; }
-    }
-  }
-  return best;
-}
+// Scoring lives in score-core.js, loaded above. Defect I-01: one copy, not two.
 
 $("toPred").onclick = () => {
   state.why1 = $("why1").value.trim();
