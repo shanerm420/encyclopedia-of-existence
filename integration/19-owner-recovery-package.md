@@ -114,7 +114,7 @@ labels are instead. Either way, the twelve definitions remain yours to give, and
 | --- | --- |
 | Seven names | supplied by you on 12 December 2026 |
 | Their status | a **PROPOSED FRAMEWORK**, user-originated; you also called the names a scaffold |
-| Operational definitions | **they exist**, for all seven, each with a boundary case, in `research/architecture/seven-foundations-review.md` §1. The file marks them as instruments, not final |
+| Operational definitions | **they exist**, for all seven, each with a boundary case, in `research/architecture/seven-foundations-review.md` §1. The file marks them as instruments, not final, and records that one of them (`Inside`) is defeated by its own boundary case |
 | `Potentiality` | one gloss: what may become possible under changed conditions |
 | Pairing | written as three pairs plus one unpaired (`Time`), with a recorded warning that the pairing is not established |
 | `Time` | three readings are on record: an unpaired peer, a **medium** ("best supported as a role", review §2.4), and a **return to the first that closes a loop** (a user-originated hypothesis, `numbers-investigation.md` §6) |

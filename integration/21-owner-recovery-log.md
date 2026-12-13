@@ -127,6 +127,20 @@ point of this entry.
 Neither set is a recovered name. The matrix now carries its origin in every row, so a later reader cannot
 take a candidate for a definition.
 
+## R-05. A limit inside the seven-foundations review
+
+**Found while checking what the seven already hold.** The review supplies a working definition for each of the
+seven, and then records that one of them fails its own hardest case. `Inside` is defined as a case whose
+description draws a boundary and whose behaviour is constrained by it; the file names the cell membrane as the
+case that "defeats the definition as written" (§4).
+
+**Status.** Open in the record. Not fixed here, because a fix would be a new definition, and definitions are the
+owner's.
+
+**Why it is worth recording.** The seven are better off than the package first said: each has a definition and a
+hard case. One of those cases is known to break its definition. A definition with a named counter-case is worth
+more than a name, and less than a settled one.
+
 ## Entries awaited
 
 - the six processes, in the owner's words (`Q1`);
