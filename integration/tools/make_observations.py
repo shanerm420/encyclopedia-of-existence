@@ -50,40 +50,65 @@ OBS = {
         "eligible_test": "",
     },
     "MX-42[FP-03|FD-07]": {
-        "stage": "OBSERVATION",
+        "stage": "TESTED",
         "observation": (
-            "The screen's own test reports a measured duration for the longest-run comparison on two "
-            "40,000-character texts: 4 ms."
+            "The comparison takes between 0.7 and 2.4 milliseconds on texts of 9,767 to 39,085 characters, "
+            "and the time does not rise cleanly with size."
         ),
-        "source": "prototype/screen-tests.js (the measured line printed by the harness)",
-        "method": "node prototype/screen-tests.js; the harness prints the measured value.",
-        "can_say": "the comparison completes within a measured interval on texts of that size.",
+        "source": "prototype/score-core.js (longestRun)",
+        "method": (
+            "Three runs at each of three sizes: 9,767 characters 1.26/1.39/1.07 ms; 19,537 characters "
+            "1.15/0.73/1.03 ms; 39,085 characters 2.38/1.62/1.38 ms. The screen harness reports 4 ms for a "
+            "cold run at 40,000 characters."
+        ),
+        "can_say": "the operation is of order milliseconds at these sizes, and the magnitude repeats.",
         "cannot_say": (
-            "that this duration is the Time aspect of the architecture. It is one interval of one procedure."
+            "a growth curve. The spread inside one size reaches 1.7 times, so the measurement is repeatable "
+            "in magnitude, not in detail."
         ),
-        "eligible_test": "time the same check at three input sizes and record the curve.",
+        "eligible_test": "",
     },
     "MX-42[FP-04|FD-07]": {
-        "stage": "OBSERVATION",
+        "stage": "TESTED",
         "observation": (
-            "A file's version string carries a hash of its content. Two runs of the check on unchanged "
-            "files return the same two identifiers."
+            "One byte added to a screen changes its content identifier; rewriting the version line does not."
         ),
-        "source": "prototype/stamp-version.py",
+        "source": "prototype/stamp-version.py (digest, PATTERN)",
         "method": (
-            "python3 prototype/stamp-version.py --check, run twice: reconstruction-3+000b35c061 and "
-            "reconstruction-diamond-3+9f53eb9a1a both times."
+            "Imported digest() from the tool. Original 000b35c061; one space added 9e6f05c013 (changed); "
+            "version line replaced by a different hash gave 000b35c061 (unchanged)."
         ),
-        "can_say": "identical content gives an identical identifier; a content change changes it.",
-        "cannot_say": "that integration preserves order in general. This is one tool's identity rule.",
-        "eligible_test": "change one byte in a copy and confirm only that copy's identifier changes.",
+        "can_say": (
+            "the identifier follows the content and not the stamp, so two files with the same content get "
+            "the same identifier."
+        ),
+        "cannot_say": "that integration preserves order in general. This is one identity rule of one tool.",
+        "eligible_test": "",
+    },
+    "MX-42[FP-06|FD-04]": {
+        "stage": "TESTED",
+        "observation": (
+            "Rebuilding the matrix and the register from their generators produced byte-identical files."
+        ),
+        "source": "integration/tools/make_matrix.py; integration/tools/make_observations.py",
+        "method": (
+            "Copied both files to a temporary path, ran both generators, and compared. No difference. "
+            "Rows: 42 and 42."
+        ),
+        "can_say": (
+            "the field's data is reproducible from its generators; a rebuild does not alter a location or "
+            "its question."
+        ),
+        "cannot_say": (
+            "that the content is right. Stability shows the build is deterministic, not that the questions "
+            "are the right questions."
+        ),
+        "eligible_test": "",
     },
 }
 
 # A test is eligible now only if it needs no learner and no session. The study is frozen.
-ELIGIBLE = {
-    "MX-42[FP-06|FD-04]": "rebuild the matrix from the generator and diff the two files.",
-}
+ELIGIBLE = {}
 
 FIELDS = [
     "cell_id", "process_slot", "candidate_label", "label_origin", "dimension", "dimension_name",

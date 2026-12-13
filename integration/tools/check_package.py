@@ -427,15 +427,15 @@ for r in orows:
             ok(os.path.basename(ref) in basenames,
                r.get("cell_id", "?") + " cites a source that does not exist: " + ref)
     ok(r.get("label_origin") == ORIGIN, r.get("cell_id", "?") + " lost its label provenance")
-ok(counts.get("TESTED") == 1, "exactly one location may be TESTED, got " + repr(counts.get("TESTED")))
-ok(counts.get("OBSERVATION") == 2, "two locations may be OBSERVATION, got " + repr(counts.get("OBSERVATION")))
-ok(counts.get("QUESTION") == 39, "thirty-nine locations must stay QUESTION, got " + repr(counts.get("QUESTION")))
-ok("| `TESTED` | 1 |" in d22, "22 must report one tested location")
-ok("| `QUESTION` | 39 |" in d22, "22 must report 39 questions")
+ok(counts.get("TESTED") == 4, "four locations may be TESTED, got " + repr(counts.get("TESTED")))
+ok(counts.get("OBSERVATION", 0) == 0, "no location stays at OBSERVATION, got " + repr(counts.get("OBSERVATION")))
+ok(counts.get("QUESTION") == 38, "thirty-eight locations must stay QUESTION, got " + repr(counts.get("QUESTION")))
+ok("| `TESTED` | 4 |" in d22, "22 must report four tested locations")
+ok("| `QUESTION` | 38 |" in d22, "22 must report 38 questions")
 ok("**Correction, cycle 5.**" in read_text(os.path.join(PKG, "04-matrix-42.md")),
    "04 must withdraw its unsourced instances")
 notes.append("05: 42 locations, {} tested, {} observed, {} questions".format(
-    counts.get("TESTED"), counts.get("OBSERVATION"), counts.get("QUESTION")))
+    counts.get("TESTED", 0), counts.get("OBSERVATION", 0), counts.get("QUESTION", 0)))
 
 # ---- report -------------------------------------------------------------------
 if errors:
