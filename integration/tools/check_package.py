@@ -437,6 +437,26 @@ ok("**Correction, cycle 5.**" in read_text(os.path.join(PKG, "04-matrix-42.md"))
 notes.append("05: 42 locations, {} tested, {} observed, {} questions".format(
     counts.get("TESTED", 0), counts.get("OBSERVATION", 0), counts.get("QUESTION", 0)))
 
+# ---- evidence integrity -------------------------------------------------------
+with open(os.path.join(PKG, "05-field-observations.csv"), newline="", encoding="utf-8") as f:
+    ev_rows = [r for r in csv.DictReader(f) if r.get("stage") == "TESTED"]
+ok(len(ev_rows) == 4, "four tested rows must carry their evidence")
+log_dir = os.path.join(PKG, "field-tests")
+logs = sorted(n for n in os.listdir(log_dir)
+              if n.endswith("-replay.txt") or n == "replay-log.txt") if os.path.isdir(log_dir) else []
+ok(bool(logs), "a replay log must exist under integration/field-tests")
+if logs:
+    log = read_text(os.path.join(log_dir, logs[-1]))
+    for r in ev_rows:
+        cid = r["cell_id"]
+        ok(cid in log, "the replay log must cover " + cid)
+        ok(cid in d22, "22 must report " + cid)
+    ok(d22.count("**Limitation.**") >= 4, "each tested row needs a stated limit in 22")
+    ok("0 contradicted" in log, "the replay log must say whether anything was contradicted")
+    ok("3 reproduced" in log, "the replay log must count its reproduced rows")
+    ok("## 10. Evidence-integrity audit" in d22, "22 must audit the tested rows")
+notes.append("audit: {} replay log, 4 tested rows traceable".format(logs[-1] if logs else "missing"))
+
 # ---- report -------------------------------------------------------------------
 if errors:
     for e in errors:

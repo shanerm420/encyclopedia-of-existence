@@ -39,7 +39,7 @@ Two rules follow, and they are the point of the whole ladder:
   not establish anything about the intersection, and no row is promoted because they pass.
 - **A result does not make a law.** One examination shows what happened under those conditions.
 
-## 3. The three entries
+## 3. The four entries
 
 ### 3.1 `MX-42[FP-03|FD-02]` — verification × objectivity: **TESTED**
 
@@ -62,24 +62,37 @@ act, and it is what the gate was built for: detecting copied wording.
 
 **Limitation.** One claim, one pair of rewrites, one gate. Three cases are not a survey.
 
+**Reproduction.** The three texts of the first run were not stored, so the figures above could not be checked.
+A fixture is now held in `integration/tools/replay_tests.py`. It gives A-B `0.9130` with a 20-word run (B fails)
+and A-C1 `0.2424` with a 3-word run, A-C2 `0.0556` with a 1-word run (both pass). The outcome is the same. The
+figures differ because the texts differ, and the first figures must not be read as a property of the gate.
+
 ### 3.2 `MX-42[FP-03|FD-07]` — verification × time: **TESTED**
 
-**Examination.** Three runs at each of three input sizes, timing only the comparison.
+**Examination.** Three runs at each of three input sizes, timing only the comparison. Run three times.
 
 **Result.**
 
 ```text
- 9,767 characters   1.26   1.39   1.07 ms
-19,537 characters   1.15   0.73   1.03 ms
-39,085 characters   2.38   1.62   1.38 ms
+                  run 1                 run 2                 run 3 (archived)
+ 9,767 characters   1.26  1.39  1.07      4.11  4.76  3.24      1.13  1.24  1.29 ms
+19,537 characters   1.15  0.73  1.03      1.26  2.38  1.46      1.05  0.75  0.76 ms
+39,085 characters   2.38  1.62  1.38     15.47  9.73  2.93      2.36  1.85  1.47 ms
 ```
 
-**What is established.** The operation takes on the order of a millisecond at these sizes, and the magnitude
-repeats. The screen harness's own figure of 4 ms for a cold run at 40,000 characters is the same order.
+**What is established.** The comparison takes milliseconds at these sizes in all three runs. No figure holds
+between runs: run 2 reached 15.47 ms at the largest size, while runs 1 and 3 stayed under 3 ms. The outlier is
+not explained by size, because the same run took 9.73 ms at that size in its middle repetition.
 
-**Limitation.** There is no clean growth curve here. The spread inside one size reaches 1.7 times, which is
-larger than the difference between sizes. The measurement is repeatable in magnitude, not in detail, and this
-examination cannot support a claim about cost growth.
+**Correction.** An earlier version of this section gave "0.7 to 2.4 ms" as the result and said the magnitude
+repeats. The replay contradicts that. No figure from any single run may be quoted as a property of the code, and
+neither may a ratio. What survives is the order of magnitude at these sizes, and the absence of a growth curve.
+
+**Limitation.** One machine, shared with other work. Run 3 is the only archived run: runs 1 and 2 were measured
+before the log existed, so their figures cannot be re-checked, and they are reported as measurements that were
+seen and not kept. That is the gap the audit names. The examination cannot support a figure, a ratio, or a curve.
+It supports two statements: the operation is measured in milliseconds on texts of this size, and its time moves
+with what else the machine is doing.
 
 ### 3.3 `MX-42[FP-04|FD-07]` — integration × time: **TESTED**
 
@@ -117,7 +130,7 @@ location, a question, or a label's provenance.
 **Limitation.** Stability is not correctness. A deterministic build can reproduce the wrong questions exactly.
 This examination says the container is sound, not that its contents are right.
 
-## 4. The 39 that remain questions
+## 4. The 38 that remain questions
 
 They stay questions for three different reasons, and the reason matters:
 
@@ -140,7 +153,7 @@ a definition. That is the whole scope of what the field can test while the study
 | --- | --- | --- |
 | `MX-42[FP-06|FD-04]` | rebuild from the generators and compare | identical, 42 and 42 rows |
 | `MX-42[FP-04|FD-07]` | add one byte; rewrite the stamp line | id changed on one, not on the other |
-| `MX-42[FP-03|FD-07]` | time three sizes, three runs each | 0.7 to 2.4 ms; no clean curve |
+| `MX-42[FP-03|FD-07]` | time three sizes, three runs each, twice | milliseconds; the figure moved ten times between runs |
 
 A reader should not confuse "tested" with "important". These four examinations test tools and containers.
 None of them tests the architecture, and none could have been run with a learner.
@@ -203,13 +216,16 @@ as his. `OPEN`, and recorded as such.
 | no row uses a name from the conversational candidate set | 0 rows |
 | every `OBSERVATION` and `TESTED` row has an observation, a source, a method, a `can_say` and a `cannot_say` | 4 of 4 |
 | every source cites a file that exists in the repository | 4 of 4 |
+| the newest replay log covers all four tested rows | 4 of 4 |
+| each tested row states its limit in this report | 4 of 4 |
+| a tested row whose figures did not replay was corrected, not left standing | 2 rows corrected |
 | every `QUESTION` row has empty observation fields | 38 of 38 |
 | any owner definition changed | none |
 | any relationship asserted at a location | none |
 
-`check_package.py` enforces the first five rows of that table. The last two are enforced by the absence of any
-promotion: no row moved to `TESTED` on plausibility, and the only `TESTED` row reports a result that limits its
-own claim.
+`check_package.py` enforces the traceability rows of that table. The last two are enforced by the absence of any
+promotion: no row moved to `TESTED` on plausibility, and each `TESTED` row reports a result that limits its own
+claim.
 
 ## 9. What the field can do now
 
@@ -219,3 +235,40 @@ asked for, and it is the smallest version of it that is true.
 
 It cannot yet say what any process does to any foundation. For that it needs the six names, and those remain
 yours.
+
+## 10. Evidence-integrity audit of the four tested rows
+
+Every tested row must be traceable to five things: the input it ran on, the procedure, the raw result, a stored
+artifact, and a stated limit. This section audits that, one row at a time. The artifact is
+`integration/field-tests/replay-log.txt`, written by `integration/tools/replay_tests.py` and appended to on every
+run, so a figure a row quotes is never destroyed by the next check.
+
+| Row | Input stored | Procedure stored | Raw result stored | Artifact | Limit | Verdict |
+| --- | --- | --- | --- | --- | --- | --- |
+| `FP-03|FD-02` | **was not**; fixture added this audit | yes | yes | replay log | yes | **figures corrected**; outcome reproduced |
+| `FP-03|FD-07` | yes | yes | yes | replay log | yes | **claim corrected**; figure is not stable |
+| `FP-04|FD-07` | yes | yes | yes | replay log | yes | reproduced exactly |
+| `FP-06|FD-04` | yes | yes | yes | replay log | yes | reproduced exactly |
+
+The log's own summary is `3 reproduced, 1 recorded (timing), 0 contradicted`. A timing is recorded, not
+reproduced, because the number belongs to the machine and the moment, not to the code.
+
+**What the audit found.** Two rows needed correction and two did not. The negation row had lost its input: the
+numbers were in prose and nowhere else, so no reader could check them. The timing row had a figure that did not
+survive a second run. Both are now stated with both runs and both figures, and neither is smoothed over.
+
+**What the audit did not find.** No row had a source that does not exist and no row claimed more than its limit.
+
+**A third finding, on the first audit run.** The rebuild test reported `CHANGED` and the log counted one
+contradiction. The cause was not the generator: the committed register lagged the generator that writes it,
+because an edit to `make_observations.py` had not been applied to the CSV. That is the defect the row exists to
+catch, and it caught it. The register was regenerated, and the next rebuild is identical.
+
+**A fourth finding, on the artifact itself.** The first version of the replay tool overwrote its log. A run that
+overwrites the file destroys the numbers a row quotes, so the log is now appended and never rewritten. Runs 1
+and 2 of the timing row were measured before the log existed and are lost. They are reported as seen, not as
+checkable.
+
+**What is still missing.** No row here is evidence about a learner. All four are evidence about files, identifiers
+and timings. The study remains frozen, the research release remains **NOT READY**, and `Inside` remains open
+until its definition comes from you.

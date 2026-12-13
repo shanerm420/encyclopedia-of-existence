@@ -35,9 +35,11 @@ OBS = {
             "(passes when overlap < 0.60 and no copied run of 6 words)"
         ),
         "method": (
-            "Ran jaccard and longestRun on one claim A, an in-place negation B, and a reworded negation C. "
-            "Result: A-B 0.9643 with a 12-word run, so B fails the gate; A-C 0.1333 with a 2-word run, "
-            "so C passes while denying A."
+            "The first three texts were not stored, so this row now depends on a stored fixture in "
+            "integration/tools/replay_tests.py. Replay: A-B overlap 0.9130 with a 20-word run, so B fails the "
+            "gate; A-C1 0.2424 with a 3-word run and A-C2 0.0556 with a 1-word run, so both reworded denials "
+            "pass. The first run recorded 0.9643 and 0.1333 on texts that are now lost. The outcome is the "
+            "same; the figures are not, because the texts are not."
         ),
         "can_say": (
             "at this location the system applies one stated procedure to text and returns a repeatable "
@@ -52,19 +54,23 @@ OBS = {
     "MX-42[FP-03|FD-07]": {
         "stage": "TESTED",
         "observation": (
-            "The comparison takes between 0.7 and 2.4 milliseconds on texts of 9,767 to 39,085 characters, "
-            "and the time does not rise cleanly with size."
+            "The comparison takes milliseconds on texts of 9,767 to 39,085 characters, but the figure is not "
+            "stable: two runs on the same sizes differed by ten times at the largest size."
         ),
-        "source": "prototype/score-core.js (longestRun)",
+        "source": "prototype/score-core.js (longestRun); integration/tools/replay_tests.py (fixture and replay)",
         "method": (
-            "Three runs at each of three sizes: 9,767 characters 1.26/1.39/1.07 ms; 19,537 characters "
-            "1.15/0.73/1.03 ms; 39,085 characters 2.38/1.62/1.38 ms. The screen harness reports 4 ms for a "
-            "cold run at 40,000 characters."
+            "Three sizes, three repetitions each. Run 1: 9,767 characters 1.26/1.39/1.07 ms; 19,537 "
+            "1.15/0.73/1.03; 39,085 2.38/1.62/1.38. Run 2: 4.11/4.76/3.24; 1.26/2.38/1.46; "
+            "15.47/9.73/2.93. The screen harness reports 4 ms for a cold run at 40,000 characters. Those two "
+            "runs were not archived. The log now keeps every run: integration/field-tests/replay-log.txt."
         ),
-        "can_say": "the operation is of order milliseconds at these sizes, and the magnitude repeats.",
+        "can_say": (
+            "the operation stays in the millisecond range on texts of this size, and the time moves with "
+            "what else the machine is doing."
+        ),
         "cannot_say": (
-            "a growth curve. The spread inside one size reaches 1.7 times, so the measurement is repeatable "
-            "in magnitude, not in detail."
+            "any figure for the cost, or a growth curve. The largest value in the second run is ten times "
+            "the smallest in the first, and the two runs do not agree."
         ),
         "eligible_test": "",
     },
