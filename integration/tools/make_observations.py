@@ -55,7 +55,7 @@ OBS = {
         "stage": "TESTED",
         "observation": (
             "The comparison takes milliseconds on texts of 9,767 to 39,085 characters, but the figure is not "
-            "stable: two runs on the same sizes differed by ten times at the largest size."
+            "stable: two runs on the same sizes differed by more than six times at the largest size."
         ),
         "source": "prototype/score-core.js (longestRun); integration/tools/replay_tests.py (fixture and replay)",
         "method": (
@@ -69,8 +69,8 @@ OBS = {
             "what else the machine is doing."
         ),
         "cannot_say": (
-            "any figure for the cost, or a growth curve. The largest value in the second run is ten times "
-            "the smallest in the first, and the two runs do not agree."
+            "any figure for the cost, or a growth curve. The largest value in the second run is about eleven "
+            "times the smallest in the first, and the two runs do not agree."
         ),
         "eligible_test": "",
     },
