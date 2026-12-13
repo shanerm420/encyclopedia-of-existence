@@ -102,10 +102,14 @@ labels are instead. Either way, the twelve definitions remain yours to give, and
 | Item | State |
 | --- | --- |
 | Seven names | supplied by you on 12 December 2026 |
-| Their status | you called them a **scaffold**, not final |
-| Any definition | **missing** for all seven |
+| Their status | a **PROPOSED FRAMEWORK**, user-originated; you also called the names a scaffold |
+| Operational definitions | **they exist**, for all seven, each with a boundary case, in `research/architecture/seven-foundations-review.md` §1. The file marks them as instruments, not final |
 | `Potentiality` | one gloss: what may become possible under changed conditions |
 | Pairing | written as three pairs plus one unpaired (`Time`), with a recorded warning that the pairing is not established |
+| `Time` | three readings are on record: an unpaired peer, a **medium** ("best supported as a role", review §2.4), and a **return to the first that closes a loop** (a user-originated hypothesis, `numbers-investigation.md` §6) |
+
+So this section asks less than an earlier draft of this package did. The definitions are not missing; only
+your confirmation of them is missing.
 
 ### This package's reading
 
@@ -117,13 +121,16 @@ Two points, offered as readings and not as findings:
 
 ### Question 3
 
-> **Are these two things true: (a) the seven names are final, and (b) `Time` is the member that stands alone?**
+> **Are the seven names final, and where does `Time` belong?**
 
-A yes to (a) lets the column labels be treated as stable. A yes to (b) makes the three-pairs-plus-one structure
-workable. If `Time` is not the one that stands alone, one name is all that is needed to correct it.
+The record holds three places for `Time`: beside the other six as the one that stands alone, as a medium in
+which the others appear, or as the return to the first that closes the loop. The three are not the same claim,
+and the third is the only one that makes the seven a cycle rather than a list.
 
-The definitions of the seven are not asked for here: the scaffold has stood for one day, and a definition is
-more work than a correction.
+A yes to "final" lets the column labels be treated as stable. One sentence on `Time` settles the shape.
+
+The definitions of the seven are not asked for here. The review file has a working one for each, and they can
+be tested first; a correction is cheaper than a rewrite.
 
 ---
 

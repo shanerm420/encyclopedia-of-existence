@@ -181,9 +181,11 @@ One sentence from the owner: *"Yes, each position is the character of its count"
 | the nine-step chain, intention to reconstruction | `OWNER-DEFINED` | same |
 | the ten consequence cases | `OWNER-DEFINED` | same, revision 2 |
 | "not the last of thirteen equals" | `OWNER-DEFINED` | `registry.md` |
+| the label **UNIVERSAL RECONNECTION** | `OWNER-DEFINED` label | `registry/principalities.json`, id 13 |
 | that the Thirteenth is an **integrator** | `INFERRED` | this package, `10` §1.4 |
 
-The distinction is kept: the verbs are the owner's; the word "integrator" is this package's summary of them.
+The distinction is kept: the verbs and the label are the owner's; the words "integrator" and "consequence
+management" are this package's summaries of them. Where the label and the summary differ, the label governs.
 
 ### 3.2 The six tests
 
@@ -289,13 +291,15 @@ them.
 | --- | --- |
 | Seven names were supplied on 12 December 2026 | `ORIGINATED` |
 | The owner marked them a working scaffold | `ORIGINATED` |
-| No definition exists for any of the seven | `RECOVERED` |
+| Operational definitions **do** exist, for all seven, each with a boundary case | `RECOVERED` from `research/architecture/seven-foundations-review.md` §1; marked as instruments, not final |
+| The seventh-returns-to-the-first loop is a user-originated hypothesis | `RECOVERED` from `numbers-investigation.md` §6 |
 | `Potentiality` has a gloss ("what may become possible under changed conditions") | `ORIGINATED` gloss |
 | The pairing is written but not established as complementarity | `RECOVERED` warning in the record |
 | The three-pairs-plus-one reading is this package's | `INFERRED` |
 
-So the seven are **owner-named, owner-scaffolded, not owner-defined**. The package must not call them
-owner-defined, and does not.
+So the seven are **owner-named, owner-scaffolded, and provisionally defined in a research file**. The package
+must not call them owner-approved, and does not. An earlier draft of this cycle said no definition existed for
+any of the seven; that was wrong, and the search that found the review file is the reason it is corrected here.
 
 ### 4.4 A six-item candidate that is not the six processes
 
