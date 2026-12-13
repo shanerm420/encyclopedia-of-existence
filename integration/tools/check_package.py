@@ -31,7 +31,7 @@ DOCS = [
     "14-unresolved-register.md", "15-completion-assessment.md",
     "16-recovery-and-ordinal.md", "17-field-coordinates-transform.md",
     "18-closure-and-verification.md", "19-owner-recovery-package.md",
-    "20-completion.md",
+    "20-completion.md", "21-owner-recovery-log.md",
 ]
 REQUIRED = DOCS + ["04-matrix-42.csv", "relations.json", "13-unified-architecture.html"]
 
@@ -343,7 +343,7 @@ ok("NAME ONLY" in d16, "16 must record the earlier registry wording and its corr
 ok("relayed, not verified" in d16, "16 must record the provenance of the six working names")
 
 # the field: zero answers, three instances
-ok("**None can be answered.**" in d17, "17 must state that no cell can be answered")
+ok("**None can be answered**" in d17, "17 must state that no cell can be answered")
 inst = slice_between(d17, "### 1.4", "### 1.5")
 ok(len(re.findall(r"^\| `MX-42\[", inst, re.M)) == 3, "17 must list exactly three instances")
 
@@ -376,6 +376,19 @@ ok("not in any commit" in d19 or "**missing.** No commit" in d19, "19 must recor
 ok("NOT READY" in d20, "20 must keep research release NOT READY")
 ok("What was corrected, not just added" in d20, "20 must list the corrections")
 notes.append("16-20: 12 ordinal rows, 9 questions, 4 owner asks, 2 closed defects")
+
+# ---- 18. the owner recovery log -----------------------------------------------
+d21 = read_text(os.path.join(PKG, "21-owner-recovery-log.md"))
+cands = ["Interaction", "Boundary", "Exchange", "Organization", "Feedback", "Transformation"]
+ok(all(c in d21 for c in cands), "21 must list the six candidate names")
+ok("agent-proposed" in d21 and "not verified original" in d21,
+   "21 must record the author and the correction")
+ok("A cell is a location, not a law." in d21, "21 must quote the owner's cell rule")
+ok("`OWNER-DEFINED`" in d21, "21 must class the cell rule as the owner's")
+ok("DEFERRED" in d21, "21 must defer the Time question rather than answer it")
+ok("assistant's suggestions, not yours" in d19, "19 must offer the six names as the assistant's")
+ok("A cell is a location, not a law." in d19, "19 must carry the owner's cell rule")
+notes.append("21: six candidate names (agent), cell rule (owner), Time deferred")
 
 # ---- report -------------------------------------------------------------------
 if errors:

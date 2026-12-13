@@ -21,7 +21,7 @@ A cell `MX-42[FP-0n|FD-0m]` can be described only when three things exist:
 | --- | --- | --- |
 | the operation's name and function | no name; a `CANDIDATE` function from `H-01` | every row label |
 | the aspect's definition | no definition for any of the seven | every column label |
-| a rule for what a cell records (`D-02`) | the owner's rule "a location where two elements interact" | what a filled cell would say |
+| a rule for what a cell records (`D-02`) | the owner's rule **"A cell is a location, not a law."** It forbids filling a cell with an asserted relation | what a filled cell would say |
 
 So the binding constraint is **both axes**, and the first one is the six names: a row cannot be labelled at all,
 while a column can at least show the owner's scaffold name.
@@ -42,7 +42,8 @@ Each definition unblocks six cells, and no more, because a column is one aspect 
 
 ### 1.4 Which cells can be described from existing evidence
 
-**None can be answered.** Three are partially instantiated in the built software. Those are instances of an
+**None can be answered**, and the owner's rule now forbids answering one by assertion: a cell is a location,
+not a law. Three are partially instantiated in the built software. Those are instances of an
 operation on an aspect, not statements about the architecture:
 
 | Cell | Operation × aspect | What the software already does | What it does not establish |

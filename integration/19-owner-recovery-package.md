@@ -21,6 +21,10 @@ Three labels are used:
 - **Missing.** Not in any commit, any draft, or any of the parallel copies of the corpus. Searched this cycle
   again, by new methods (`16` §4).
 
+**Recorded since the first draft:** the six names proposed in this conversation are the assistant's
+(`R-01`), and the owner's rule "a cell is a location, not a law" now governs the field (`R-02`). Both are in
+`21-owner-recovery-log.md`.
+
 **What is already settled and is not asked again:** the polarity is structural. The count is thirteen. The four
 transformations are named. `91 = T(13)` is a theorem and carries no design information. None of these appears as
 a question below.
@@ -45,7 +49,14 @@ recorded as an error. This package does not repeat it, which is why it asks rath
 
 ### Question 1
 
-> **What are the six processes? A name and one sentence each, in your words.**
+> **What are the six processes, in your own terminology?**
+
+Explain them as you would to a person, not as definitions. They can be translated after.
+
+Six names were proposed earlier in this conversation: **Interaction, Boundary, Exchange, Organization,
+Feedback, Transformation**. They are the assistant's suggestions, not yours, and they are recorded as such. You
+may adopt them, correct them, or replace them. If you adopt them, one clash needs a decision: `Transformation`
+is already the name of one of the four transformations.
 
 One sentence is enough. The sentence does not have to be a definition; it has to say what the process acts on
 and what it produces.
@@ -150,11 +161,11 @@ Neither can be supplied by inference without turning a guess into a definition.
 
 ### Question 4
 
-> **What does one cell record?**
+> **May a cell record an observation? And if so, in what form?**
 
-Your rule so far is "a location where two elements interact". That says where a cell sits, not what a filled
-cell would contain. Three forms are possible: one sentence, one relation type, or one question. The choice
-decides what a completed matrix would even be, so it is asked here rather than assumed.
+Your rule is recorded and governs: **"A cell is a location, not a law."** So no cell may be filled with an
+asserted relation, and none is. The only part still open is whether a cell may hold a relation that was
+**observed** once — with a date, a source and a case — next to the question it already holds.
 
 ---
 
