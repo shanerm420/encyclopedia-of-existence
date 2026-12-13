@@ -47,22 +47,22 @@ a question below.
 The record also notes that these six names were once used in a briefing as if they had been recovered. That was
 recorded as an error. This package does not repeat it, which is why it asks rather than proposes.
 
-### Question 1
+### Standing invitation, not a question
 
-> **What are the six processes, in your own terminology?**
+The six are **not asked again**. They are open, and you may supply them at any time. Nothing in the rest of the
+package waits on them.
 
-Explain them as you would to a person, not as definitions. They can be translated after.
+Two candidate sets are on record, and **both are the assistant's**:
 
-Six names were proposed earlier in this conversation: **Interaction, Boundary, Exchange, Organization,
-Feedback, Transformation**. They are the assistant's suggestions, not yours, and they are recorded as such. You
-may adopt them, correct them, or replace them. If you adopt them, one clash needs a decision: `Transformation`
-is already the name of one of the four transformations.
+- `H-01`: decomposition, generation, verification, integration, completion, regeneration — derived from the six
+  terms in the recorded method;
+- the set proposed in this conversation: interaction, boundary, exchange, organization, feedback,
+  transformation.
 
-One sentence is enough. The sentence does not have to be a definition; it has to say what the process acts on
-and what it produces.
+Neither labels a row. Every matrix row now carries its origin in a `label_origin` field, so a candidate cannot
+be mistaken for a recovered name.
 
-If the six working names from earlier discussion are the ones you want, say so, and they can be adopted as a
-labelled working model with every cell still empty. If they are not, they are dropped.
+If you supply names, they replace both sets and the field is rebuilt under them (`04` §6).
 
 ---
 
@@ -185,7 +185,7 @@ asserted relation, and none is. The only part still open is whether a cell may h
 
 | Answer | What opens |
 | --- | --- |
-| Q1 | six row labels, and a skeleton matrix with every cell still empty |
+| the six names, whenever they arrive | six row labels, and the field rebuilt under them |
 | Q2 | the ordinal reading becomes a working rule, and the twelve can be developed one at a time |
 | Q3 | stable column labels, and the three-pairs-plus-one structure |
 | Q4 | the method for filling a cell, once rows and columns exist |

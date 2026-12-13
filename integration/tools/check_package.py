@@ -109,6 +109,11 @@ for r in rows:
     for d in deps:
         ok(d in ids, cid + " depends on a cell that does not exist: " + d)
     ok(r.get("candidate_label", "") != "", cid + " has no candidate label")
+    ok(r.get("label_origin") == "H-01 agent-derived from the recorded six terms; NOT owner-named",
+       cid + " has no label provenance")
+    ok(r.get("candidate_label") not in {"interaction", "boundary", "exchange", "organization",
+                                         "feedback", "transformation"},
+       cid + " uses a conversational candidate as if adopted")
 
 # ---- 3. the relations ---------------------------------------------------------
 rel_path = os.path.join(PKG, "relations.json")
@@ -368,7 +373,8 @@ ok("**OPEN — proposal prepared, not applied**" in d18, "18 must leave N5 open 
 
 # the owner package: four questions, and the settled items are not questions
 oks = re.findall(r"^> \*\*[^*]+\*\*", d19, re.M)
-ok(len(re.findall(r"^### Question \d", d19, re.M)) == 4, "19 must ask exactly four questions")
+ok(len(re.findall(r"^### Question \d", d19, re.M)) == 3, "19 must ask exactly three questions")
+ok("### Standing invitation, not a question" in d19, "19 must not ask for the six again")
 ok("settled: structural first" in d19, "19 must state that polarity is settled")
 ok("not in any commit" in d19 or "**missing.** No commit" in d19, "19 must record what was searched")
 
@@ -386,7 +392,7 @@ ok("agent-proposed" in d21 and "not verified original" in d21,
 ok("A cell is a location, not a law." in d21, "21 must quote the owner's cell rule")
 ok("`OWNER-DEFINED`" in d21, "21 must class the cell rule as the owner's")
 ok("DEFERRED" in d21, "21 must defer the Time question rather than answer it")
-ok("assistant's suggestions, not yours" in d19, "19 must offer the six names as the assistant's")
+ok("both are the assistant's" in d19, "19 must offer the six names as the assistant's")
 ok("A cell is a location, not a law." in d19, "19 must carry the owner's cell rule")
 notes.append("21: six candidate names (agent), cell rule (owner), Time deferred")
 

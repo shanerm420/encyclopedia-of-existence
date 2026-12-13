@@ -40,6 +40,12 @@ ASPECTS = [
 
 SLOTS = list(CANDIDATE)
 
+# Provenance of the row labels. No row label is the owner's. The two sets on record are
+# both the agent's: H-01 below, derived from the six verbs in the recorded method, and the
+# set proposed in conversation (interaction, boundary, exchange, organization, feedback,
+# transformation). None may be read as a recovered name.
+LABEL_ORIGIN = "H-01 agent-derived from the recorded six terms; NOT owner-named"
+
 
 def prev_slot(slot):
     i = SLOTS.index(slot)
@@ -57,6 +63,7 @@ for slot in SLOTS:
             "cell_id": cell_id(slot, dim),
             "process_slot": slot,
             "candidate_label": CANDIDATE[slot],
+            "label_origin": LABEL_ORIGIN,
             "dimension_id": dim,
             "dimension": name,
             "question": "What does {} do to {}?".format(CANDIDATE[slot], phrase),

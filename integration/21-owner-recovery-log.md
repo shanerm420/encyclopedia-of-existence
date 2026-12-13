@@ -99,6 +99,34 @@ of `Q4` still open.
 | any cell | none filled |
 | the study | still frozen; research release **NOT READY** |
 
+## R-04. The six slots stay open
+
+**Received:** 13 December 2026, with the execution correction.
+
+**Quote.** "You introduced the idea of six principles of life and seven fundamentals of existence, while
+acknowledging that the formulation was still uncertain." and "we know the six exist as a structural part of your
+architecture; we do not yet have their verified names."
+
+**What this establishes.** The six are structural. The formulation was acknowledged uncertain by the owner. The
+conversation history holds **no verified name and no verified explanation** for any of the six.
+
+**What follows, and is now the rule.**
+
+- `FP-01` … `FP-06` stay as unnamed slots.
+- No row is labelled from a candidate.
+- The names are not asked for again in this cycle. They are open, with a standing invitation.
+
+**Two candidate sets are on record.** They are different, and both are the agent's. Keeping them apart is the
+point of this entry.
+
+| Set | Names | Origin | Where it is recorded |
+| --- | --- | --- | --- |
+| `H-01` | decomposition, generation, verification, integration, completion, regeneration | derived by the agent from the six terms in the recorded method | `04-matrix-42.csv`, `label_origin` column |
+| conversational | interaction, boundary, exchange, organization, feedback, transformation | proposed by the assistant in this conversation | `R-01` above |
+
+Neither set is a recovered name. The matrix now carries its origin in every row, so a later reader cannot
+take a candidate for a definition.
+
 ## Entries awaited
 
 - the six processes, in the owner's words (`Q1`);

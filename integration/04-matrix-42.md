@@ -24,13 +24,25 @@ conclusion before both axes are named would be the exact error the record was bu
 | Rows | 6 process slots, `FP-01`…`FP-06` |
 | Columns | 7 aspects, `FD-01`…`FD-07` |
 | Cells | 42, each with a unique id `MX-42[FP-0n|FD-0m]` |
-| Fields per cell | id, slot, candidate label, dimension id and name, question, dependencies, failure when absent, status |
+| Fields per cell | id, slot, candidate label, **label origin**, dimension id and name, question, dependencies, failure when absent, status |
 | Status values | `QUESTION`, `PROVISIONAL`, `TESTED`, `FILLED`, `CONTRADICTED` |
 | Current content | 42 of 42 questions; **0 of 42 answers** |
 
 The row labels carry the candidate H-01 verb in a separate column. Nothing in the question text depends on
 that verb being right: the question is "what does *this operation* do to *this aspect*", and the operation is
 identified by its slot.
+
+### 2.1 The origin column
+
+Every row carries `label_origin`: *"H-01 agent-derived from the recorded six terms; NOT owner-named"*. It is
+the same string in all 42 rows, and the checker requires it.
+
+Why a column and not a footnote: a candidate label is the easiest thing in this package to misread later as a
+recovered name. The project has already made that error once (`anti-loop-protocol.md`). A field that travels
+with the data cannot be lost when the document is quoted.
+
+Two candidate sets exist, and they differ. The other one, proposed in conversation, is *interaction, boundary,
+exchange, organization, feedback, transformation*. It is recorded in `21` `R-01` and appears in no cell.
 
 ## 3. The eight questions the directive asks of every cell
 
