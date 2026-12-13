@@ -156,16 +156,21 @@ not a principality of this architecture, whatever else it may be.
 
 | # | Constraint | Basis |
 | --- | --- | --- |
-| K-1 | It must be a **region or profile of the field**, not a cell | 42 is not divisible by 12 (R-19) |
-| K-2 | It must have a stated relation to all three aspect-pairs | the field's columns are the seven aspects |
-| K-3 | It must have a stated relation to the process axis | every cell pairs an operation with an aspect |
-| K-4 | It must be able to carry consequences through the nine-step chain | `P-13`'s stated function |
-| K-5 | It must not be a synonym of one of the seven aspects | otherwise the sum 13 double-counts |
-| K-6 | It must not be a synonym of one of the four transformations | same reason on the operator side |
-| K-7 | Its label, if the owner keeps a label, must be marked as a label | two labels are already alternative phrases |
+| K-1′ | It must state a **function**: what it does that no other principality does | the project's rule that a name is not a definition |
+| K-2′ | It must state its relation to the two axes, or say explicitly that it has none | the axes are the only named structure |
+| K-3′ | It must not be a synonym of one of the four transformations | otherwise the count double-counts operators |
+| K-4′ | It must apply to one concrete case and one counter-case | a definition without a case cannot be tested |
+| K-5′ | It may share a name with an axis, provided it is marked as a count character | forced by the owner's own `P-07` label |
 
-K-5 and K-6 are the ones that stop the thirteen from collapsing into the two axes. They are also why the
-label `FOUNDATIONAL DIMENSIONS` cannot be taken literally as the name of a principality: it names the axis.
+**Two constraints were withdrawn in cycle 3.**
+
+| Withdrawn | Why |
+| --- | --- |
+| K-1, "a region or profile of the field, not a cell" | it rested on `42 / 12 = 3.5`, and divisibility is not a requirement for a structural relation. A structure need not divide another to relate to it (S-83) |
+| K-5, "must not be a synonym of an aspect" | the owner's own label `P-07` is `FOUNDATIONAL DIMENSIONS`, which is the name of the aspect axis. A constraint that forbids the owner's own data constrains the wrong object (S-82) |
+
+K-5′ replaces K-5. The label `FOUNDATIONAL DIMENSIONS` is evidence that the twelve are **count characters**, not
+that they are regions. `10` §3 tests that reading against five alternatives and keeps it as a candidate.
 
 ### 3.4 What this register does not do
 
@@ -231,13 +236,24 @@ arithmetic of its own number. C-4 matters for the Satan-as-control concept (`06-
 
 The polarity model is settled the moment the owner says which he means:
 
-| Option | What follows |
-| --- | --- |
-| (a) symbolic only | the model keeps the valences as his symbolism and derives nothing from them |
-| (b) structural completeness | C-1 to C-4 stand, and "negative" is renamed "unpaired" in teaching |
-| (c) moral | C-1 to C-4 are withdrawn; `P-13` must then be re-described as mixed, and the matrix needs a warning label on every cell |
+The working interpretation for cycle 3 is **structural first**, as the directive instructs:
 
-No option is assumed here.
+```text
+six  = acentric  = three pairs, no fixed point
+seven = centred    = three pairs + one fixed point
+```
+
+That is a `DERIVED` reading, conditional on the six pairing (`10` §4.3). It explains the owner's polarity without
+giving it moral content, and it stops one step short of any moral claim.
+
+| Option | What follows | Status |
+| --- | --- | --- |
+| (a) symbolic only | the valences stay the owner's symbolism and derive nothing | still open |
+| (b) structural | C-1 to C-4 stand, and "negative" means "acentric" in teaching | **the working interpretation**, not a ruling |
+| (c) moral | C-1 to C-4 are withdrawn, and the matrix needs a warning on every cell | not licensed by the record |
+
+The ruling is still the owner's. The package proceeds on (b), says so wherever it uses the polarity, and does
+not present (b) as his decision.
 
 ## 5. The count-collision register
 

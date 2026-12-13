@@ -187,11 +187,18 @@ The model gives that statement a mechanism. From §3 and §4:
 13          = 6 pairs + 1 medium  (DERIVED: 3 + 3 pairs, plus the one medium)
 ```
 
-`INFERRED`: the Thirteenth is the **medium** at the level of principalities — the same role Time plays among
-the aspects. This is corroborated by the owner's own statement that the Thirteenth "accounts for the
-integration, recognition, evaluation, verification and recursive correction of the consequences that arise
-throughout the system" (`thirteenth-principality.md`, `ORIGINATED`). A medium is exactly what can hold a
-record across the whole.
+`INFERRED`, and now **one of two candidates** (`10` §1.4).
+
+| Candidate | `P-13` is | Fit with the owner's verbs |
+| --- | --- | --- |
+| M-i | the **medium** that carries the record, as Time does among the aspects | partial: a medium holds but does not evaluate |
+| M-ii | an **integrator** that operates on the twelve and on their consequences | full: recognition, evaluation, verification and correction are operations |
+
+The owner's statement that the Thirteenth "accounts for the integration, recognition, evaluation, verification
+and recursive correction of the consequences that arise throughout the system" (`thirteenth-principality.md`,
+`ORIGINATED`) reads as an operator, not as a carrier. So M-ii fits the wording better. Neither is established.
+What both readings share is the structural fact: `P-13` is the only member of the thirteen that is not an
+element of either axis.
 
 The corroboration is not proof. If the owner's twelve principalities turn out to be twelve *substances*
 rather than twelve regions of one field, the medium reading is wrong, and thirteen remains a sum of two
@@ -212,9 +219,13 @@ Two models survive that fact:
 | **Partition** | each of the twelve owns a disjoint set of cells | needs sizes that do not exist; 42 does not divide by 12 |
 | **Profile** | each of the twelve is a pattern of activation over the whole field | needs no sizes; the same cell can be active in more than one region |
 
-`INFERRED`: the **profile** model is the better fit, because the architecture's own governing chain runs
-`STRUCTURE → INTERSECTION → TRANSFORMATION → INTEGRATION → RECURSIVE EVALUATION` across everything, and a
-chain that visits the whole field at each step is a profile, not a partition.
+`INFERRED`, and **downgraded in cycle 3**: profile is one of six candidate types, and it is not the leader.
+
+The reason it was chosen — that partition fails — is not a reason to choose profile. A relation does not need
+to divide evenly. `10` §3 tests six types and finds that the **ordinal reading** fits the owner's twelve labels
+best: nine labels are specific to their position, and five name a number or count that matches. Under that
+reading the principalities are count-characters, not field structures at all, and the divisibility question
+disappears.
 
 This is the model's second load-bearing inference. Its consequence: a cell's principality is not a property
 of the cell; it is a property of the stage at which the cell is active. `04-matrix-42.md` therefore does not
@@ -295,6 +306,8 @@ the owner supplies the missing names.
 | P-4 | The twelve are profiles over the field, not a partition | twelve definitions that assign disjoint cell sets |
 | P-5 | A cell is a question until both axes are named | an owner rule that a cell can be filled from one axis |
 | P-6 | The four transformations act in the written order, and the order is a cycle | a demonstrated case that runs Transcendence before Transformance |
+| P-7 | If the six pair, the 42 cells are 21 mirrored cell-pairs | a six-name list that does not pair, or a pair whose members act on different aspects |
+| P-8 | The twelve labels are the characters of the counts one to twelve | one owner definition that is not a count character |
 
 P-2 is the sharpest. It says the two axes are not independent: the six operations pair in the same way the
 six paired aspects do. If that holds, the architecture is one structure seen twice, which is what
@@ -325,7 +338,7 @@ The machine-readable form is `integration/relations.json`. This is the index.
 | R-17 | 0 is potential, ∞ is continuation, and the cycle returns to 0 | `OWNER-STATED` |
 | R-18 | The cycle is a spiral that carries a record | `INFERRED` |
 | R-19 | 42 is not divisible by 12, so no equal twelve-way partition exists | `MATHEMATICAL` |
-| R-20 | The twelve principalities are profiles, not cells | `INFERRED` |
+| R-20 | The twelve principalities are profiles, not cells | `INFERRED`, **downgraded**: one of six candidate types; the ordinal reading leads (`10` §3) |
 | R-21 | Transformance is potential becoming actual | `DERIVED` from the owner's statement and `FD-05`/`FD-06` |
 | R-22 | Transformation is reconfiguration within actuality | `DERIVED` from the owner's statement |
 | R-23 | Transcendence expands the describable space | `INFERRED` formal reading |

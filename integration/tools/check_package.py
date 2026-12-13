@@ -26,8 +26,25 @@ DOCS = [
     "03-transformations-mathematics.md", "04-matrix-42.md",
     "05-knowledge-architecture.md", "06-time-perspective-control.md",
     "07-verification-and-release.md", "08-completion.md",
+    "09-architectural-evidence-audit.md", "10-model-investigations.md",
+    "11-mathematics-and-boundaries.md", "12-perspective-and-consistency.md",
+    "14-unresolved-register.md", "15-completion-assessment.md",
 ]
-REQUIRED = DOCS + ["04-matrix-42.csv", "relations.json"]
+REQUIRED = DOCS + ["04-matrix-42.csv", "relations.json", "13-unified-architecture.html"]
+
+# The eight classes a line of the diagram may carry.
+GRAPH_CLASSES = {"OWNER", "MATH", "RECOVERED", "DERIVED", "INFERRED",
+                 "CANDIDATE", "UNRESOLVED", "CONTRADICTED"}
+# The seven classes of the cycle-3 directive, and how many statements each holds.
+AUDIT_CLASSES = {
+    "OWNER-DEFINED", "RECOVERED", "MATHEMATICALLY ESTABLISHED",
+    "INFERRED", "CANDIDATE", "UNRESOLVED", "CONTRADICTED",
+}
+EXPECTED_AUDIT = {
+    "OWNER-DEFINED": 23, "RECOVERED": 12, "MATHEMATICALLY ESTABLISHED": 13,
+    "INFERRED": 16, "CANDIDATE": 7, "UNRESOLVED": 10, "CONTRADICTED": 3,
+}
+notes = []
 
 CLASSES = {"ORIGINATED", "MATHEMATICAL", "RECOVERED", "DERIVED", "INFERRED",
            "CANDIDATE", "WORKING HYPOTHESIS", "OWNER-STATED"}
@@ -133,6 +150,158 @@ model = read_text(os.path.join(PKG, "01-unified-model.md"))
 for r in relations:
     ok("| " + r["id"] + " |" in model, "01-unified-model.md index is missing " + r["id"])
 
+# ---- 6. the evidence audit -----------------------------------------------------
+audit = read_text(os.path.join(PKG, "09-architectural-evidence-audit.md"))
+heading_map = {
+    "OWNER-DEFINED": "OWNER-DEFINED",
+    "RECOVERED": "RECOVERED",
+    "MATHEMATICALLY ESTABLISHED": "MATHEMATICALLY ESTABLISHED",
+    "INFERRED and DERIVED": "INFERRED",
+    "CANDIDATE": "CANDIDATE",
+    "UNRESOLVED": "UNRESOLVED",
+    "CONTRADICTED": "CONTRADICTED",
+}
+current = None
+statements = []
+for line in audit.splitlines():
+    if line.startswith("### 3."):
+        parts = line.split(" ", 2)
+        title = parts[2].strip() if len(parts) > 2 else ""
+        current = heading_map.get(title)
+        ok(current is not None, "09 has an unknown class heading: " + title)
+    m = re.match(r"\| (S-\d{2}) \|", line)
+    if m:
+        ok(current is not None, m.group(1) + " is outside a class section")
+        statements.append((m.group(1), current))
+        ok(len(line) > 40, m.group(1) + " row is too short to hold a statement")
+oks = [s[0] for s in statements]
+ok(len(oks) == 84, "09 holds {} statements, expected 84".format(len(oks)))
+ok(oks == ["S-{:02d}".format(i) for i in range(1, len(oks) + 1)],
+   "09 statement ids are not sequential from S-01")
+for c in AUDIT_CLASSES:
+    ok(c in heading_map.values(), "a directive class has no section in 09: " + c)
+census = {c: 0 for c in AUDIT_CLASSES}
+for _, c in statements:
+    if c in census:
+        census[c] += 1
+for c, n in EXPECTED_AUDIT.items():
+    ok(census[c] == n, "09 class {} holds {} statements, expected {}".format(c, census[c], n))
+notes.append("09 census: " + ", ".join("{} {}".format(c, census[c]) for c in sorted(census)))
+ok("EXPERIMENTALLY VERIFIED" in audit and "no EXPERIMENTALLY VERIFIED" in audit,
+   "09 does not state that the experimental class is empty")
+
+# ---- 7. the investigations ----------------------------------------------------
+inv = read_text(os.path.join(PKG, "10-model-investigations.md"))
+six = inv.split("### 2.2")[1].split("### 2.3")[0] if "### 2.2" in inv else ""
+ok(six != "", "10 has no seven-aspect question table")
+q_rows = [l for l in six.splitlines() if re.match(r"\| \d \|", l)]
+ok(len(q_rows) == 9, "10 answers {} of the nine aspect questions".format(len(q_rows)))
+princ = inv.split("### 3.2")[1].split("### 3.3")[0] if "### 3.2" in inv else ""
+m_rows = [l for l in princ.splitlines() if re.match(r"\| M\d ", l)]
+ok(len(m_rows) == 6, "10 scores {} principality models, expected 6".format(len(m_rows)))
+for model in ("M1", "M2", "M3", "M4", "M5", "M6"):
+    ok("| " + model + " " in princ, "10 is missing candidate model " + model)
+pol = inv.split("### 4.4")[1].split("### 4.5")[0] if "### 4.4" in inv else ""
+for domain in ("Mathematics", "Geometry", "Physical systems", "Biological systems",
+               "Information", "Perception", "Philosophy", "Symbolism", "Moral reasoning"):
+    ok("| " + domain + " |" in pol, "10 polarity table is missing domain: " + domain)
+ok("CONTRADICTED" in pol, "10 does not mark the moral derivation as contradicted")
+event = inv.split("### 7.2")[1].split("### 7.3")[0] if "### 7.2" in inv else ""
+e_rows = []
+for l in event.splitlines():
+    if not l.startswith("| "):
+        continue
+    first = l.strip().strip("|").split("|")[0].strip()
+    if first == "Case" or set(first) <= set("-: "):
+        continue
+    e_rows.append(l)
+ok(len(e_rows) == 7, "10 tests {} event cases, expected 7".format(len(e_rows)))
+
+# ---- 8. mathematics and transformation boundaries ------------------------------
+maths = read_text(os.path.join(PKG, "11-mathematics-and-boundaries.md"))
+for v in ["V{}".format(i) for i in range(1, 9)]:
+    ok("| " + v + " |" in maths, "11 does not re-verify " + v)
+ok("T(2n−1)" in maths and "= H(n)" in maths,
+   "11 does not state the general identity behind V1")
+ok("carries **no information**" in maths or "carries no design information" in maths,
+   "11 does not withdraw V1 as evidence")
+bounds = maths.split("### 4.3")[1].split("### 4.4")[0] if "### 4.3" in maths else ""
+b_rows = [l for l in bounds.splitlines() if re.match(r"\| \d+ \|", l)]
+ok(len(b_rows) == 10, "11 tests {} boundary cases, expected 10".format(len(b_rows)))
+ok("as descriptions, not as events" in maths,
+   "11 does not weaken exclusivity to descriptions")
+
+# ---- 9. perspective and consistency -------------------------------------------
+cons = read_text(os.path.join(PKG, "12-perspective-and-consistency.md"))
+for token in ("1440", "390", "matrix3d(1,0,0,0, 0,1,0,0, 0,0,-1,0, 0,0,0,1)", "1425", "375"):
+    ok(token in cons, "12 is missing a measurement: " + token)
+for defect in ("N5", "N4", "I-01"):
+    ok(defect in cons, "12 does not review defect " + defect)
+ok("OPEN" in cons, "12 does not state the status of the three defects")
+
+# ---- 10. the unresolved register ----------------------------------------------
+reg = read_text(os.path.join(PKG, "14-unresolved-register.md"))
+u_rows = [l for l in reg.splitlines() if re.match(r"\| U-\d{2} \|", l)]
+ok(len(u_rows) == 20, "14 holds {} questions, expected 20".format(len(u_rows)))
+uids = [re.match(r"\| (U-\d{2}) \|", l).group(1) for l in u_rows]
+ok(uids == ["U-{:02d}".format(i) for i in range(1, 21)],
+   "14 ids are not sequential from U-01")
+for l in u_rows:
+    cells = [c.strip() for c in l.strip().strip("|").split("|")]
+    ok(len(cells) == 6, "14 row " + cells[0] + " does not have six columns")
+    ok(all(c != "" for c in cells), "14 row " + cells[0] + " has an empty cell")
+
+# ---- 11. the visualization ----------------------------------------------------
+viz_path = os.path.join(PKG, "13-unified-architecture.html")
+ok(os.path.isfile(viz_path), "the visualization is missing")
+if os.path.isfile(viz_path):
+    viz = read_text(viz_path)
+    m = re.search(r'<script type="application/json" id="graph-data">(.*?)</script>', viz, re.S)
+    ok(m is not None, "13 has no graph-data block")
+    if m:
+        graph = json.loads(m.group(1))
+        classes = graph.get("classes", {})
+        nodes = graph.get("nodes", [])
+        edges = graph.get("edges", [])
+        absent = graph.get("absent", [])
+        ok(set(classes) == GRAPH_CLASSES, "13 class list drifted from the checker")
+        for k, c in classes.items():
+            for field in ("label", "color", "meaning"):
+                ok(bool(c.get(field)), "13 class " + k + " has an empty " + field)
+            ok("dash" in c, "13 class " + k + " has no dash field")
+        nids = [n.get("id") for n in nodes]
+        ok(len(nids) == len(set(nids)), "13 has duplicate node ids")
+        ok(len(nodes) >= 12, "13 has fewer than twelve structures")
+        for required in ("n6", "n7", "n13", "n42", "n4", "npol", "ncycle", "nevent", "nP13", "nv"):
+            ok(required in nids, "13 is missing structure " + required)
+        for n in nodes:
+            ok(n.get("cls") in classes, "13 node " + str(n.get("id")) + " has no valid class")
+            for field in ("label", "sub", "detail", "source"):
+                ok(bool(n.get(field)), "13 node " + str(n.get("id")) + " has an empty " + field)
+        triples = set()
+        for e in edges:
+            ok(e.get("from") in nids, "13 edge from an unknown node: " + str(e.get("from")))
+            ok(e.get("to") in nids, "13 edge to an unknown node: " + str(e.get("to")))
+            ok(e.get("cls") in classes, "13 edge has no valid class: " + str(e.get("label")))
+            for field in ("label", "note", "limits"):
+                ok(bool(e.get(field)), "13 edge " + str(e.get("label")) + " has an empty " + field)
+            t = (e.get("from"), e.get("to"), e.get("label"))
+            ok(t not in triples, "13 has a duplicate edge: " + str(t))
+            triples.add(t)
+        ok(len(edges) >= 14, "13 has fewer than fourteen lines")
+        for a in absent:
+            ok(bool(a.get("a")) and bool(a.get("b")) and bool(a.get("why")),
+               "13 has an unexplained absent relationship")
+        ok(len(absent) >= 5, "13 explains fewer than five absent relationships")
+        for k in classes:
+            ok(any(e.get("cls") == k for e in edges) or k == "RECOVERED",
+               "13 has a class with no line and no note: " + k)
+        notes.append("13: {} nodes, {} edges, {} absent; classes used: {}".format(
+            len(nodes), len(edges), len(absent),
+            ", ".join(sorted({e["cls"] for e in edges}))))
+    ok("Not drawn, and why" in viz, "13 has no absent-relationship panel")
+    ok("viewBox" in viz, "13 has no responsive viewBox")
+
 # ---- report -------------------------------------------------------------------
 if errors:
     for e in errors:
@@ -140,4 +309,6 @@ if errors:
     print("checks: {}  failed: {}".format(checks, len(errors)))
     sys.exit(1)
 print("checks: {}  failed: 0".format(checks))
+for n in notes:
+    print("  " + n)
 print("PASS package is internally consistent")

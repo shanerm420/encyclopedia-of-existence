@@ -113,12 +113,13 @@ field.
 The architecture describes **units of existence**. A unit is described by **seven aspects** (three polar
 pairs and one medium: Subjectivity/Objectivity, Inside/Outside, Potentiality/Actuality, and Time). A unit is
 acted on by **six operations**. The forty-two intersections are where an operation meets an aspect. The
-thirteen **principalities** are the twelve regions plus one integrator; thirteen is also the sum of the two
-axes, so the integrator is the medium in which the regions occur. The **four transformations** are the
+thirteen **principalities** are the union count of the two axes; the leading candidate is that they are the
+characters of the counts one to twelve, with `P-13` as the thirteenth and the integrator. The medium reading is
+a co-candidate, not established. The **four transformations** are the
 operator set: actualize, reconfigure, expand, reconcile. The **five structural levels** are not a stack; they
 are two generators (6, 7), two derived structures (sum = 13, product = 42) and one operator set (4). The
-**cycle** `0 → 1 … 13 → ∞ → 0` is a spiral, not a circle: it returns to 0 carrying a record, and the integrator
-owns the record.
+**cycle** `0 → 1 … 13 → ∞ → 0` is a spiral, not a circle: it returns to 0 carrying a record, and the Thirteenth
+keeps the record.
 
 That paragraph is `INFERRED` as a whole. Each of its clauses has its own class in `01-unified-model.md`, and
 each one can be attacked separately.
@@ -162,3 +163,43 @@ comes from the master directive for this cycle. Where the record does not hold i
 Agent-generated structure is marked `INFERRED` or `CANDIDATE` at the point of use, not only in a preface.
 
 The time record is in `08-completion.md` §6. It is taken from tool output, not estimated.
+
+## 9. The validation package, added in cycle 3
+
+Cycle 3 did not add structures. It audited the ones above, tested the new inferences, and narrowed several
+claims. The documents are additive; nothing in `01`–`08` was deleted.
+
+| # | Cycle-3 deliverable | Document |
+| --- | --- | --- |
+| 1 | Architectural evidence classification, 84 statements | `09-architectural-evidence-audit.md` |
+| 2 | Six-process and seven-aspect investigation | `10-model-investigations.md` §2 |
+| 3 | Thirteen-principality investigation, six candidate types | `10-model-investigations.md` §3 |
+| 4 | Five-level validation | `10-model-investigations.md` §5 |
+| 5 | Polarity analysis, nine domains | `10-model-investigations.md` §4 |
+| 6 | Event-coordinate validation, seven cases | `10-model-investigations.md` §7 |
+| 7 | 42-intersection relationship analysis | `10-model-investigations.md` §6 |
+| 8 | V1–V8 mathematical verification | `11-mathematics-and-boundaries.md` §1 |
+| 9 | Centred-square analysis | `11-mathematics-and-boundaries.md` §2 |
+| 10 | Four-transformation boundary analysis, ten cases | `11-mathematics-and-boundaries.md` §4 |
+| 11 | Perspective-module validation at 1440 and 390 | `12-perspective-and-consistency.md` §1–§2 |
+| 12 | Code and documentation consistency review | `12-perspective-and-consistency.md` §3 |
+| 13 | Unified architecture visualization | `13-unified-architecture.html` |
+| 14 | Explicit unresolved-concept register, 20 questions | `14-unresolved-register.md` |
+| 15 | Completion assessment and the one open conceptual question | `15-completion-assessment.md` |
+
+**What cycle 3 changed in the earlier documents.** Eight claims were narrowed, not deleted:
+
+| Document | Change |
+| --- | --- |
+| `01` §7.1 | `P-13` is one of two candidates: medium or integrator. The integrator fits the owner's verbs better |
+| `01` §7.2 | the profile model is downgraded from "better fit" to one of six candidates; the ordinal reading leads |
+| `01` §9 | two predictions added: 21 mirrored cell-pairs, and the ordinal reading of the labels |
+| `02` §3.3 | K-1 and K-5 withdrawn; K-1′–K-5′ replace them |
+| `02` §4.5 | the working direction is the structural reading; the ruling is still the owner's |
+| `03` §1.2 | the four transformations are exclusive as descriptions, not as events |
+| `03` §2 | V1 is a theorem for every n, so it carries no design information |
+| `07` §2.2, §3 | two wording errors corrected: the code comment was accurate, and the gate count was 708 |
+| `prototype/perspective.html` | the page claimed to show views it does not show; corrected |
+| `prototype/screen-tests.js` | one test name implied a value cap; renamed |
+
+None of these is a new structure. Each one removes a claim that the evidence did not support.

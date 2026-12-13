@@ -295,7 +295,7 @@ function fakeStorage() {
   const h = loadScreen("reconstruction.html").hooks;
   const words = (n) => Array.from({ length: n }, (_, i) => "w" + i).join(" ");
   ok(h.longestRun(words(24), words(24)) === 24, "run: a 24-word run reports 24, below the cap");
-  ok(h.longestRun(words(25), words(25)) === 25, "run: a 25-word run reports 25, at the cap");
+  ok(h.longestRun(words(25), words(25)) === 25, "run: a 25-word run reports 25, at the early-stop threshold");
   ok(h.longestRun(words(26), words(26)) === 26, "run: a 26-word run reports 26, then stops the search");
   ok(h.longestRun(words(5), words(5)) === 5, "run: five shared words report five");
   ok(h.longestRun(words(6), words(6)) === 6, "run: six shared words report six, the threshold");

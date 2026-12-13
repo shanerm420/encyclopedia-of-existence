@@ -39,9 +39,11 @@ table's last column is the test that would show it is wrong.
 | Transcendence | **expansion**: `S → S'` | the space of description: new capabilities, properties, relations or perspectives | the unit, as the bearer | is the after **not** expressible as a rearrangement of the before? |
 | Transalignment | **coordination**: `(R₁, R₂) → consistent` | the relation between records or parts | each record's content | do the two agree after the operation, with neither erased? |
 
-The four types are mutually exclusive by their tests, and that is the main contribution of this table. A
-claimed Transcendence that passes the Transformation test is a Transformation. A claimed Transformance
-without a prior capacity is a description, not an event.
+The four types are mutually exclusive **as descriptions, not as events** (corrected in `11` §4.4). A compound
+event can satisfy more than one test: a caterpillar becoming a butterfly is a reconfiguration of an existing
+plan and also the appearance of new capabilities. The classification names the primary change and may name a
+secondary one. A claimed Transcendence that passes only the Transformation test is a Transformation. A claimed
+Transformance without a prior capacity is a description, not an event.
 
 ### 1.3 The sequence
 
@@ -97,7 +99,7 @@ produced a new capability. That is a rule the Story and the Game can enforce (`0
 
 | # | Statement | Check | Class | Note |
 | --- | --- | --- | --- | --- |
-| V1 | `91 = T(13) = H(7)` | T(13) = 13·14/2 = 91; H(7) = 7·13 = 91 | `MATHEMATICAL` | follows from `13 = 2·7 − 1`; the strongest result in the set |
+| V1 | `91 = T(13) = H(7)` | T(13) = 13·14/2 = 91; H(7) = 7·13 = 91 | `MATHEMATICAL` | holds for every n as `T(2n−1) = H(n)`, so it is **forced** and carries no design information. See `11` §1.2 |
 | V2 | `365 = 4·T(13) + 1 = 13² + 14²` | 4·91 + 1 = 365; 169 + 196 = 365 | `MATHEMATICAL` | 365 is the 14th centred square |
 | V3 | `42 = 6·7 = 2·T(6)` | 42; T(6) = 21 | `MATHEMATICAL` | 42 is pronic; it is **not** triangular |
 | V4 | `91 = 42 + 7² = 7(6 + 7)` | 42 + 49 = 91 | `MATHEMATICAL` | see §3 for a counting reading |
@@ -188,6 +190,10 @@ shows both identities at once:
 
 This is the standard centred-square construction. It is not invented: `n² + (n−1)²` counts exactly this
 figure, and `CS(14) = 365` (`tools/check_numbers.py` verifies both).
+
+**The ring count is forced.** A centred square with 14 layers has exactly 13 rings, and its four quadrants are
+forced by the ring decomposition. So neither the 13 nor the 4 in this figure is a finding, and neither can be
+used as evidence for the principalities or the transformations (`11` §2.3).
 
 ### 5.2 The same 91 is a hexagon
 

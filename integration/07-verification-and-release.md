@@ -52,9 +52,9 @@ The caller compares the result against 6, so the decision is unchanged: every va
 "no run of 6 or more words" check. The cap bounds the number of starting positions explored, which is where
 the cost was, not the length of one scan.
 
-This is a wording defect in the previous report and in the code comment, not a defect in the behaviour. The
-tests now state the measured contract, and the code comment in `reconstruction.html` should be read with this
-section. No code change was made for it, because the behaviour is correct and the decision is unaffected.
+This is a wording defect in the previous report, **not in the code comment**: the comment says the search
+stops there, which is accurate (`12` §3.1). One test name ("at the cap") did imply a value cap and has been
+renamed. The tests now state the measured contract. No code change was made for it, because the behaviour is correct and the decision is unaffected.
 
 Four assertions failed on the first run. Three were wrong expectations in the new tests (the cap value, the
 600-word value, and a 40,000-character text that was only 24,449 characters). One was a test-harness
@@ -104,7 +104,8 @@ access in `try/catch`. That was verified by execution, not by reading.
 | Every file name cited in the package exists | all resolve |
 | The relation index in `01` matches `relations.json` | 34 of 34 |
 | Arithmetic claims recomputed | 71 checks, 0 failed |
-| **Total** | **707 checks, 0 failed** |
+| Cycle-3 additions: the 84-statement audit, the six model candidates, the nine polarity domains, the seven event cases, the ten boundary cases, the twenty unresolved questions, and the diagram graph (nodes, edges, classes, explained absences) | all pass |
+| **Total** | **1305 checks, 0 failed** |
 
 Two gates caught real errors during construction.
 
