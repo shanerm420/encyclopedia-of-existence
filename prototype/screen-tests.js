@@ -283,6 +283,89 @@ function fakeStorage() {
 }
 
 // ---- Report --------------------------------------------------------------------------
+// ---- N10 boundaries: what the cap actually bounds ---------------------------------------
+// Measured behaviour, from the code and now pinned by these tests: the inner scan runs to
+// the end of the match, and the search returns as soon as a run of MAX_RUN (25) or more is
+// found. So the cap bounds the NUMBER OF STARTING POSITIONS EXPLORED, not the length of the
+// reported run. A 26-word run reports 26, and a 600-word run reports 600, because the return
+// happens after the scan crosses 25. The caller compares the result against 6, so the
+// decision is unchanged; only the reported value can be larger than the cap.
+// The cycle-1 report said "25-word cutoff". That is true of the search, not of the value.
+{
+  const h = loadScreen("reconstruction.html").hooks;
+  const words = (n) => Array.from({ length: n }, (_, i) => "w" + i).join(" ");
+  ok(h.longestRun(words(24), words(24)) === 24, "run: a 24-word run reports 24, below the cap");
+  ok(h.longestRun(words(25), words(25)) === 25, "run: a 25-word run reports 25, at the cap");
+  ok(h.longestRun(words(26), words(26)) === 26, "run: a 26-word run reports 26, then stops the search");
+  ok(h.longestRun(words(5), words(5)) === 5, "run: five shared words report five");
+  ok(h.longestRun(words(6), words(6)) === 6, "run: six shared words report six, the threshold");
+  ok(h.longestRun("", "") === 0, "run: two empty texts share no run");
+  ok(h.longestRun("", "alpha beta") === 0, "run: an empty text against a non-empty one is zero");
+  ok(h.longestRun("!!! ???", "---") === 0, "run: punctuation-only text has no words");
+  ok(h.longestRun("time, place; now!", "time place now") === 3,
+    "run: punctuation is a separator, not a word");
+  ok(h.longestRun("800 300", "800.0 and 300") === 1, "run: digits are words and are compared exactly");
+  ok(h.longestRun("ALPHA BETA", "alpha beta") === 2, "run: comparison is case-insensitive");
+  ok(h.longestRun("a\nb\tc", "a b c") === 3, "run: newlines and tabs separate words");
+  const rep = ("w ").repeat(600).trim();
+  ok(h.longestRun(rep, rep) === 600, "run: a 600-word repetition reports 600 and stops after one start");
+}
+
+// ---- N10 at scale: 40,000 characters, with a planted 12-word run -----------------------
+{
+  const h = loadScreen("reconstruction.html").hooks;
+  const filler = (n, p) => Array.from({ length: n }, (_, i) => p + (i % 997)).join(" ");
+  const a = filler(8000, "a") + " " + Array.from({ length: 12 }, (_, i) => "planted" + i).join(" ") +
+    " " + filler(8000, "b");
+  const b = filler(8000, "c") + " " + Array.from({ length: 12 }, (_, i) => "planted" + i).join(" ") +
+    " " + filler(8000, "d");
+  ok(a.length >= 40000 && b.length >= 40000,
+    "run40k: both texts are at least 40,000 characters — " + a.length + " and " + b.length);
+  const t0 = Date.now();
+  const got = h.longestRun(a, b);
+  const ms = Date.now() - t0;
+  ok(got === 12, "run40k: the planted 12-word run is found at 40,000 characters, got " + got);
+  ok(ms < 1500, "run40k: 40,000-character pair under 1500 ms — took " + ms + " ms");
+  const same = h.longestRun(a, a);
+  ok(same === a.split(/\s+/).length, "run40k: an identical pair reports the full run length");
+  console.log("measured: longestRun on two 40,000-character texts = " + ms + " ms");
+}
+
+// ---- N9: storage failure must not break the session -----------------------------------
+function throwingStorage() {
+  return {
+    getItem: () => { throw new Error("storage blocked"); },
+    setItem: () => { throw new Error("storage blocked"); },
+    removeItem: () => { throw new Error("storage blocked"); }
+  };
+}
+{
+  const store = throwingStorage();
+  const r = engineRun(null, { pred: "0.75", assume: "one-reservoir" }, store);
+  has(r.record, "Route: RECONSTRUCT", "storage failure: the session completes without a draft");
+  r.els.copy.onclick();
+  has(r.els.draftNote.textContent, "cleared", "storage failure: copy still reports the clear");
+}
+{
+  const r = loadScreen("reconstruction.html", null);
+  ok(r.els.draftNote === undefined, "storage absent: no draft note is created, so nothing is shown");
+}
+
+// ---- N9: a damaged or stale draft is ignored ------------------------------------------
+{
+  const store = fakeStorage();
+  store.setItem("freebuff-draft:reconstruction-3", "{not json");
+  const r = loadScreen("reconstruction.html", store);
+  ok(r.els.why0.value === "", "draft: invalid JSON is ignored");
+  ok(r.els.draftNote === undefined, "draft: invalid JSON creates no restore note");
+}
+{
+  const store = fakeStorage();
+  store.setItem("freebuff-draft:reconstruction-3", JSON.stringify({ v: "reconstruction-2", state: { why0: "old" } }));
+  const r = loadScreen("reconstruction.html", store);
+  ok(r.els.why0.value === "", "draft: a draft from another screen version is not restored");
+}
+
 const total = passed + failures.length;
 if (failures.length) {
   console.log("FAIL " + failures.length + " of " + total);
