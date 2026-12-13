@@ -31,9 +31,10 @@ DOCS = [
     "14-unresolved-register.md", "15-completion-assessment.md",
     "16-recovery-and-ordinal.md", "17-field-coordinates-transform.md",
     "18-closure-and-verification.md", "19-owner-recovery-package.md",
-    "20-completion.md", "21-owner-recovery-log.md",
+    "20-completion.md", "21-owner-recovery-log.md", "22-field-report.md",
 ]
-REQUIRED = DOCS + ["04-matrix-42.csv", "relations.json", "13-unified-architecture.html"]
+REQUIRED = DOCS + ["04-matrix-42.csv", "05-field-observations.csv", "relations.json",
+                    "13-unified-architecture.html"]
 
 # The eight classes a line of the diagram may carry.
 GRAPH_CLASSES = {"OWNER", "MATH", "RECOVERED", "DERIVED", "INFERRED",
@@ -395,6 +396,46 @@ ok("DEFERRED" in d21, "21 must defer the Time question rather than answer it")
 ok("both are the assistant's" in d19, "19 must offer the six names as the assistant's")
 ok("A cell is a location, not a law." in d19, "19 must carry the owner's cell rule")
 notes.append("21: six candidate names (agent), cell rule (owner), Time deferred")
+
+# ---- 19. the observation register ---------------------------------------------
+d22 = read_text(os.path.join(PKG, "22-field-report.md"))
+ORIGIN = "H-01 agent-derived from the recorded six terms; NOT owner-named"
+obs_path = os.path.join(PKG, "05-field-observations.csv")
+ok(os.path.isfile(obs_path), "observation register missing")
+orows = []
+if os.path.isfile(obs_path):
+    with open(obs_path, newline="", encoding="utf-8") as f:
+        orows = list(csv.DictReader(f))
+ok(len(orows) == 42, "observation register must have 42 rows, has " + str(len(orows)))
+with open(csv_path, newline="", encoding="utf-8") as f:
+    mrows = list(csv.DictReader(f))
+ok([r.get("cell_id") for r in orows] == [r.get("cell_id") for r in mrows],
+   "observation register must follow the matrix order")
+counts = {}
+for r in orows:
+    stage = r.get("stage", "")
+    counts[stage] = counts.get(stage, 0) + 1
+    ok(stage in {"QUESTION", "OBSERVATION", "TESTED"},
+       r.get("cell_id", "?") + " has an invalid stage: " + stage)
+    if stage == "QUESTION":
+        ok(not any(r.get(k) for k in ("observation", "source", "method", "can_say", "cannot_say")),
+           r.get("cell_id", "?") + " is a QUESTION but carries an observation")
+    else:
+        for k in ("observation", "source", "method", "can_say", "cannot_say"):
+            ok(bool(r.get(k)), r.get("cell_id", "?") + " lacks " + k)
+        for ref in re.findall(r"[A-Za-z0-9_./-]+\.(?:md|csv|json|py|html|js)", r.get("source", "")):
+            ok(os.path.basename(ref) in basenames,
+               r.get("cell_id", "?") + " cites a source that does not exist: " + ref)
+    ok(r.get("label_origin") == ORIGIN, r.get("cell_id", "?") + " lost its label provenance")
+ok(counts.get("TESTED") == 1, "exactly one location may be TESTED, got " + repr(counts.get("TESTED")))
+ok(counts.get("OBSERVATION") == 2, "two locations may be OBSERVATION, got " + repr(counts.get("OBSERVATION")))
+ok(counts.get("QUESTION") == 39, "thirty-nine locations must stay QUESTION, got " + repr(counts.get("QUESTION")))
+ok("| `TESTED` | 1 |" in d22, "22 must report one tested location")
+ok("| `QUESTION` | 39 |" in d22, "22 must report 39 questions")
+ok("**Correction, cycle 5.**" in read_text(os.path.join(PKG, "04-matrix-42.md")),
+   "04 must withdraw its unsourced instances")
+notes.append("05: 42 locations, {} tested, {} observed, {} questions".format(
+    counts.get("TESTED"), counts.get("OBSERVATION"), counts.get("QUESTION")))
 
 # ---- report -------------------------------------------------------------------
 if errors:

@@ -91,6 +91,11 @@ The third row is an architectural reason for a software behaviour, not a comment
 score the model because completion at `FD-01` cannot be decided by the screen. That is the kind of
 consequence the matrix is supposed to produce.
 
+**Correction, cycle 5.** The second and third rows above were checked against the tree and no file supports
+them. They were written from memory of an earlier design. They are withdrawn as observations, and both
+locations are `QUESTION` in `05-field-observations.csv`. Only the first row is supported, by
+`prototype/score-core.js`. See `22` §4.
+
 ## 5. Promotion rule
 
 A cell moves from `QUESTION` to `FILLED` only through this ladder. Each step names the artefact that must
@@ -105,6 +110,17 @@ exist. No step can be skipped.
 
 `FILLED` does not mean "true". It means "this is the architecture's stated relation, and it survived its
 test". That distinction is the same one the defect register uses.
+
+### 5.1 What each step requires as evidence
+
+| Step | Evidence required | What it may claim |
+| --- | --- | --- |
+| `QUESTION` | the location and its question | that something is worth investigating |
+| `OBSERVATION` | an occurrence that happened, a source that can be opened, a method another person can repeat | that this happened here, once, under these conditions |
+| `TESTED` | a defined examination, its result, and a stated limitation | that this was examined, with this outcome, up to this limit |
+
+Two rules follow. A test of the software is not a test of the location. A result is not a law. The register
+built from these rules is `05-field-observations.csv`, and its analysis is `22`.
 
 ## 6. Regeneration under new names
 
