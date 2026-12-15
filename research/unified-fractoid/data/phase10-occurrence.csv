@@ -1,0 +1,7 @@
+"id","species","definition","parent","example","class"
+"O1","Occurrent","An entity that unfolds in time and has temporal parts","entity","A life, a process, a meeting","ESTABLISHED"
+"O2","Process","An occurrent that is not a boundary or a region, and unfolds through its temporal parts","occurrent","A rewrite, a vibration, a growth","ESTABLISHED"
+"O3","Event","An occurrent that is a change or a happening, often with a boundary","occurrent","A collision, an emission, a birth","ESTABLISHED"
+"O4","Operation","A process type that acts on an input and yields an output","process","A measurement, a computation, a transformation","PROPOSAL"
+"O5","Temporal region","An occurrent that is a part of time","occurrent","An interval, an instant","ESTABLISHED"
+"O6","Transition","An event that changes one configuration into another","event","A push, an excitation, a rewrite step","PROPOSAL"

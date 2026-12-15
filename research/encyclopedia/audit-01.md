@@ -35,14 +35,14 @@
 
 | Figure | Stated | Recomputed | Result |
 | --- | --- | --- | --- |
-| Carnot, 600 K / 300 K | 50% | `0.5000` | **Match** |
+| Carnot, illustrative 800 K / 300 K | 62.5% | `0.6250` | **Match** — revision 3 of the audit replaces the 600 K row, which validated a comparison no longer used |
 | Carnot, 900 K / 300 K | 66.7% | `0.6667` | **Match** |
 | 2,000 kcal in joules | 8.4 MJ | `8,368,000 J` | **Match** |
 | 1 kWh in joules | 3.6 MJ | `3.6 × 10⁶` | **Match** |
 | 100–150 mol ATP as mass | 50–76 kg | `50.7`, `76.1` kg | **Match** |
 | 438 L O₂ at 0.136 kg/L | 60 kg | `59.6 kg` | **Match** |
 | 18.25 kg per 134.4 L O₂ | 0.136 | `0.1358` | **Match, internally consistent** |
-| Ceiling ÷ achieved | "a factor of two" | C3 `1.92×`, C4 `1.62×` | **Right for C3, too strong for C4** |
+| Ceiling ÷ achieved | the superseded two-fold phrasing, retained here as the defect under audit | C3 `1.92×`, C4 `1.62×` | **Right for C3, too strong for C4.** Revision 3: the ratio is `C-ENERGY-005`; the phrase is recorded, not used |
 | 42 = pronic(6) | index 6 | `6 × 7 = 42` | **Match** |
 
 ### 2.1 The ATP gas-volume question — left open, as directed
@@ -70,7 +70,7 @@ The derivation converts 6 mol O₂ to **134.4 L**. That is the molar volume at 0
 | C4 | Grid losses not stated in a source row | `miniature-01` §3.5 (absent) | `S01` | Add: "**US transmission and distribution losses averaged about 5%, 2018–2022 (EIA).** A local figure can differ" | `D01` |
 | C5 | "about 33 to 40%" | `miniature-01` §3.3 | `S02`, `S03` | "**About 37% in the US in 2019** (38 quads in, 14 out). **Efficiency = 3,412 Btu ÷ heat rate**" | `D01` §3.3 |
 | C6 | Game 01: one efficiency readout, one implied ceiling | Spec 01 | Audit §4 | **Full redesign below** | Spec 01 |
-| C7 | "a factor of two" | `audit-01` §0 and the C2 row | Recalculation | "**1.92 for C3, 1.62 for C4**" | This file |
+| C7 | the superseded two-fold phrasing | `audit-01` §0 and the C2 row | Recalculation | "**1.92 for C3, 1.62 for C4**" | This file |
 | C8 | "the 10-character defects" | `audit-01` §5 (rev 1) | Count | "**Four unintended characters: one zero-width space, two Chinese characters, one soft hyphen**" | This file |
 
 **Applied?** C7 and C8 are applied in this revision, because they are in this file. **C1 to C6 are NOT applied**; they change `miniature-01`, a 19,568-byte file whose transport replaces it whole.
@@ -114,7 +114,7 @@ The derivation converts 6 mol O₂ to **134.4 L**. That is the molar volume at 0
 | File | Character | Where | Count |
 | --- | --- | --- | --- |
 | `miniature-01.md` | Zero-width space `U+200B` | Heading 3.6, between `c` and `o` of "Misconceptions" | 1 |
-| `miniature-02.md` | Chinese characters `复杂` | `D03` misconceptions, row 4, in place of "complex" | 2 |
+| `miniature-02.md` | Chinese characters `U+590D` and `U+6742` | `D03` misconceptions, row 4, in place of "complex" | 2 |
 | `miniature-02.md` | Soft hyphen `U+00AD` | Game 03 rules, inside "Population" | 1 |
 
 **Total: four.**

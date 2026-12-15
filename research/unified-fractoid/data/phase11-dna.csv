@@ -1,0 +1,6 @@
+"id","layer","what_it_is","category","evidence","does_not_establish","disputed","class"
+"D1","Physical sequence and molecular structure","The order of bases and the double helix","particular","Watson and Crick 1953; Crick 1970","No content and no aboutness","no","ESTABLISHED"
+"D2","Covariation and information-bearing","The sequence covaries with the amino acid sequence","relation","Crick 1958; Shannon 1948","No convention and no interpreter","no","ESTABLISHED"
+"D3","Genetic coding conventions","The mapping from codons to amino acids, with the tRNA adaptors","convention","Nirenberg and Matthaei 1961; the adapter hypothesis","No physical force; the code is fixed in evolution","yes","ESTABLISHED"
+"D4","Cellular interpretation and translation","The ribosome reads the mRNA and builds the protein","operation","Ribosome structure; the translation mechanism","No representation without the code","no","ESTABLISHED"
+"D5","Functional consequences","The protein acts in the cell, and selection acts on the effect","function","Molecular biology; natural selection","No representation from function alone","no","ESTABLISHED"

@@ -1,0 +1,8 @@
+"id","role","phase7","audit","phase7_kinds","audit_kinds","needed","note","class"
+"V1","Verification object: the thing checked","absent","present","K1","K1","yes","A product, a claim, a process or a system","ESTABLISHED"
+"V2","Claim or specification statement","absent","present","K6","K1 K5","yes","A sentence is an entity; its content is a constraint on the cases it admits","ESTABLISHED"
+"V3","Evidence","absent","present","K6","K1 K3","yes","Evidence is an entity related to the object by a procedure","ESTABLISHED"
+"V4","Verification procedure","present","present","K4","K4","yes","The procedure is the operation that compares evidence with the criterion","ESTABLISHED"
+"V5","Criterion or specified requirement","candidate K8","present","K8","K5 K1","yes","A stipulated constraint; no deontic kind is needed to state it","ESTABLISHED"
+"V6","Judgment: pass, fail, partial, not applicable, unknown","absent","present","K6","K3 K5","yes","The judgment is a relation between evidence and criterion, recorded","ESTABLISHED"
+"V7","Authority: why the criterion binds","absent","present","K8","K3 K5","conditional","Needed for institutional verification, not for a stipulated test specification","ESTABLISHED"

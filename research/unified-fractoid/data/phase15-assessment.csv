@@ -1,0 +1,7 @@
+"id","system","phase14","simulated","best_supported","basis","stability"
+"A1","hydrogen atom","tie","tie","tie","no function gain on any reading","stable"
+"A2","water molecule","win, minimal","tie","tie","a calculation reproduces the angle. It is not a mechanism","unstable: four verdicts in four phases"
+"A3","glycolysis","tie","tie","tie","the yield is retrospective","stable"
+"A4","RSA","tie","tie","tie","correctness is an identity, not a gain","stable"
+"A5","hare and lynx","win, minimal","win","cross-level, minimal","the interaction lets the cycle be rebuilt","winner stable, strength unstable"
+"A6","the Sun","indeterminate","indeterminate","indeterminate","the bridge cannot be checked","stable"

@@ -20,6 +20,7 @@ BASE_REGISTER = """# Register
 
 | Field | Value |
 | --- | --- |
+| Schema | 1 |
 | Kind | Fixture register |
 
 ## Claims
@@ -34,14 +35,20 @@ def claim(cid, status, qualifier=""):
             f"`{status}`{qualifier} | — |\n")
 
 
-def build(register_body="", extra_files=None, drop_register=False):
+def build(register_body="", extra_files=None, drop_register=False,
+          schema=True, schema_version=None):
     root = tempfile.mkdtemp(prefix="encyc-")
     corpus = os.path.join(root, "research", "encyclopedia")
     os.makedirs(corpus)
     if not drop_register:
+        head = BASE_REGISTER
+        if not schema:
+            head = head.replace("| Schema | 1 |\n", "")
+        elif schema_version is not None:
+            head = head.replace("| Schema | 1 |", f"| Schema | {schema_version} |")
         with open(os.path.join(corpus, "claim-register.md"), "w",
                   encoding="utf-8") as fh:
-            fh.write(BASE_REGISTER + register_body)
+            fh.write(head + register_body)
     for name, body in (extra_files or {}).items():
         with open(os.path.join(corpus, name), "w", encoding="utf-8") as fh:
             fh.write(body)
@@ -120,6 +127,79 @@ case("same forbidden value inside a revision note is allowed",
      register_body=claim("C-ENERGY-005", "ANALYTIC"),
      extra_files={"chapter.md":
                   "Revision 2 withdrew \"a factor of two\" as superseded.\n"})
+
+case("register declares a newer schema",
+     "fail",
+     schema_version="2",
+     register_body=claim("C-TEST-001", "VERIFIED"),
+     extra_files={"chapter.md": "Clean text.\n"})
+
+case("register declares no schema version",
+     "fail",
+     schema=False,
+     register_body=claim("C-TEST-001", "VERIFIED"),
+     extra_files={"chapter.md": "Clean text.\n"})
+
+REC = "```text\nCORRECTION_RECORD\nID: ATP-RETRACTION-001\nSTATUS: WITHDRAWN\n"
+END = "END_CORRECTION_RECORD\n```\n\nPlain text.\n"
+
+case("valid correction record holds a withdrawn value",
+     "pass",
+     register_body=claim("C-ENERGY-001", "VERIFIED"),
+     extra_files={"chapter.md": REC
+                  + "OLD_VALUE: a factor of two\nREASON: superseded\n"
+                  + "CORRECTED_CLAIMS: C-ENERGY-001\n" + END})
+
+case("incomplete correction record is rejected",
+     "fail",
+     register_body=claim("C-ENERGY-001", "VERIFIED"),
+     extra_files={"chapter.md": REC
+                  + "OLD_VALUE: a factor of two\n"
+                  + "CORRECTED_CLAIMS: C-ENERGY-001\n" + END})
+
+case("correction record names an unknown claim",
+     "fail",
+     register_body=claim("C-ENERGY-001", "VERIFIED"),
+     extra_files={"chapter.md": REC
+                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
+                  + "CORRECTED_CLAIMS: C-TEST-999\n" + END})
+
+case("correction record points at a withdrawn claim",
+     "fail",
+     register_body=claim("C-ENERGY-001", "VERIFIED")
+     + claim("C-DATA-002", "WITHDRAWN"),
+     extra_files={"chapter.md": REC
+                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
+                  + "CORRECTED_CLAIMS: C-DATA-002\n" + END})
+
+case("correction record repeats a corrected claim",
+     "fail",
+     register_body=claim("C-ENERGY-001", "VERIFIED"),
+     extra_files={"chapter.md": REC
+                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
+                  + "CORRECTED_CLAIMS: C-ENERGY-001, C-ENERGY-001\n" + END})
+
+case("correction record has an invalid status",
+     "fail",
+     register_body=claim("C-ENERGY-001", "VERIFIED"),
+     extra_files={"chapter.md": "```text\nCORRECTION_RECORD\nID: X-1\nSTATUS: ACTIVE\n"
+                  + "OLD_VALUE: 36 ATP\nREASON: none\n"
+                  + "CORRECTED_CLAIMS: C-ENERGY-001\n" + END})
+
+case("correction record has no terminator",
+     "fail",
+     register_body=claim("C-ENERGY-001", "VERIFIED"),
+     extra_files={"chapter.md": REC
+                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
+                  + "CORRECTED_CLAIMS: C-ENERGY-001\n```\n\nPlain text.\n"})
+
+case("withdrawn value outside any valid record",
+     "fail",
+     register_body=claim("C-ENERGY-001", "VERIFIED"),
+     extra_files={"chapter.md": REC
+                  + "OLD_VALUE: 36 ATP\nREASON: superseded\n"
+                  + "CORRECTED_CLAIMS: C-TEST-999\n" + END
+                  + "\nThe two differ by a factor of two.\n"})
 
 case("broken table column count",
      "fail",

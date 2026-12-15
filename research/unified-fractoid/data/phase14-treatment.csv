@@ -1,0 +1,7 @@
+"system","base","gain_total","level_delta","unsupported_delta","T1_report","T2_penalty","T3_constraint","T4_weighted"
+"hydrogen atom","constituent","0","1","0","tie","tie","tie","loss"
+"water molecule","system","1","1","0","win","tie","win","tie"
+"glycolysis","constituent","0","1","0","tie","tie","tie","loss"
+"RSA","constituent","0","1","0","tie","tie","tie","loss"
+"hare and lynx","constituent","1","1","0","win","tie","win","tie"
+"the Sun","system","?","1","0","indeterminate","indeterminate","indeterminate","indeterminate"

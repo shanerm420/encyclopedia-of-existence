@@ -1,0 +1,24 @@
+{
+  "schema": "freebuff-principality-register/2",
+  "measured_at_utc": "2026-12-12T20:40:00Z",
+  "source_of_labels": "owner assignment, 12 December 2026 (labels only; no definitions supplied)",
+  "source_of_record": "src/framework/registry.md; src/framework/architecture-working-map.md; src/framework/thirteenth-principality.md",
+  "rule": "A label is not a definition. P-01 to P-12 are UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED. The owner stated that prior discussions do not currently give verified original definitions. That is not proof that no idea exists.",
+  "counts": {"named": 13, "defined": 0, "proposed": 1, "validated": 0},
+  "correction_2026_12_12": "An earlier version called P-01 to P-12 UNDEFINED and treated the labels as repository names. The repository records no names for them. The labels are owner-supplied working labels and are marked as such.",
+  "principalities": [
+    {"id": 1, "label": "UNITY", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none"},
+    {"id": 2, "label": "DUALITY", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none"},
+    {"id": 3, "label": "TRIAD", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none"},
+    {"id": 4, "label": "STRUCTURE", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none"},
+    {"id": 5, "label": "HUMAN SCALE / UNRESOLVED ROLE", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none"},
+    {"id": 6, "label": "RELATIONSHIP / PERFECT NUMBER", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "6 is perfect (1+2+3); that is arithmetic, not a definition of the principality"},
+    {"id": 7, "label": "FOUNDATIONAL DIMENSIONS", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none; the seven dimension names are not in the repository"},
+    {"id": 8, "label": "RECURRENCE / BALANCE", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none"},
+    {"id": 9, "label": "THREEFOLD COMPLETION", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "9 = 3x3 is arithmetic, not a definition"},
+    {"id": 10, "label": "DECAD / DECIMAL COMPLETION", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "none"},
+    {"id": 11, "label": "BEYOND TEN", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "the English compound pattern is linguistic, not a systems function"},
+    {"id": 12, "label": "ORDERED MULTIPLICITY", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "UNKNOWN - PROJECT HISTORY NOT YET SUPPLIED", "definition": null, "status": "UNDEFINED", "evidence": "12 is highly composite (MathWorld checked); divisibility is not a definition"},
+    {"id": 13, "label": "UNIVERSAL RECONNECTION", "label_status": "OWNER_LABEL_NOT_IN_REPOSITORY", "repository_status": "PROVISIONAL - UNDER DEVELOPMENT", "definition": "Accounts for the integration, recognition, evaluation, verification and recursive correction of the consequences that arise throughout the system; includes intended, specified, understood, executed, actual, indirect, emergent, discovered and corrected states.", "status": "PROPOSED", "evidence": "src/framework/thirteenth-principality.md revision 2; a working interpretation, not approved; not the last of thirteen equals"}
+  ]
+}

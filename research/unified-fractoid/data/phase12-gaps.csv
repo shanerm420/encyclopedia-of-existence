@@ -1,0 +1,8 @@
+"id","gap","exposed_by","what_fails","fix_type","smallest_fix","class"
+"G1","Quantitative law","glycolysis; the Sun","The record names an operation but has no field for its functional form, so a rate equation cannot be stored","new field","Add a law field to the operation slot: the equation, its variables and its units","INFERENCE"
+"G2","Probability measure","hare and lynx","Possible states are listed but carry no measure, so a stochastic model cannot be stated","new field","Add a measure field to the possible-state entry: a distribution or a weight","INFERENCE"
+"G3","Lineage and history","glycolysis; hare and lynx","Function by selection has no history field, so a selected effect cannot be dated or traced","new field","Add a lineage sub-field to provenance: the selective history and its evidence","INFERENCE"
+"G4","Background and environment","hydrogen atom; the Sun","The record has no field for the vacuum, the bath or the reservoir that the system depends on","new field","Add an environment field to the record header: what the system is open to","INFERENCE"
+"G5","Model-relative base","water molecule; the Sun","The base is chosen by the model, not by nature, and the record does not say so","no new part","State the base rule in the level field, as Phase Twelve does","INFERENCE"
+"G6","Resource scale","RSA","The scale part is empty for a computational system","schema extension","Allow a resource scale in the level field: time, memory or key size","INFERENCE"
+"G7","Description relation","water molecule; the Sun","Two descriptions of one item, quantum and classical or molecular and fluid, have no recorded relation","new relationship","Add a relation between two records that describe the same item","INFERENCE"

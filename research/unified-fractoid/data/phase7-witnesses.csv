@@ -1,0 +1,31 @@
+id,probe,held,held_count,entity,property,relation,operation,constraint,representation,state,kinds,mixed,class
+W01,false,R01,1,0,0,0,0,1,0,0,1,false,TESTED
+W02,false,R01 R02,2,0,0,1,0,1,0,0,2,true,TESTED
+W03,false,R01 R04,2,0,0,1,0,1,0,0,2,true,TESTED
+W04,false,R01 R02 R03 R04,4,0,0,3,0,1,0,0,2,true,TESTED
+W05,false,R01 R06,2,0,0,1,0,1,0,0,2,true,TESTED
+W06,false,R01 R09,2,0,0,0,1,1,0,0,2,true,TESTED
+W07,false,R01 R09 R11,3,0,1,0,1,1,0,0,3,true,TESTED
+W08,false,R01 R09 R10,3,0,1,0,1,1,0,0,3,true,TESTED
+W09,false,R01 R15,2,0,0,1,0,1,0,0,2,true,TESTED
+W10,false,R01 R09 R16,3,0,0,1,1,1,0,0,3,true,TESTED
+W11,false,R01 R09 R17,3,0,0,0,2,1,0,0,2,true,TESTED
+W12,false,R01 R09 R18,3,0,0,0,1,1,1,0,3,true,TESTED
+W13,false,R01 R19,2,0,0,1,0,1,0,0,2,true,TESTED
+W14,false,R01 R06 R09 R12 R20,5,0,2,1,1,1,0,0,4,true,TESTED
+W15,false,R01 R21,2,0,0,1,0,1,0,0,2,true,TESTED
+W16,false,R01 R07 R09,3,0,0,1,1,1,0,0,3,true,TESTED
+W17,false,R01 R04 R08 R09,4,0,0,2,1,1,0,0,3,true,TESTED
+W18,false,R01 R02 R05 R09 R11 R13,6,0,1,1,3,1,0,0,4,true,TESTED
+W19,false,R01 R14,2,0,0,1,0,1,0,0,2,true,TESTED
+W20,false,R01 R02 R05 R09,4,0,0,1,2,1,0,0,3,true,TESTED
+W21,false,R01 R06 R09 R12,4,0,1,1,1,1,0,0,4,true,TESTED
+W22,false,R01 R09 R11 R13,4,0,1,0,2,1,0,0,3,true,TESTED
+W23,false,R01 R06 R20,3,0,1,1,0,1,0,0,3,true,TESTED
+W24,true,R01 R09 R18,3,0,0,0,1,1,1,0,3,true,TESTED
+W25,true,R01 R21,2,0,0,1,0,1,0,0,2,true,TESTED
+W26,true,R01 R04,2,0,0,1,0,1,0,0,2,true,TESTED
+W27,true,R01 R07 R09,3,0,0,1,1,1,0,0,3,true,TESTED
+W28,true,R01 R16,2,0,0,1,0,1,0,0,2,true,TESTED
+W29,true,R01 R02,2,0,0,1,0,1,0,0,2,true,TESTED
+W30,true,R01 R02,2,0,0,1,0,1,0,0,2,true,TESTED

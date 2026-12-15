@@ -1,0 +1,34 @@
+id,claim,project_area,class,evidence
+C01,The 42-cell matrix and register rebuild byte-identically,ENCYCLOPEDIA,REPRODUCED TEST RESULT,T08/T09 identical SHA-256 in a clean copy
+C02,"The field register is 4 TESTED, 0 OBSERVATION, 38 QUESTION",ENCYCLOPEDIA,VERIFIED FACT,05-field-observations.csv; check_package 1681/0
+C03,"Package gate is 1681 checks, 0 failed",ENCYCLOPEDIA,REPRODUCED TEST RESULT,T02
+C04,Package gate was 1664/0 at 4632b6b,ENCYCLOPEDIA,REPRODUCED TEST RESULT AT THAT COMMIT,"T14: 1664 checks, 0 failed"
+C05,Screen harness is 76/76 at HEAD,STUDY,REPRODUCED TEST RESULT,T01
+C06,Screen harness was 41/41 after 528c41e and 53/53 after 358f5f3,STUDY,REPRODUCED TEST RESULT AT THOSE COMMITS,T15; current count is 76
+C07,v3 has 36 invariants and all pass,STUDY,CONTRADICTED,1 fails by design: R13 ethics basis absent; exit 2
+C08,20 of 20 mutations are caught,STUDY,REPRODUCED TEST RESULT,T06
+C09,283 of 283 manifest hashes match at HEAD,SHARED,REPRODUCED TEST RESULT,T07
+C10,288 tracked files,SHARED,VERIFIED FACT AT 528c41e,git ls-tree; not the current count
+C11,355 tracked files,SHARED,VERIFIED FACT AT 49937cf,git ls-tree; current is 411
+C12,The study is frozen and no participant contact occurred,STUDY,DOCUMENTED HISTORICAL CLAIM,"Protocol and ethics status; no session artefacts exist, but absence of contact cannot be proved from a repository"
+C13,12 sessions are authorized: 10 screen and 2 control,STUDY,VERIFIED FACT,"Protocol section 10, exact split stated"
+C14,An ethics basis for adult participation exists,STUDY,CONTRADICTED,No file; R13 fails
+C15,Free-text answers are not identifiable,STUDY,CONTRADICTED,"Protocol line 436; a date, place or rare answer can identify"
+C16,All 13 principalities are defined,ENCYCLOPEDIA,CONTRADICTED,"Register: 0 defined, 1 proposed, 12 unknown"
+C17,The 13 names in the assignment are the project's canonical names,ENCYCLOPEDIA,CONTRADICTED / UNKNOWN,The register uses UNITY..UNIVERSAL RECONNECTION and marks them owner labels not in the repository; the assignment's names appear only in audit traceability
+C18,144 of 156 off-diagonal relationships are unknown,ENCYCLOPEDIA,VERIFIED FACT,"registry/principality-matrix.csv: 144 UNKNOWN, 12 PROPOSED, 13 SELF"
+C19,42 is a triangular number,ENCYCLOPEDIA,CONTRADICTED,"T8=36, T9=45; the project itself records this as false"
+C20,91 is the 13th triangular number,ENCYCLOPEDIA,VERIFIED FACT,13*14/2 = 91; independently calculated
+C21,365 = 4*91 + 1 = 7*52 + 1,ENCYCLOPEDIA,VERIFIED FACT,Independently calculated; also 13^2 + 14^2 = 365
+C22,The architecture was explored as 6 + 1 + 6,ENCYCLOPEDIA,UNKNOWN AS PROJECT RECORD,Only audit documents mention it; no framework record in src/framework or framework
+C23,The Inside definition is defeated by the cell membrane,ENCYCLOPEDIA,DOCUMENTED HISTORICAL CLAIM,"seven-foundations-review.md section 1.3 and 4; open, not resolved"
+C24,The role of Time is settled,ENCYCLOPEDIA,CONTRADICTED,Three readings on record; owner log marks DEFERRED
+C25,A slope steeper than 2:1 exists,ENCYCLOPEDIA,UNKNOWN,No value in the record; marked UNRESOLVED; no axes recoverable
+C26,The control arm exists as a runnable pack,STUDY,VERIFIED FACT,control-pack.md exists; never administered or reviewed
+C27,Two trained human markers and a kappa result exist,STUDY,CONTRADICTED,"No markers, no training, no kappa"
+C28,The screens have been checked in a real browser,STUDY,PARTIAL,"One Chromium, two viewports, 2026-12-12; no second engine, no screen reader"
+C29,The revised-explanation field defect (N8) is fixed,STUDY,REPRODUCED TEST RESULT AT THE TIME,Measured 138/138 at 1440 and 390; not re-measured today
+C30,D-29 is closed,STUDY,VERIFIED WITH LIMIT,"inert, focus and Tab order passed in one engine; repair log still says PARTLY"
+C31,"The record carries version, UTC times, evidence, route, label, slug and hash",STUDY,VERIFIED FACT,Screen record builder and screen tests
+C32,Copying the reveal is capped at D4=1,STUDY,DOCUMENTED,Rubric rule; no marker has applied it; screen records the run
+C33,The framework and the study depend on each other,SHARED,CONTRADICTED,The study cites no framework artefact; the framework cites no study artefact

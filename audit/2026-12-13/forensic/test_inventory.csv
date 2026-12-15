@@ -1,0 +1,16 @@
+id,test,command,project_area,result,commit_or_time,limits
+T01,Screen harness,node prototype/screen-tests.js,STUDY,"PASS 76 of 76, exit 0","2026-12-13 session, before 16:41Z",DOM stub plus the shared score core; not a browser
+T02,Package gate,python3 integration/tools/check_package.py,ENCYCLOPEDIA,"checks 1681, failed 0, PASS, exit 0","2026-12-13 session, before 16:41Z",Internal consistency of the package; not a proof of the field's content
+T03,Number gate,python3 integration/tools/check_numbers.py,ENCYCLOPEDIA,"checks 88, failed 0, PASS, exit 0","2026-12-13 session, before 16:41Z",Arithmetic only
+T04,Version stamp,python3 prototype/stamp-version.py --check,STUDY,"2 files ok, PASS, exit 0","2026-12-13 session, before 16:41Z",Checks that the literal stamp equals the content digest; the digest is not cryptographic and the version is not a commit id (N4)
+T05,v3 invariant contract,python3 audit/2026-12-12/closure/tools/check_v3.py,STUDY,"36 invariants, 1 failed: R13 ethics basis absent; exit 2","2026-12-13 session, before 16:41Z","Exit 2 is the intended closed ethics gate, not a green result"
+T06,v3 mutation test,python3 audit/2026-12-12/closure/tools/mutate_v3.py,STUDY,"mutations 20, caught 20, exit 0","2026-12-13 session, before 16:41Z","Tests the checker, not the instrument"
+T07,Full hash sweep,python3 audit/2026-12-12/closure/tools/hash_sweep.py,SHARED,"283 match, 0 modified, 0 missing, coverage explained, exit 0","2026-12-13 session, before 16:41Z",Compares bytes to the manifest; does not judge correctness
+T08,Matrix rebuild,python3 integration/tools/make_matrix.py in a clean copy,ENCYCLOPEDIA,"04-matrix-42.csv identical: sha256 e56a541f...d7a5, 42 rows","2026-12-13 session, before 16:41Z",Disposable copy from git archive; repo untouched
+T09,Register rebuild,python3 integration/tools/make_observations.py in a clean copy,ENCYCLOPEDIA,"05-field-observations.csv identical: sha256 9251c73e...3fdb, 42 rows","2026-12-13 session, before 16:41Z",Disposable copy from git archive; repo untouched
+T10,Replay of four field tests,python3 integration/tools/replay_tests.py,ENCYCLOPEDIA,NOT RE-RUN today,log written at fa0bfa2/3cd708d,"Running it appends to the evidence log; the log records 3 reproduced, 1 recorded (timing), 0 contradicted"
+T11,Old audit invariants/mutations,python3 audit/2026-12-12/tools/check_invariants.py; run_mutations.py,STUDY,NOT RUN,v2 contract,They encode the v2 design and would test the wrong contract
+T12,Corpus consistency,python3 scripts/test_consistency_check.py,SHARED,NOT RUN,not in scope,Corpus is not the study or the field
+T13,Browser checks,"Chromium, 1440x900 and 390x844",STUDY,HISTORICAL: PASS at 19:40-20:31Z on 2026-12-12,528c41e and later working tree,"One browser engine, one operator; no screen reader, no second engine, no keyboard-only user"
+T14,Historical package gate,python3 integration/tools/check_package.py in a clean archive,ENCYCLOPEDIA,"checks 1664, failed 0, exit 0",4632b6b,Confirms the reported 1664 figure at its own commit; current is 1681
+T15,Historical screen harness,node prototype/screen-tests.js in clean archives,STUDY,PASS 41/41 at 528c41e; PASS 53/53 at 358f5f3,528c41e; 358f5f3,Confirms both reported counts at their own commits; current is 76/76

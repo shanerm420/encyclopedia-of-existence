@@ -19,6 +19,9 @@ import os
 import re
 import sys
 
+SUPPORTED_SCHEMA = 1
+SCHEMA_RE = re.compile(r"^\|\s*Schema\s*\|\s*(\d+)\s*\|", re.M)
+
 STATUSES = {"VERIFIED", "QUOTED", "ESTIMATE", "CONTESTED",
             "SUPERSEDED", "WITHDRAWN", "UNRESOLVED", "ANALYTIC"}
 STATUS_HEAD = re.compile("^(VERIFIED|QUOTED|ESTIMATE|CONTESTED|SUPERSEDED|"
@@ -50,6 +53,64 @@ ID_RE = re.compile(r"^`?(C-[A-Z]+-\d{3})`?$")
 CITE_RE = re.compile(r"`(C-[A-Z]+-\d{3})`")
 BAD_CHARS = {"\u200b": "zero-width space", "\u00ad": "soft hyphen",
              "\u00a0": "non-breaking space"}
+
+RECORD_START = "CORRECTION_RECORD"
+RECORD_END = "END_CORRECTION_RECORD"
+RECORD_REQUIRED = ("ID", "STATUS", "OLD_VALUE", "REASON", "CORRECTED_CLAIMS")
+RECORD_STATUSES = ("WITHDRAWN", "RETRACTED")
+
+
+def scan_records(lines, claims):
+    """Return (spans, errors). A span is exempt from the forbidden-value scan.
+
+    A record is valid only if it is complete, has a retraction status, and every
+    id in CORRECTED_CLAIMS resolves to a live claim in the register.
+    """
+    spans, errors, i = [], [], 0
+    while i < len(lines):
+        if lines[i].strip() != RECORD_START:
+            i += 1
+            continue
+        start = i
+        end = None
+        for k in range(i + 1, len(lines)):
+            if lines[k].strip() == RECORD_END:
+                end = k
+                break
+        where = f"{start + 1} CORRECTION_RECORD"
+        if end is None:
+            # No terminator: the record is malformed, so it gets no exemption.
+            errors.append(f"{where} has no {RECORD_END} terminator")
+            i = start + 1
+            continue
+        fields = {}
+        for line in lines[start + 1:end]:
+            line = line.strip()
+            if ":" in line:
+                key, val = line.split(":", 1)
+                fields[key.strip()] = val.strip()
+        before = len(errors)
+        missing = [f for f in RECORD_REQUIRED if not fields.get(f)]
+        if missing:
+            errors.append(f"{where} is incomplete: missing {', '.join(missing)}")
+        if fields.get("STATUS") and fields["STATUS"] not in RECORD_STATUSES:
+            errors.append(f"{where} status {fields['STATUS']} is not a retraction")
+        if not missing:
+            ids = [x.strip().strip("`") for x in fields["CORRECTED_CLAIMS"].split(",")]
+            ids = [x for x in ids if x]
+            if not ids:
+                errors.append(f"{where} lists no corrected claim")
+            if len(ids) != len(set(ids)):
+                errors.append(f"{where} repeats a corrected claim id")
+            for cid in ids:
+                if claims and cid not in claims:
+                    errors.append(f"{where} names unknown claim {cid}")
+                elif claims and claims.get(cid) == "WITHDRAWN":
+                    errors.append(f"{where} points at withdrawn claim {cid}")
+        if len(errors) == before:
+            spans.append((start, end))
+        i = end + 1
+    return spans, errors
 
 
 def cells(line):
@@ -126,10 +187,18 @@ def check_corpus(root, claims):
         is_register = os.path.basename(f) == "claim-register.md"
         cols = None
         with open(f, encoding="utf-8") as fh:
+            raw = fh.read().splitlines()
+        spans, rec_errors = scan_records(raw, claims)
+        for e in rec_errors:
+            findings.append(f"{rel}:{e}")
+        exempt_lines = set()
+        for s, e in spans:
+            exempt_lines.update(range(s + 1, e + 2))
+        with open(f, encoding="utf-8") as fh:
             for i, line in enumerate(fh.read().splitlines(), 1):
                 s = line.strip()
                 exempt = bool(EXEMPT.search(line))
-                if not is_register and not exempt:
+                if not is_register and not exempt and i not in exempt_lines:
                     for pat, cid, why in FORBIDDEN:
                         if re.search(pat, line):
                             findings.append(
@@ -166,7 +235,21 @@ def main():
         print("ERROR cannot establish coverage: claim-register.md not found")
         return 2
     with open(reg_path, encoding="utf-8") as fh:
-        claims, parse_errors = parse_register(fh.read())
+        reg_text = fh.read()
+
+    found_schema = SCHEMA_RE.search(reg_text)
+    if not found_schema:
+        print("ERROR register declares no schema version")
+        print("FAIL CLOSED — cannot interpret an unversioned register")
+        return 2
+    schema = int(found_schema.group(1))
+    if schema != SUPPORTED_SCHEMA:
+        print(f"ERROR register schema {schema}; this checker speaks "
+              f"{SUPPORTED_SCHEMA}")
+        print("FAIL CLOSED — refusing to interpret an unfamiliar schema")
+        return 2
+
+    claims, parse_errors = parse_register(reg_text)
 
     files, findings = check_corpus(root, claims)
     calc = check_calculations()
@@ -195,6 +278,18 @@ def main():
         return 0
     for f in findings + calc:
         print("FAIL " + f)
+    record = [f for f in findings if "CORRECTION_RECORD" in f]
+    calc_f = [f for f in calc if "C-REC" in f]
+    forbidden = [f for f in findings
+                 if "forbidden" in f and f not in record]
+    rest = [f for f in findings
+            if f not in record and f not in forbidden]
+    print("\n--- by class (reported separately, never merged)")
+    print(f"correction-record validity : {len(record)} problem(s)")
+    print(f"register validity          : 0 problem(s) — parsed {len(claims)} claims")
+    print(f"forbidden active claims    : {len(forbidden)} problem(s)")
+    print(f"calculation reproduction   : {len(calc_f)} problem(s)")
+    print(f"other corpus findings      : {len(rest)} problem(s)")
     print(f"\n{len(findings) + len(calc)} findings")
     return 1
 

@@ -1,0 +1,50 @@
+experiment,case,metric,value,unit,status
+A6-cells,cells,rows,42,count,TESTED
+A6-cells,cells,sourced,42,count,TESTED
+A6-cells,cells,classes_used,"ESTABLISHED,HYPOTHESIS,INFERENCE,OBSERVATION,TESTED",count,TESTED
+A6-cells,classes,established,12,count,TESTED
+A6-cells,classes,tested,21,count,TESTED
+A6-cells,classes,observation,4,count,TESTED
+A6-cells,classes,inference,3,count,TESTED
+A6-cells,classes,hypothesis,2,count,TESTED
+A6-cells,confidence,high,32,count,TESTED
+A6-cells,confidence,medium,5,count,TESTED
+A6-cells,confidence,low,5,count,TESTED
+A6-cells,confidence,low_cells,S1 A4; S1 A6; S2 A4; S4 A3; S4 A4,count,TESTED
+A7-topology,partitions,count,203,count,TESTED
+A7-topology,flat,strength,0.291667,count,TESTED
+A7-topology,partitions,equal_to_flat,36,count,TESTED
+A7-topology,partitions,below_flat,74,count,TESTED
+A7-topology,partitions,above_flat,93,count,TESTED
+A7-topology,groups,block_size_groups,11,count,TESTED
+A7-topology,groups,varying_groups,9,count,TESTED
+A7-topology,groups,widest_group,"1,1,4",count,TESTED
+A7-topology,groups,widest_range,0.333333,count,TESTED
+A7-topology,"group 1,1,4",min_strength,0.166667,count,TESTED
+A7-topology,"group 1,1,4",max_strength,0.5,count,TESTED
+A7-topology,"group 3,3",min_strength,0.25,count,TESTED
+A7-topology,"group 3,3",max_strength,0.305556,count,TESTED
+A7-topology,control,same_constituents,True,count,TESTED
+A7-topology,control,same_micro_law,True,count,TESTED
+A7-topology,control,topology_matters_beyond_size,True,count,TESTED
+A8-bone,sequences,tested,64,count,TESTED
+A8-bone,rounds,tested,6,count,TESTED
+A8-bone,runs,total,384,count,TESTED
+A8-bone,hits,count,24,count,TESTED
+A8-bone,hits,sizes,4,count,TESTED
+A8-bone,hits,rounds,3,count,TESTED
+A8-bone,hits,smaller_subset_hits,0,count,TESTED
+A8-bone,hits,single_map_hits,0,count,TESTED
+A8-bone,claim,all_four_required,True,count,TESTED
+A8-bone,claim,scope,"all orders of all non-empty subsets, one to six rounds",count,TESTED
+A8-bone,order,status,DERIVED,count,DERIVED
+A9-representation,systems,count,7,count,TESTED
+A9-representation,profile,tokens,42,count,TESTED
+A9-representation,profile,single_tokens,29,count,TESTED
+A9-representation,profile,family_tokens,8,count,TESTED
+A9-representation,profile,interaction_tokens,3,count,TESTED
+A9-representation,profile,unknown_tokens,0,count,TESTED
+A9-representation,profile,not_applicable_tokens,2,count,TESTED
+A9-representation,systems,single,4,count,TESTED
+A9-representation,systems,multi,3,count,TESTED
+A9-representation,claim,per_slot_is_richer,True,count,TESTED

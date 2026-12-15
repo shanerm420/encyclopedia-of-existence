@@ -1,0 +1,35 @@
+--- mini2.md	2026-12-12 07:18:52.055561934 +0000
++++ mini3.md	2026-12-12 07:25:27.735969278 +0000
+@@ -10 +10 @@
+-| Revision | 2 |
++| Revision | 3 |
+@@ -96 +96 @@
+-| ATP turnover per day in an adult | **50 to 76 kg, derived twice from different accountings** — 100 to 150 mol, and 0.136 kg of ATP per litre of oxygen times 438 L. **A calculation under three assumptions — 36 ATP per glucose, standard-temperature gas volume, complete oxidation. Not a measurement.** | **ESTABLISHED AS AN ESTIMATE** |
++| ATP turnover per day in an adult | **about 48 to 53 kg, conditional on the calculation below** — from 438 L of oxygen at 0.117 to 0.129 kg of ATP per litre. **Not a measured mass.** Four assumptions: an ATP yield of 29 to 32 per glucose, standard-temperature gas volume, complete oxidation, and a chosen shuttle pathway. **The 60 kg figure in revision 1 was higher because it used 36 ATP per glucose, an older convention** | **ESTABLISHED AS AN ESTIMATE** |
+@@ -100 +100,5 @@
+-**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.** Both routes give it: the molar accounting and the oxygen accounting. Two derivations that agree are stronger evidence than one, and they are still not a measurement.
++**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.**
++
++**The ATP yield per glucose is the fragile input.** Approximately **29 to 32** is the commonly cited range, and **it is a convention rather than a universal constant**: a 2017 treatment with different mechanistic assumptions reached **33.45**, and older texts print 36 or 38. **The yield depends on the organism, the ATP synthase structure, the proton shuttle used and the accounting assumptions.** So the mass estimate carries a range, and anyone who quotes a single kilogram figure has hidden a choice.
++
++**The general rule this chapter produced, and it applies to every derivation in the Encyclopedia:** a derivation is only as reliable as its inputs, assumptions, definitions and boundary conditions — and a widely printed input can be decades out of date while remaining widely printed.
+@@ -126,0 +131 @@
++| "The ATP yield is 36 per glucose." | **29 to 32 is the common range, and it is a convention.** 36 and 38 are older figures resting on different assumptions about proton pumping and shuttles | **CONTESTED IN TEXTBOOKS, SETTLED IN DIRECTION** |
+@@ -133 +138,3 @@
+-4. **EROI values** for any technology are disputed because the boundary of "invested" is a choice. A ratio without a stated boundary is not a measurement.
++4. **The exact ATP yield.** Between 29 and 33, organism-dependent. **A range is the honest answer and an integer is not.**
++5. **Whether the clinical 100 to 150 mol per day figure changes** under the revised yield. **It has not been reconstructed, and scaling it by a percentage would be a guess.**
++6. **EROI values** for any technology are disputed because the boundary of "invested" is a choice. A ratio without a stated boundary is not a measurement.
+@@ -157,0 +165,2 @@
++**`R02` is now a worked example of its own limit.** The relationship is mechanistic and correct, and the number that carries it — the ATP yield — turned out to be a convention. **A correct relationship can carry a wrong constant.**
++
+@@ -261 +270 @@
+-| Any external claim in this file has been checked against an opened source | **In part.** Four claims were put against EIA and NASA material; **the rest were not** |
++| Any external claim in this file has been checked against an opened source | **In part.** Seven claims were put against source material; **the rest were not** |
+@@ -270 +279 @@
+-5. Open one primary source for the `ESTABLISHED AS AN ESTIMATE` figures, or delete them.
++5. Reconstruct the clinical 100 to 150 mol per day figure from its own derivation, rather than scaling it.
+@@ -277 +286,2 @@
+-| 2 | this commit | 12 December 2026 | Six corrections applied from `audit-01` rev 2: the ATP status changed to an estimate with its three assumptions; photosynthesis split into ceiling and achieved, with both ratios; the lithium-ion figure widened to above 150 Wh/kg at cell level with the pack boundary stated; grid losses added with their scope; plant efficiency given as 37% with the heat-rate formula; Game 01 rebuilt with two reservoirs, absolute temperatures and two readouts. One zero-width space removed from the §3.6 heading |
++| 2 | `184bee4` | 12 December 2026 | Six corrections applied from `audit-01` rev 2: the ATP status changed to an estimate with its three assumptions; photosynthesis split into ceiling and achieved, with both ratios; the lithium-ion figure widened to above 150 Wh/kg at cell level with the pack boundary stated; grid losses added with their scope; plant efficiency given as 37% with the heat-rate formula; Game 01 rebuilt with two reservoirs, absolute temperatures and two readouts. One zero-width space removed from the §3.6 heading |
++| 3 | this commit | 12 December 2026 | **ATP yield corrected from 36 to the 29–32 convention, with the 33.45 alternative named; the mass estimate falls from 60 kg to about 48–53 kg; the assumptions become four; a fourth open question added for the yield itself and a fifth for the un-reconstructed clinical figure; a new misconception row for the yield; `R02` annotated as a correct relationship carrying a wrong constant** |

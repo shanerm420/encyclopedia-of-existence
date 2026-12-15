@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="data:,">
+<title>Reconstruction — Two Reservoirs</title>
+<style>
+  :root { --ink:#111; --mute:#666; --line:#d8d8d8; --bg:#faf9f7; --ok:#1a7f37; --warn:#9a3412; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.55 ui-serif, Georgia, "Times New Roman", serif; }
+  main { max-width:760px; margin:0 auto; padding:40px 22px 90px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  .sub { color:var(--mute); font-size:15px; margin-bottom:28px; }
+  section { border-top:1px solid var(--line); padding:22px 0; }
+  section h2 { font-size:15px; letter-spacing:.06em; text-transform:uppercase;
+               color:var(--mute); margin:0 0 12px; font-weight:600; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:8px; padding:16px 18px; }
+  input[type=number], textarea, select {
+    font:inherit; width:100%; padding:9px 10px; border:1px solid var(--line);
+    border-radius:6px; background:#fff; }
+  /* 84px clipped a 117px answer (audit 2026-12-12). 140px fits five lines. */
+  textarea { min-height:140px; resize:vertical; }
+  label { display:block; font-size:15px; margin:10px 0 4px; }
+  button { font:inherit; padding:9px 16px; border-radius:6px; border:1px solid var(--ink);
+           background:var(--ink); color:#fff; cursor:pointer; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  button.ghost { background:#fff; color:var(--ink); }
+  .locked { opacity:.35; pointer-events:none; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+  .muted { color:var(--mute); font-size:14px; }
+  .verdict { margin-top:10px; font-size:15px; }
+  .pass { color:var(--ok); font-weight:600; }
+  .fail { color:var(--warn); font-weight:600; }
+  pre { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px;
+        white-space:pre-wrap; font:13px/1.5 ui-monospace, Menlo, monospace; }
+  .checks li { margin:4px 0; }
+</style>
+</head>
+<body>
+<main>
+  <p class="muted" id="draftNote" hidden></p>
+  <h1>The Two Reservoirs</h1>
+  <div class="sub">A screen that asks you to rebuild an explanation, not to pick one.</div>
+
+  <!-- 1 PREDICTION -->
+  <section id="s1">
+    <h2>1 · Predict</h2>
+    <div class="card">
+      <p>An <strong>illustrative</strong> heat engine takes heat from a hot reservoir at
+         <strong>800 K</strong> and rejects it to a cold reservoir at <strong>300 K</strong>.
+         A reservoir is a body large enough to give or take heat without changing its own
+         temperature. <strong>These are illustrative temperatures, not the measured
+         temperatures of any real plant.</strong></p>
+      <p>Before you see any result, commit to a number.</p>
+      <label for="pred">What fraction of the heat can it convert to work, at best? (0–1)</label>
+      <input id="pred" type="number" min="0" max="1" step="0.01" placeholder="e.g. 0.75">
+      <label for="why0">In one sentence, why that number?</label>
+      <textarea id="why0" placeholder="Because …"></textarea>
+      <div class="row" style="margin-top:14px">
+        <button id="commit">Commit prediction</button>
+        <span class="muted">You cannot change this after committing.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 FAILURE -->
+  <section id="s2" class="locked" inert>
+    <h2>2 · Result</h2>
+    <div class="card" id="result"></div>
+  </section>
+
+  <!-- 3 DIAGNOSIS -->
+  <section id="s3" class="locked" inert>
+    <h2>3 · Diagnose</h2>
+    <div class="card">
+      <p id="diagPrompt"><strong>Which assumption of yours was wrong?</strong></p>
+      <p class="muted">Two different things can go wrong. A <strong>slip</strong> is an
+        arithmetic or unit mistake; the explanation is still right. A <strong>failed
+        assumption</strong> is part of the explanation itself. Only the second one is
+        a reconstruction.</p>
+      <select id="assume">
+        <option value="">Choose one…</option>
+        <optgroup label="A mistake in the calculation">
+          <option value="slip-units">I used the temperatures in the wrong unit.</option>
+          <option value="slip-arithmetic">I did the division wrong.</option>
+        </optgroup>
+        <optgroup label="Something about the explanation">
+          <option value="one-reservoir">Only the hot reservoir sets the limit.</option>
+          <option value="no-limit">A good enough engine has no limit.</option>
+          <option value="other">Something else in how it works — I will say what.</option>
+        </optgroup>
+        <optgroup label="Nothing about the explanation failed">
+          <option value="held">My explanation still holds; this result does not refute it.</option>
+          <option value="unsure">I am not sure my explanation is right, and I cannot yet name a failed assumption.</option>
+        </optgroup>
+      </select>
+      <label for="diag">Explain the diagnostic in your own words.</label>
+      <textarea id="diag" placeholder="The assumption that failed was …"></textarea>
+      <div class="row" style="margin-top:14px"><button id="toRecon">Continue</button></div>
+      <div class="verdict" id="diagVerdict"></div>
+    </div>
+  </section>
+
+  <!-- 4 RECONSTRUCTION -->
+  <section id="s4" class="locked" inert>
+    <h2>4 · Rebuild the explanation</h2>
+    <div class="card">
+      <p id="reconPrompt">Do not rewrite your first sentence to match the result. <strong>Build an explanation
+         that accounts for the result and for what your old one missed.</strong>
+         It does not have to match any answer key, and it may stay provisional.</p>
+      <label for="why1">Your revised explanation.</label>
+      <textarea id="why1" placeholder="The ceiling depends on …"></textarea>
+      <label for="missed" id="missedLabel">Name the assumption that was wrong, and say why it failed.</label>
+      <textarea id="missed" placeholder="I assumed that … The assumption failed because …"></textarea>
+      <p class="muted">A correction says what you got wrong. A reconstruction says which assumption was wrong and why the old model could not survive.</p>
+      <label for="survived">What was right in your first explanation, and still is?</label>
+      <textarea id="survived" placeholder="This part still holds: …"></textarea>
+      <p class="muted">One wrong assumption does not make everything wrong. Name what survives.
+        If nothing survived, write “nothing survived” — that is a valid answer, not a blank.</p>
+      <div class="row" style="margin-top:14px"><button id="toPred">Continue</button></div>
+    </div>
+  </section>
+
+  <!-- 5 NEW PREDICTION -->
+  <section id="s5" class="locked" inert>
+    <h2>5 · A new prediction</h2>
+    <div class="card">
+      <p>Your revised explanation must say something the old one did not.</p>
+      <label for="newPred">A prediction that follows from your revised explanation.</label>
+      <textarea id="newPred" placeholder="If I raise the hot reservoir to 900 K, then …"></textarea>
+      <div class="row" style="margin-top:14px"><button id="toFalsify">Continue</button></div>
+    </div>
+  </section>
+
+  <!-- 6 REFUTATION -->
+  <section id="s6" class="locked" inert>
+    <h2>6 · What would prove you wrong</h2>
+    <div class="card">
+      <label for="falsify">An observation that would disprove your revised explanation.</label>
+      <textarea id="falsify" placeholder="If a plant with these reservoirs exceeded …"></textarea>
+      <div class="row" style="margin-top:14px"><button id="finish">Show the record</button></div>
+    </div>
+  </section>
+
+  <!-- RECORD -->
+  <section id="s7" class="locked" inert>
+    <h2>Reconstruction record</h2>
+    <div class="card">
+      <p class="muted">This record is what a marker reads. It keeps your original explanation
+        beside the revised one, because the marker cannot judge reconstruction from the revision alone.</p>
+      <pre id="record"></pre>
+      <h2 style="margin-top:18px">Mechanical checks</h2>
+      <ul class="checks" id="checks"></ul>
+      <p class="muted" id="note"></p>
+      <div class="row" style="margin-top:12px">
+        <button class="ghost" id="copy">Copy record</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="score-core.js"></script>
+<script>
+const TRUE_CEILING = 0.625;
+const SCREEN_VERSION = "reconstruction-3+000b35c061";
+const state = { pred: null, predText: "", why0: "", assume: "", assumeLabel: "", diag: "",
+                why1: "", missed: "", survived: "", newPred: "", falsify: "",
+                committedAt: null, finishedAt: null, evidence: "", route: "RECONSTRUCT" };
+
+const $ = (id) => document.getElementById(id);
+const unlock = (id) => { $(id).classList.remove("locked"); $(id).removeAttribute("inert"); };
+
+// "Nothing survived" is a first-class answer. It is not a blank and it is not a slip.
+const NOTHING = /^(nothing|none|nothing survived|nothing at all|nothing was right|n\/a|na|not applicable)[.!]?$/i;
+const isNothing = (s) => NOTHING.test(String(s).trim());
+
+// N9: a refresh must not destroy the session. The draft lives in this tab only
+// (sessionStorage), is never sent anywhere, and is cleared when the record is copied.
+const DRAFT_KEY = "freebuff-draft:" + SCREEN_VERSION;
+function draftable() {
+  try { return typeof sessionStorage !== "undefined" && sessionStorage !== null; } catch (e) { return false; }
+}
+function saveDraft() {
+  if (!draftable() || !state.committedAt) return;
+  try {
+    sessionStorage.setItem(DRAFT_KEY, JSON.stringify({
+      v: SCREEN_VERSION,
+      savedAt: new Date().toISOString(),
+      state: state,
+      fields: { pred: $("pred").value, why0: $("why0").value, diag: $("diag").value,
+                why1: $("why1").value, missed: $("missed").value, survived: $("survived").value,
+                newPred: $("newPred").value, falsify: $("falsify").value },
+      html: { result: $("result").innerHTML, diagPrompt: $("diagPrompt").innerHTML,
+              diagVerdict: $("diagVerdict").innerHTML, reconPrompt: $("reconPrompt").innerHTML,
+              missedLabel: $("missedLabel").textContent },
+      unlocked: ["s1", "s2", "s3", "s4", "s5", "s6", "s7"].filter(function (id) {
+        return $(id) && !$(id).classList.contains("locked");
+      }),
+      disabled: $("pred").disabled
+    }));
+  } catch (e) { /* storage unavailable: the session still works, without a draft */ }
+}
+function clearDraft() {
+  if (!draftable()) return;
+  try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+}
+
+// Content hash for the record. Not cryptographic: it detects a changed record, not tampering.
+function fnv1a(s) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return ("00000000" + h.toString(16)).slice(-8);
+}
+
+function diagnosisPrompt(v) {
+  if (v > TRUE_CEILING + 0.005)
+    return "<strong>Your number was above the ceiling.</strong> Which assumption in your explanation was wrong — or was it a slip? If your explanation still holds, say so.";
+  if (v < TRUE_CEILING - 0.005)
+    return "<strong>Your number was below the ceiling.</strong> The result does not refute it. Which assumption in your explanation was wrong, if any? If your explanation still holds, say so.";
+  return "<strong>Your number matched the ceiling.</strong> Does your explanation account for why the ceiling is 0.625, or did you assume it? Say which — or say that you are not sure.";
+}
+
+function rebuildPrompt(route) {
+  if (route === "RECONSTRUCT") {
+    $("reconPrompt").innerHTML = "Do not rewrite your first sentence to match the result. <strong>Build an explanation that accounts for the result and for what your old one missed.</strong> It does not have to match any answer key, and it may stay provisional.";
+    $("missedLabel").textContent = "Name the assumption that was wrong, and say why it failed.";
+  } else {
+    $("reconPrompt").innerHTML = "Your explanation was not refuted by this result. <strong>Write the explanation you now hold, and mark clearly what you cannot justify from the evidence.</strong> If nothing failed, say so. You do not have to invent a revision.";
+    $("missedLabel").textContent = "What, if anything, does this result show you were wrong about? “Nothing” is a valid answer.";
+  }
+}
+
+$("commit").onclick = () => {
+  const raw = $("pred").value.trim();
+  const v = parseFloat(raw);
+  const w = $("why0").value.trim();
+  if (!isFinite(v) || v < 0 || v > 1) { alert("Give a number between 0 and 1."); return; }
+  if (w.length < 8) { alert("Say why, in one sentence."); return; }
+  state.pred = v; state.predText = raw; state.why0 = w;
+  state.committedAt = new Date().toISOString();
+  state.evidence =
+    "An illustrative heat engine takes heat from a hot reservoir at 800 K and rejects it " +
+    "to a cold reservoir at 300 K. The ideal ceiling for these two reservoirs is 0.625: " +
+    "an upper bound for a reversible engine, not an efficiency any real plant reaches. " +
+    "The ceiling is 1 − 300/800.";
+  $("pred").disabled = true; $("why0").disabled = true; $("commit").disabled = true;
+  const gap = Math.abs(v - TRUE_CEILING).toFixed(2);
+  let verdict;
+  if (v > TRUE_CEILING + 0.005) {
+    verdict = "<p><strong>Your number was " + gap + " above the ceiling.</strong> That can " +
+      "happen for two different reasons: a slip in the arithmetic, or an assumption in the " +
+      "explanation. You will say which below.</p>";
+  } else if (v < TRUE_CEILING - 0.005) {
+    verdict = "<p><strong>Your number was " + gap + " below the ceiling.</strong> A number " +
+      "below the ceiling is allowed. The question is whether your explanation accounts for " +
+      "the ceiling being 0.625, and not lower.</p>";
+  } else {
+    verdict = "<p><strong>Your number matched the ceiling.</strong> A matched number is not " +
+      "proof. The question is whether your reason was right, or whether you named the " +
+      "ceiling without being able to explain it.</p>";
+  }
+  $("result").innerHTML = verdict +
+    "<p>Your prediction: <strong>" + state.predText + "</strong> of the heat as work.</p>" +
+    "<p>The <strong>ideal ceiling</strong> for these two reservoirs is <strong>0.625</strong> \u2014 " +
+    "an upper bound for a reversible engine, not an efficiency any real plant reaches.</p>" +
+    "<p class='muted'>The ceiling is 1 − 300/800. Your own number is kept as it was written; " +
+    "nothing here has been corrected for you.</p>";
+  $("diagPrompt").innerHTML = diagnosisPrompt(v);
+  unlock("s2"); unlock("s3");
+  saveDraft();
+  window.scrollTo({ top: $("s2").offsetTop - 20, behavior: "smooth" });
+};
+
+$("toRecon").onclick = () => {
+  const sel = $("assume").selectedOptions && $("assume").selectedOptions[0];
+  state.assume = $("assume").value;
+  state.assumeLabel = sel ? sel.textContent.replace(/\s+/g, " ").trim() : "";
+  state.diag = $("diag").value.trim();
+  const box = $("diagVerdict");
+  if (!state.assume || state.diag.length < 12) {
+    box.innerHTML = "<span class='fail'>Choose one and explain it in your own words.</span>"; return;
+  }
+  if (state.assume.startsWith("slip-")) {
+    box.innerHTML = "<span class='fail'>A slip is not a model.</span> A wrong unit or a bad " +
+      "division explains a bad number, not a wrong explanation. Your number would still have " +
+      "been " + state.predText + " if the arithmetic were perfect. Look again at <em>why</em> " +
+      "you expected that number, and choose the option about how the engine works.";
+    return;
+  }
+  const notes = {
+    "one-reservoir": "That is an assumption in the model: the cold reservoir sets the ceiling with the hot one.",
+    "no-limit": "That is an assumption in the model, and the result speaks to it directly.",
+    "other": "Named in your own words. The marker judges whether it is an assumption rather than a mistake."
+  };
+  if (state.assume === "held") {
+    state.route = "HELD";
+    box.innerHTML = "<span class='pass'>Recorded.</span> Your explanation is kept as it " +
+      "stands. The next step asks you to state it again and to mark what the evidence does " +
+      "not settle.";
+  } else if (state.assume === "unsure") {
+    state.route = "UNCERTAIN";
+    box.innerHTML = "<span class='pass'>Recorded.</span> Declared uncertainty is an answer " +
+      "the marker can score. It is not a failure, and you do not have to invent an explanation.";
+  } else {
+    state.route = "RECONSTRUCT";
+    box.innerHTML = "<span class='pass'>Recorded.</span> " + notes[state.assume];
+  }
+  rebuildPrompt(state.route);
+  unlock("s4");
+  saveDraft();
+  window.scrollTo({ top: $("s4").offsetTop - 20, behavior: "smooth" });
+};
+
+// Scoring lives in score-core.js, loaded above. Defect I-01: one copy, not two.
+
+$("toPred").onclick = () => {
+  state.why1 = $("why1").value.trim();
+  state.missed = $("missed").value.trim();
+  state.survived = $("survived").value.trim();
+  if (state.why1.length < 20) { alert("The explanation needs to be a real sentence or more."); return; }
+  if (!isNothing(state.missed) && state.missed.length < 40) {
+    alert("Name the wrong assumption and say why it failed, or write \"nothing\"."); return;
+  }
+  if (!isNothing(state.survived) && state.survived.length < 20) {
+    alert("Name what was right and still is, or write \"nothing survived\"."); return;
+  }
+  unlock("s5");
+  saveDraft();
+  window.scrollTo({ top: $("s5").offsetTop - 20, behavior: "smooth" });
+};
+
+$("toFalsify").onclick = () => {
+  state.newPred = $("newPred").value.trim();
+  if (state.newPred.length < 15) { alert("That prediction needs to be specific enough to test."); return; }
+  unlock("s6");
+  saveDraft();
+  window.scrollTo({ top: $("s6").offsetTop - 20, behavior: "smooth" });
+};
+
+$("finish").onclick = () => {
+  state.falsify = $("falsify").value.trim();
+  if (state.falsify.length < 15) { alert("Name the observation that would prove you wrong."); return; }
+
+  state.finishedAt = new Date().toISOString();
+  const sim = jaccard(state.why0, state.why1);
+  // The copied-run test covers every field the learner writes, not only the revision,
+  // because a model can be smuggled into the diagnosis or the "what survived" box.
+  const run = Math.max(longestRun(state.why0, state.why1),
+                       longestRun(state.why0, state.missed),
+                       longestRun(state.why0, state.survived));
+  // Copying the reveal is a second route to a "new" mechanism: the evidence supplies it.
+  const evRun = longestRun(state.evidence, [state.why1, state.missed, state.survived].join(" "));
+  const changed = sim < 0.6 && run < 6;
+  const checks = [
+    ["Prediction committed before the result", state.committedAt !== null && state.pred !== null],
+    ["Diagnosis is explained, and names an assumption, a held explanation, or declared uncertainty",
+      state.assume !== "" && state.diag.length >= 12],
+    state.route === "RECONSTRUCT"
+      ? ["Revised explanation is materially different from the original",
+          changed, "word overlap " + sim.toFixed(2) + ", longest copied run " + run + " words" +
+          (changed ? " (passes)" : " (fails: overlap must be under 0.60 and no copied run of 6 words or more, in any field)")]
+      : ["No revision was claimed, so no revision is scored", true,
+          "route " + state.route + "; the marker judges the held explanation, not a revision"],
+    ["Names what was wrong, or states that nothing was", isNothing(state.missed) || state.missed.length >= 40],
+    ["Keeps what survived, or states that nothing did", isNothing(state.survived) || state.survived.length >= 20],
+    ["New prediction is testable and stated", state.newPred.length >= 15],
+    ["Refutation condition is stated", state.falsify.length >= 15],
+    ["No run of 6 or more words copied from the evidence", evRun < 6,
+      "longest run from evidence " + evRun + " words" +
+      (evRun < 6 ? "" : " (fails: the evidence is not the learner's own mechanism)")]
+  ];
+  const ul = $("checks"); ul.innerHTML = "";
+  let passed = 0;
+  checks.forEach(([label, ok, extra]) => {
+    if (ok) passed++;
+    const li = document.createElement("li");
+    li.innerHTML = (ok ? "<span class='pass'>PASS</span> " : "<span class='fail'>FAIL</span> ")
+      + label + (extra ? " <span class='muted'>— " + extra + "</span>" : "");
+    ul.appendChild(li);
+  });
+
+  const body =
+    "RECONSTRUCTION RECORD\n" +
+    "Screen version: " + SCREEN_VERSION + "\n" +
+    "Committed at (UTC): " + state.committedAt + "\n" +
+    "Finished at (UTC): " + state.finishedAt + "\n" +
+    "Scenario: hot 800 K, cold 300 K\n" +
+    "Route: " + state.route + "\n" +
+    "Arm: coordinator only — not in the marker copy\n" +
+    "Original prediction: " + state.predText + "\n" +
+    "Original explanation: " + state.why0 + "\n" +
+    "Evidence shown (verbatim): " + state.evidence + "\n" +
+    "Assumption identified: " + state.assumeLabel + " [" + (state.assume || "none") + "]\n" +
+    "Diagnosis: " + state.diag + "\n" +
+    "Revised explanation: " + state.why1 + "\n" +
+    "What the old explanation missed: " + state.missed + "\n" +
+    "What survived: " + state.survived + "\n" +
+    "New prediction: " + state.newPred + "\n" +
+    "Refutation condition: " + state.falsify + "\n" +
+    "Word overlap original vs revised: " + sim.toFixed(2) + "\n" +
+    "Longest copied run from original: " + run + " words\n" +
+    "Longest copied run from evidence: " + evRun + " words\n" +
+    "Mechanical checks passed: " + passed + " of " + checks.length + "\n";
+  $("record").textContent = body +
+    "Content hash (FNV-1a 32-bit, not cryptographic): " + fnv1a(body) + "\n";
+
+  $("note").textContent =
+    "The checks above are mechanical. They cannot tell whether the new explanation is good. " +
+    "A marker still reads the two explanations together. No model is scored against an answer key.";
+  unlock("s7");
+  saveDraft();
+  window.scrollTo({ top: $("s7").offsetTop - 20, behavior: "smooth" });
+};
+
+$("copy").onclick = () => {
+  navigator.clipboard.writeText($("record").textContent);
+  $("copy").textContent = "Copied";
+  clearDraft();
+  const n = $("draftNote");
+  if (n) { n.hidden = false; n.textContent = "Saved session cleared."; }
+};
+
+// Restore a draft after a refresh, then say so. No data leaves this tab.
+(function restoreDraft() {
+  if (!draftable()) return;
+  let d = null;
+  try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { return; }
+  if (!d || d.v !== SCREEN_VERSION) return;
+  Object.assign(state, d.state || {});
+  Object.keys(d.fields || {}).forEach(function (id) { if ($(id)) $(id).value = d.fields[id]; });
+  Object.keys(d.html || {}).forEach(function (id) {
+    if (!$(id)) return;
+    if (id === "missedLabel") $(id).textContent = d.html[id]; else $(id).innerHTML = d.html[id];
+  });
+  (d.unlocked || []).forEach(function (id) { if ($(id)) unlock(id); });
+  if (d.disabled) { ["pred", "why0", "commit"].forEach(function (id) { $(id).disabled = true; }); }
+  const n = $("draftNote");
+  if (n) {
+    n.hidden = false;
+    n.textContent = "Restored the session saved in this tab at " + d.savedAt +
+      ". It was never sent anywhere. Copy the record to clear it, or close the tab.";
+  }
+})();
+if (window && window.addEventListener) window.addEventListener("beforeunload", saveDraft);
+</script>
+</body>
+</html>

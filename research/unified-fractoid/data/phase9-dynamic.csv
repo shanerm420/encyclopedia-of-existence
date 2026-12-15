@@ -1,0 +1,6 @@
+"id","status","definition","persists","changes","examples","class"
+"Y1","Continuant","Persists through time and is wholly present at each time","yes","its attributes may change","A crystal, a cell, a person","ESTABLISHED"
+"Y2","Occurrent","Unfolds in time and is partially present at each time","no","yes","A vibration, a rewrite, a measurement","ESTABLISHED"
+"Y3","Configuration","Holds at a time; a snapshot of attributes and relations","at a time","between times","A machine state, a temperature field","PROPOSAL"
+"Y4","Transition","An occurrent that changes one configuration into another","no","yes","A push, an excitation, a rewrite step","PROPOSAL"
+"Y5","Disposition","A realizable attribute that may exist without manifesting","yes","on manifestation","Fragility, solubility, a function","ESTABLISHED"

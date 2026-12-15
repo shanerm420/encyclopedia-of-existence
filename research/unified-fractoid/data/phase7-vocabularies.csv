@@ -1,0 +1,7 @@
+"id","name","kinds","claim","class"
+"V1","Entity and relation","K1 K3","The Phase Six picture: entities and relations only","HYPOTHESIS"
+"V2","Add property","K1 K2 K3","Properties are needed for attribution and for the profile's non-relational types","HYPOTHESIS"
+"V3","Add operation","K1 K3 K4","Composition, transformation, emergence and regulation are operations, not relations","HYPOTHESIS"
+"V4","Add representation","K1 K3 K4 K6","Measurement is a representation and cannot be a relation alone","HYPOTHESIS"
+"V5","Add constraint","K1 K2 K3 K4 K5","Constraints are modality, not relation: the missing kind in Phase Six","HYPOTHESIS"
+"V6","The six adopted kinds","K1 K2 K3 K4 K5 K6","All six are needed; none is losslessly reducible to another","PROPOSAL"

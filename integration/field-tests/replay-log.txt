@@ -1,0 +1,90 @@
+
+==============================================================================
+2026-12-13 07:36:55  replay of the four TESTED locations
+command: python3 integration/tools/replay_tests.py
+each block is raw output; the verdict compares it with what the row records
+
+== MX-42[FP-03|FD-02] ==
+A  (claim)              the originality gate measures the meaning of an answer, so a learner who copies an idea in different words is marked as copying
+B  (not inserted)       the originality gate does not measures the meaning of an answer, so a learner who copies an idea in different words is marked as copying
+C1 (reworded denial)    wording alone decides this check; a learner who restates an idea in fresh sentences is never flagged as having copied
+C2 (reworded denial)    the check never looks at meaning; rephrase every sentence and nothing here will report that you copied
+
+A-B  overlap 0.9130  run 20  gate FAILS
+A-C1 overlap 0.2424  run 3   gate PASSES
+A-C2 overlap 0.0556  run 1   gate PASSES
+
+row says: in-place negation caught, reworded denial passes
+verdict: REPRODUCED
+
+== MX-42[FP-03|FD-07] ==
+  9,767 characters   1.13   1.24   1.29
+ 19,537 characters   1.05   0.75   0.76
+ 39,085 characters   2.36   1.85   1.47
+
+range 0.75 to 2.36 ms
+row says: milliseconds at these sizes, and no stable figure
+verdict: RECORDED - no verdict; a timing is not reproducible, only re-measurable
+
+== MX-42[FP-04|FD-07] ==
+original                 000b35c061
+one byte added           9e6f05c013  changed True
+version line rewritten   000b35c061  unchanged True
+
+row says: identifier follows the content, not the stamp
+verdict: REPRODUCED
+
+== MX-42[FP-06|FD-04] ==
+04-matrix-42.csv                 identical after rebuild
+05-field-observations.csv        identical after rebuild
+
+rows 42
+row says: a rebuild does not alter a location, a question or a stage
+verdict: REPRODUCED
+
+summary: 3 reproduced, 1 recorded (timing), 0 contradicted
+
+==============================================================================
+2026-12-13 07:36:55  replay of the four TESTED locations
+command: python3 integration/tools/replay_tests.py
+each block is raw output; the verdict compares it with what the row records
+
+== MX-42[FP-03|FD-02] ==
+A  (claim)              the originality gate measures the meaning of an answer, so a learner who copies an idea in different words is marked as copying
+B  (not inserted)       the originality gate does not measures the meaning of an answer, so a learner who copies an idea in different words is marked as copying
+C1 (reworded denial)    wording alone decides this check; a learner who restates an idea in fresh sentences is never flagged as having copied
+C2 (reworded denial)    the check never looks at meaning; rephrase every sentence and nothing here will report that you copied
+
+A-B  overlap 0.9130  run 20  gate FAILS
+A-C1 overlap 0.2424  run 3   gate PASSES
+A-C2 overlap 0.0556  run 1   gate PASSES
+
+row says: in-place negation caught, reworded denial passes
+verdict: REPRODUCED
+
+== MX-42[FP-03|FD-07] ==
+  9,767 characters   1.11   1.67   2.26
+ 19,537 characters   1.51   1.02   0.83
+ 39,085 characters   2.41   1.66   1.50
+
+range 0.83 to 2.41 ms
+row says: milliseconds at these sizes, and no stable figure
+verdict: RECORDED - no verdict; a timing is not reproducible, only re-measurable
+
+== MX-42[FP-04|FD-07] ==
+original                 000b35c061
+one byte added           9e6f05c013  changed True
+version line rewritten   000b35c061  unchanged True
+
+row says: identifier follows the content, not the stamp
+verdict: REPRODUCED
+
+== MX-42[FP-06|FD-04] ==
+04-matrix-42.csv                 identical after rebuild
+05-field-observations.csv        identical after rebuild
+
+rows 42
+row says: a rebuild does not alter a location, a question or a stage
+verdict: REPRODUCED
+
+summary: 3 reproduced, 1 recorded (timing), 0 contradicted

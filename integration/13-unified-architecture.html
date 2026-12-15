@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unified architecture — what is established and what is not</title>
+<!--
+  One page, one diagram, one rule: every line carries its evidence class.
+  A line is never drawn for a relationship the evidence does not support; those
+  pairs are listed in "Not drawn, and why" so their absence is visible rather
+  than implied.
+  Data is in #graph-data so that check_package.py can test it.
+-->
+<style>
+  :root { --ink:#12181f; --muted:#5b6673; --line:#c9d2dc; --paper:#f7f9fb; --card:#fff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { padding:22px 24px 10px; max-width:1400px; margin:0 auto; }
+  h1 { font-size:1.45rem; margin:0 0 6px; letter-spacing:-.01em; }
+  .lede { margin:0; color:var(--muted); max-width:80ch; }
+  main { max-width:1400px; margin:0 auto; padding:0 24px 48px; }
+  .rule { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; background:var(--card);
+          border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin:14px 0; }
+  .rule p { margin:0; color:var(--muted); font-size:.85rem; max-width:56ch; }
+  .legend { display:flex; flex-wrap:wrap; gap:8px; margin:0; padding:0; list-style:none; }
+  .legend button { display:flex; align-items:center; gap:7px; cursor:pointer; background:#fff;
+      border:1px solid var(--line); border-radius:999px; padding:5px 11px; font:inherit;
+      font-size:.8rem; color:var(--ink); }
+  .legend button[aria-pressed="true"] { background:#eef4fb; border-color:#9db8d6; }
+  .legend button[aria-pressed="false"] { opacity:.42; }
+  .swatch { width:26px; height:0; border-top-width:3px; border-top-style:solid; display:inline-block; }
+  .count { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; }
+  @media (max-width:1040px) { .layout { grid-template-columns:1fr; } }
+  .stage { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:6px;
+           overflow-x:auto; }
+  svg { display:block; width:100%; height:auto; min-width:760px; }
+  @media (max-width:1040px) { svg { min-width:900px; } }
+  .node rect { fill:#fff; stroke:var(--line); stroke-width:1.5; }
+  .node:hover rect, .node:focus rect { stroke:#2b6cb0; stroke-width:2; }
+  .node:focus { outline:none; }
+  .node.sel rect { stroke:#1f4e8c; stroke-width:2.5; }
+  .node .lbl { font:600 14px/1.2 inherit; fill:var(--ink); }
+  .node .sub { font:11.5px/1.25 inherit; fill:var(--muted); }
+  .node .cls { font:600 9.5px/1 inherit; letter-spacing:.06em; text-transform:uppercase; }
+  .edge { fill:none; stroke-width:2.2; }
+  .edge.hidden { display:none; }
+  .elabel { font:10.5px/1 inherit; fill:var(--muted); paint-order:stroke; stroke:#fff; stroke-width:3.5px; }
+  .cell { fill:#e3e9ef; }
+  .cell.on { fill:#14663f; }
+  aside { display:flex; flex-direction:column; gap:12px; }
+  .panel { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .panel h2 { font-size:.92rem; margin:0 0 8px; }
+  .panel p { margin:0 0 8px; font-size:.86rem; color:var(--muted); }
+  .panel p:last-child { margin-bottom:0; }
+  .panel dl { margin:0; font-size:.84rem; }
+  .panel dt { color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; margin-top:8px; }
+  .panel dd { margin:2px 0 0; }
+  .badge { display:inline-block; font-size:.72rem; font-weight:600; letter-spacing:.06em;
+           text-transform:uppercase; padding:2px 7px; border-radius:999px; border:1px solid; }
+  table { width:100%; border-collapse:collapse; font-size:.82rem; }
+  th, td { text-align:left; padding:6px 8px; border-bottom:1px solid #e8edf2; vertical-align:top; }
+  th { font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); }
+  .absent li { font-size:.82rem; color:var(--muted); margin-bottom:6px; }
+  .absent b { color:var(--ink); }
+  .tab { margin-top:16px; }
+  details summary { cursor:pointer; font-weight:600; font-size:.9rem; padding:6px 0; }
+  .hint { font-size:.78rem; color:var(--muted); margin:6px 0 0; }
+  code { font-size:.84em; background:#eef2f6; padding:1px 5px; border-radius:4px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>One architecture, and the evidence for each line</h1>
+  <p class="lede">Six operations, seven aspects, thirteen principalities, forty-two intersections, five structural
+  levels, the 6/7 polarity, V1–V8, four transformations, the 0–13 cycle and the event coordinates — on one page.
+  Every line has an evidence class. A relationship the evidence does not support is not drawn; it is listed in
+  <em>Not drawn, and why</em>, so that its absence is visible and not implied by a gap.</p>
+</header>
+
+<main>
+  <div class="rule">
+    <ul class="legend" id="legend" aria-label="Evidence classes. Press to show or hide that class."></ul>
+    <p><strong>Read the line, not the layout.</strong> A solid line is arithmetic or an owner statement. A long
+    dash is derived from those. A short dash is this package's inference. A dotted line is a candidate or an
+    unresolved question. Red is contradicted. Position on the page does not mean connection: two boxes may sit
+    side by side and share no line. No line is <em>recovered</em>, because recovered facts are about the record,
+    not relations between elements; the class is in the legend with a count of zero.</p>
+  </div>
+
+  <div class="layout">
+    <div class="stage">
+      <svg id="map" viewBox="0 0 1240 630" role="group" aria-labelledby="mapTitle">
+        <title id="mapTitle">Unified architecture diagram with evidence classes</title>
+        <g id="edges"></g>
+        <g id="nodes"></g>
+        <g id="elabels"></g>
+      </svg>
+      <p class="hint">Select a box for its class, source and open question. The table below the diagram has the
+      same content for keyboard and screen-reader use.</p>
+    </div>
+
+    <aside>
+      <div class="panel" id="detail" aria-live="polite">
+        <h2>How to read this</h2>
+        <p>Select a box. The panel shows what the element is, which class it carries, where the class comes from,
+        and what is still unknown.</p>
+        <p>The diagram has <span id="nNodes">0</span> boxes and <span id="nEdges">0</span> lines. It also lists
+        <span id="nAbsent">0</span> possible relationships that are deliberately <em>not</em> drawn.</p>
+      </div>
+      <div class="panel absent">
+        <h2>Not drawn, and why</h2>
+        <ul id="absentList"></ul>
+      </div>
+      <div class="panel">
+        <h2>The three biggest gaps</h2>
+        <p><strong>Names.</strong> The six operations have no name in any commit. The field is complete as a form
+        and empty as content: 42 questions, 0 answers.</p>
+        <p><strong>Definitions.</strong> Twelve principalities have owner labels and no definitions. The ordinal
+        reading is the leading candidate, not a definition.</p>
+        <p><strong>Experiment.</strong> No architectural statement is experimentally verified. Every test in this
+        repository checks software, not the model.</p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="panel tab">
+    <h2>Every line, in words</h2>
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>Relationship</th><th>Class</th><th>What it does not show</th></tr></thead>
+      <tbody id="edgeTable"></tbody>
+    </table>
+    <p class="hint">Counts by class: <span id="census"></span></p>
+  </div>
+
+  <details class="panel tab">
+    <summary>All 42 cells, by status</summary>
+    <p>The field is <code>6 × 7 = 42</code>. Every cell holds a question, two dependencies and a failure mode.
+    None holds an answer. Three are partially instantiated in the built screens; the grid marks those three.</p>
+    <table>
+      <thead><tr><th>Status</th><th>Count</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>QUESTION</td><td>42</td><td>the cell's question is stated; no proposed answer exists</td></tr>
+        <tr><td>PROVISIONAL / TESTED / FILLED</td><td>0</td><td>no cell has been promoted</td></tr>
+        <tr><td>INSTANCE</td><td>3</td><td>the software already performs an operation on an aspect; this is not an answer</td></tr>
+      </tbody>
+    </table>
+  </details>
+</main>
+
+<script type="application/json" id="graph-data">
+{
+  "classes": {
+    "OWNER":       {"label": "Owner-defined", "color": "#1f4e8c", "dash": "", "meaning": "the owner stated it, in a record or an instruction"},
+    "MATH":        {"label": "Mathematical", "color": "#14663f", "dash": "", "meaning": "arithmetic, recomputed by check_numbers.py"},
+    "RECOVERED":   {"label": "Recovered", "color": "#6b7280", "dash": "", "meaning": "a checked fact about the record; no line uses it, because it is not a relation between elements"},
+    "DERIVED":     {"label": "Derived", "color": "#0f766e", "dash": "10 5", "meaning": "follows from owner and mathematical premises by written steps"},
+    "INFERRED":    {"label": "Inferred", "color": "#b45309", "dash": "4 5", "meaning": "this package's reading; it may be wrong"},
+    "CANDIDATE":   {"label": "Candidate", "color": "#7c3aed", "dash": "2 6", "meaning": "a proposed assignment awaiting a ruling"},
+    "UNRESOLVED":  {"label": "Unresolved", "color": "#94a3b8", "dash": "2 4", "meaning": "evidence absent or insufficient"},
+    "CONTRADICTED":{"label": "Contradicted", "color": "#b91c1c", "dash": "", "meaning": "conflicts with established evidence"}
+  },
+  "nodes": [
+    {"id": "n6", "label": "6 operations", "sub": "six slots, no names", "cls": "CANDIDATE", "x": 30, "y": 96, "w": 190, "h": 112,
+     "detail": "The count is the owner's working hypothesis. No name exists in any of the nine commits. Six required functions are derived from the architecture, and H-01 assigns the owner's six-term method as a candidate. Prediction P-1 says they pair as three pairs.",
+     "source": "src/framework/architecture-working-map.md §1; integration/02-registers.md §1"},
+    {"id": "n7", "label": "7 aspects", "sub": "three pairs and one unpaired", "cls": "OWNER", "x": 1020, "y": 96, "w": 190, "h": 112,
+     "detail": "The seven names were supplied and marked a working scaffold. The pairing is inferred: subject/object, inside/outside, potential/actual, with Time unpaired. The record warns that complementarity is not established.",
+     "source": "src/framework/integrated-architecture.md §2.3; integration/01-unified-model.md §3"},
+    {"id": "n13", "label": "13 principalities", "sub": "the union of the two axes", "cls": "MATH", "x": 395, "y": 24, "w": 205, "h": 92,
+     "detail": "Thirteen is the size of the union of the two disjoint axes: six operations plus seven aspects. That is a counting fact about these two lists, not a new structure. The owner also states that thirteen is the culmination and integration of six and seven.",
+     "source": "integration/10-model-investigations.md §1.2; src/framework/architecture-working-map.md §1"},
+    {"id": "nP13", "label": "P-13", "sub": "not the last of thirteen equals", "cls": "OWNER", "x": 640, "y": 300, "w": 205, "h": 100,
+     "detail": "The Thirteenth holds the nine-step chain from intention to reconstruction and the ten consequence cases. Two mechanisms survive: a medium that carries the record, and an integrator that operates on the twelve. The owner's verbs fit the integrator better; neither is established.",
+     "source": "src/framework/thirteenth-principality.md; integration/10-model-investigations.md §1.4"},
+    {"id": "nOrd", "label": "12 ordinals?", "sub": "the leading reading of the labels", "cls": "CANDIDATE", "x": 640, "y": 168, "w": 205, "h": 100,
+     "detail": "Nine of the twelve owner labels are specific to their position, and five name a number or count that matches: PERFECT NUMBER at 6, FOUNDATIONAL DIMENSIONS at 7, THREEFOLD COMPLETION at 9, DECAD at 10, BEYOND TEN at 11. The simplest reading is that the labels name the character of each count from one to twelve. Not a definition.",
+     "source": "integration/10-model-investigations.md §3.3"},
+    {"id": "n42", "label": "42 intersections", "sub": "42 questions, 0 answers", "cls": "MATH", "x": 395, "y": 168, "w": 205, "h": 190,
+     "detail": "The field is six rows by seven columns. Each cell asks what one operation does to one aspect, names two dependencies and states what fails when the operation is absent. Three cells are partially instantiated in the built screens. 42 is pronic; it is not triangular.",
+     "source": "integration/04-matrix-42.md; integration/04-matrix-42.csv"},
+    {"id": "n4", "label": "4 transformations", "sub": "3 changes + 1 coordination", "cls": "OWNER", "x": 1020, "y": 268, "w": 190, "h": 130,
+     "detail": "Transformance, Transformation, Transcendence, Transalignment. Four kinds of change, exclusive as descriptions rather than as events: one event can carry a primary and a secondary type. The borrowed-capability case is Transformance for the user, not Transcendence.",
+     "source": "src/framework/architecture-working-map.md §2; integration/11-mathematics-and-boundaries.md §4"},
+    {"id": "npol", "label": "6 / 7 polarity", "sub": "acentric versus centred", "cls": "OWNER", "x": 30, "y": 268, "w": 190, "h": 130,
+     "detail": "The owner states six is negative and seven positive. Read structurally, six is acentric: three pairs with no fixed point. Seven is centred: three pairs plus one unpaired member. The moral step is not taken, because it needs an agent, a norm and a consequence that the architecture does not supply.",
+     "source": "src/framework/architecture-working-map.md §1; integration/10-model-investigations.md §4.3"},
+    {"id": "ncycle", "label": "Cycle 0 → 13 → ∞ → 0", "sub": "a spiral that keeps a record", "cls": "OWNER", "x": 30, "y": 452, "w": 340, "h": 148,
+     "detail": "Zero is potential, not absence; infinity is continuation; the return to zero keeps a record, which is what makes regeneration different from repetition. The spiral is inferred. Positions 1 to 13 cannot be matched one-to-one to the field, because 42 is not a multiple of 13.",
+     "source": "cycle-1 instruction, OWNER-STATED; integration/01-unified-model.md §7.3"},
+    {"id": "nevent", "label": "Event (t, p, a, o)", "sub": "a situation, not an ontology", "cls": "DERIVED", "x": 395, "y": 404, "w": 205, "h": 150,
+     "detail": "Measured time, place, the actualising act, the observer. The four coordinates fill the seven aspects exactly. They describe a situation, not an event: a cause, a norm, a second subject and a relation between units are not among them.",
+     "source": "recovery/04-present-time-place.md §4; integration/10-model-investigations.md §7"},
+    {"id": "nv", "label": "V1–V8", "sub": "arithmetic only", "cls": "MATH", "x": 1020, "y": 452, "w": 190, "h": 148,
+     "detail": "Eight identities, all recomputed. V1 is 91 = T(13) = H(7) and holds for every n, so it carries no information about why 13 and 7 are used. V2 is 365 = 4·91 + 1 = 13² + 14²; the figure it describes has 13 rings and 4 quadrants by construction. No identity attaches a structure to 91 or 365, so no line leaves this box.",
+     "source": "integration/03-transformations-mathematics.md §2; integration/11-mathematics-and-boundaries.md §1"},
+    {"id": "ngrid", "label": "13 × 13 audit grid", "sub": "not the native matrix", "cls": "CONTRADICTED", "x": 640, "y": 470, "w": 205, "h": 96,
+     "detail": "The audit used a 13 × 13 grid that pairs principalities with principalities. The registry withdraws that reading: the native matrix is six processes by seven aspects, and the two matrices are not the same object. Both may exist; merging them is a category error.",
+     "source": "src/framework/registry.md revision 6; integration/01-unified-model.md §5"}
+  ],
+  "edges": [
+    {"from": "n6", "to": "n42", "label": "rows", "cls": "MATH", "note": "six rows, from the count's factor", "limits": "proves the row count, not that any row has content"},
+    {"from": "n7", "to": "n42", "label": "columns", "cls": "MATH", "note": "seven columns, from the count's factor", "limits": "proves the column count, not the column meanings"},
+    {"from": "n6", "to": "n13", "label": "6 + 7", "cls": "MATH", "note": "the sum, and the union of the two disjoint lists", "limits": "a sum is always available; the union is the informative part"},
+    {"from": "n7", "to": "n13", "label": "6 + 7", "cls": "MATH", "note": "the sum, and the union of the two disjoint lists", "limits": "same"},
+    {"from": "n6", "to": "npol", "label": "negative", "cls": "OWNER", "note": "the owner's symbolism, stated as his principle", "limits": "does not make any operation or person evil"},
+    {"from": "n7", "to": "npol", "label": "positive", "cls": "OWNER", "path": "M1115,96 L1115,16 L250,16 L250,333 L220,333", "lx": 720, "ly": 12,
+     "note": "the owner's symbolism, stated as his principle", "limits": "same"},
+    {"from": "n13", "to": "nP13", "label": "member", "cls": "OWNER", "path": "M600,116 L620,116 L620,350 L640,350", "lx": 620, "ly": 284,
+     "note": "P-13 is named, and is explicitly not a peer of the twelve", "limits": "does not say what P-13 does"},
+    {"from": "n13", "to": "nOrd", "label": "labels 1–12", "cls": "CANDIDATE", "note": "the twelve labels match the twelve ordinals", "limits": "a reading of working labels, not a definition"},
+    {"from": "nP13", "to": "n4", "label": "participates", "cls": "INFERRED", "lx": 940, "ly": 372, "note": "a working role in the working map", "limits": "no worked instance of the participation"},
+    {"from": "n13", "to": "ncycle", "label": "position 13", "cls": "OWNER", "path": "M395,90 L310,90 L310,452", "lx": 316, "ly": 300,
+     "note": "thirteen is the integration position of the cycle", "limits": "the positions 0 and infinity are not in the thirteen"},
+    {"from": "ncycle", "to": "n42", "label": "traverses", "cls": "UNRESOLVED", "note": "the cycle must traverse the field; no partition exists", "limits": "the mechanism of traversal is not established"},
+    {"from": "n42", "to": "n4", "label": "change occurs across", "cls": "OWNER", "lx": 910, "ly": 300, "note": "the owner states the four describe how change occurs across the architecture", "limits": "does not assign a transformation to any cell"},
+    {"from": "nevent", "to": "n7", "label": "coordinates fill the aspects", "cls": "DERIVED", "path": "M497,554 L497,598 L990,598 L990,180 L1020,180", "lx": 800, "ly": 612,
+     "note": "1 + 2 + 2 + 2 = 7", "limits": "both lists were built by this project, so this is consistency, not independent evidence"},
+    {"from": "ngrid", "to": "n42", "label": "read as the native matrix", "cls": "CONTRADICTED", "path": "M845,500 L872,500 L872,140 L600,140 L600,168", "lx": 872, "ly": 462, "note": "the audit's 13 × 13 grid is a different object", "limits": "the registry withdraws this reading"}
+  ],
+  "absent": [
+    {"a": "12 principalities", "b": "42 cells", "why": "no partition exists, and the leading reading makes the principalities count-characters rather than regions. A line here would invent a structure."},
+    {"a": "4 transformations", "b": "6 operations", "why": "the mapping is many-to-many: six procedures produce four kinds of outcome. A one-to-one line would be false, so the relation is stated in words in 10 §5.3."},
+    {"a": "V1–V8", "b": "the principalities", "why": "the identities are arithmetic. No record names a structure with 91 or 365, and the arithmetic does not supply one."},
+    {"a": "P-13", "b": "the 42 cells", "why": "the owner says P-13 operates across the field, but no cell has a recorded P-13 operation. Drawing it would suggest the mechanism is known."},
+    {"a": "the cycle", "b": "21 of the 21 cell pairs", "why": "the cycle traverses the field as a whole; it has no per-cell assignment. Only the whole-field traversal is shown."},
+    {"a": "V1–V8", "b": "13, 7 and 42", "why": "no line leaves the V1–V8 box, and that is the finding: the eight identities are arithmetic. V1 holds for every n, and no record names a structure with 91 or 365. A line here would show support that does not exist."}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  const data = JSON.parse(document.getElementById("graph-data").textContent);
+  const cls = data.classes;
+  const svgNS = "http://www.w3.org/2000/svg";
+  const edgesG = document.getElementById("edges");
+  const labelsG = document.getElementById("elabels");
+  const nodesG = document.getElementById("nodes");
+  const hidden = new Set();
+  const nodeById = {};
+  const edges = data.edges.slice();
+  data.nodes.forEach(n => { nodeById[n.id] = n; });
+
+  function el(name, attrs) {
+    const e = document.createElementNS(svgNS, name);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  function edgeGeometry(a, b) {
+    const ax = a.x + a.w / 2, ay = a.y + a.h / 2;
+    const bx = b.x + b.w / 2, by = b.y + b.h / 2;
+    const dx = bx - ax, dy = by - ay;
+    if (Math.abs(dx) > Math.abs(dy) * 1.15) {
+      const sx = dx > 0 ? a.x + a.w : a.x;
+      const tx = dx > 0 ? b.x : b.x + b.w;
+      return { d: "M" + sx + "," + ay + " L" + tx + "," + by, lx: (sx + tx) / 2, ly: (ay + by) / 2 - 4 };
+    }
+    const sy = dy > 0 ? a.y + a.h : a.y;
+    const ty = dy > 0 ? b.y : b.y + b.h;
+    return { d: "M" + ax + "," + sy + " L" + bx + "," + ty, lx: (ax + bx) / 2, ly: (sy + ty) / 2 - 4 };
+  }
+
+  edges.forEach((e, i) => {
+    const a = nodeById[e.from], b = nodeById[e.to];
+    const c = cls[e.cls];
+    const g = e.path ? { d: e.path, lx: e.lx, ly: e.ly } : edgeGeometry(a, b);
+    const path = el("path", {
+      d: g.d, class: "edge", stroke: c.color, "stroke-dasharray": c.dash,
+      "data-class": e.cls, "data-i": i, "stroke-linecap": "round"
+    });
+    edgesG.appendChild(path);
+    const t = el("text", { x: g.lx, y: g.ly, class: "elabel", "text-anchor": "middle", "data-i": i });
+    t.textContent = e.label;
+    labelsG.appendChild(t);
+  });
+
+  // ---- the 42-cell grid, inside the field box ---------------------------------
+  const n42 = nodeById["n42"];
+  const gx = n42.x + 16, gy = n42.y + 52, cw = 25, ch = 17;
+  const grid = el("g", { "aria-hidden": "true" });
+  for (let r = 0; r < 6; r++) {
+    for (let c = 0; c < 7; c++) {
+      const on = (r === 2 && c === 1) || (r === 0 && c === 4) || (r === 4 && c === 0);
+      grid.appendChild(el("rect", {
+        x: gx + c * cw, y: gy + r * ch, width: cw - 3, height: ch - 3,
+        rx: 2, class: "cell" + (on ? " on" : "")
+      }));
+    }
+  }
+  const cap = el("text", { x: gx, y: gy + 6 * ch + 11, class: "sub", "font-size": "10" });
+  cap.textContent = "3 instantiated in software";
+  grid.appendChild(cap);
+
+  // ---- nodes ------------------------------------------------------------------
+  data.nodes.forEach(n => {
+    const c = cls[n.cls];
+    const g = el("g", { class: "node", tabindex: "0", role: "button", "data-id": n.id, "data-class": n.cls });
+    g.appendChild(el("rect", { x: n.x, y: n.y, width: n.w, height: n.h, rx: 8 }));
+    if (n.id === "n42") g.appendChild(grid);
+    const lbl = el("text", { x: n.x + 14, y: n.y + 22, class: "lbl" });
+    lbl.textContent = n.label;
+    const sub = el("text", { x: n.x + 14, y: n.y + 40, class: "sub" });
+    sub.textContent = n.sub;
+    const badge = el("text", { x: n.x + 14, y: n.y + n.h - 10, class: "cls", fill: c.color });
+    badge.textContent = c.label;
+    g.appendChild(lbl); g.appendChild(sub); g.appendChild(badge);
+    g.addEventListener("click", () => showNode(n));
+    g.addEventListener("keydown", ev => {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); showNode(n); }
+    });
+    nodesG.appendChild(g);
+  });
+
+  // ---- legend -----------------------------------------------------------------
+  const legend = document.getElementById("legend");
+  Object.keys(cls).forEach(k => {
+    const c = cls[k];
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-pressed", "true");
+    b.dataset.cls = k;
+    const sw = document.createElement("span");
+    sw.className = "swatch";
+    sw.style.borderTopColor = c.color;
+    sw.style.borderTopStyle = c.dash ? "dashed" : "solid";
+    const name = document.createElement("span");
+    name.textContent = c.label;
+    const count = document.createElement("span");
+    count.className = "count";
+    count.textContent = edges.filter(e => e.cls === k).length;
+    b.appendChild(sw); b.appendChild(name); b.appendChild(count);
+    b.addEventListener("click", () => {
+      const on = b.getAttribute("aria-pressed") === "true";
+      b.setAttribute("aria-pressed", String(!on));
+      if (on) hidden.add(k); else hidden.delete(k);
+      applyFilter();
+    });
+    li.appendChild(b);
+    legend.appendChild(li);
+  });
+
+  function applyFilter() {
+    edgesG.querySelectorAll("path.edge").forEach(p => {
+      p.classList.toggle("hidden", hidden.has(edges[+p.dataset.i].cls));
+    });
+    labelsG.querySelectorAll("text").forEach(t => {
+      t.style.display = hidden.has(edges[+t.dataset.i].cls) ? "none" : "";
+    });
+  }
+
+  // ---- detail -----------------------------------------------------------------
+  const detail = document.getElementById("detail");
+  function showNode(n) {
+    const c = cls[n.cls];
+    document.querySelectorAll("g.node").forEach(g => g.classList.toggle("sel", g.dataset.id === n.id));
+    detail.innerHTML =
+      '<h2 tabindex="-1">' + n.label + '</h2>' +
+      '<p><span class="badge" style="color:' + c.color + ';border-color:' + c.color + '">' + c.label + '</span></p>' +
+      '<p>' + n.detail + '</p>' +
+      '<dl><dt>Class means</dt><dd>' + c.meaning + '</dd>' +
+      '<dt>Source</dt><dd>' + n.source + '</dd>' +
+      '<dt>What is still unknown</dt><dd>See the class. A candidate is not a definition; an inferred relation is not a fact.</dd></dl>';
+    detail.querySelector("h2").focus();
+  }
+
+  // ---- tables -----------------------------------------------------------------
+  const tbody = document.getElementById("edgeTable");
+  edges.forEach(e => {
+    const tr = document.createElement("tr");
+    const a = nodeById[e.from], b = nodeById[e.to];
+    tr.innerHTML = "<td>" + a.label + "</td><td>" + b.label + "</td><td>" + e.note +
+      "</td><td><span class='badge' style='color:" + cls[e.cls].color + ";border-color:" + cls[e.cls].color + "'>" +
+      cls[e.cls].label + "</span></td><td>" + e.limits + "</td>";
+    tbody.appendChild(tr);
+  });
+
+  const absent = document.getElementById("absentList");
+  data.absent.forEach(x => {
+    const li = document.createElement("li");
+    li.innerHTML = "<b>" + x.a + " ↔ " + x.b + "</b>: " + x.why;
+    absent.appendChild(li);
+  });
+
+  const census = {};
+  Object.keys(cls).forEach(k => census[k] = 0);
+  edges.forEach(e => census[e.cls]++);
+  document.getElementById("census").textContent =
+    Object.keys(cls).map(k => cls[k].label + " " + census[k]).join(" · ");
+  document.getElementById("nNodes").textContent = data.nodes.length;
+  document.getElementById("nEdges").textContent = edges.length;
+  document.getElementById("nAbsent").textContent = data.absent.length;
+})();
+</script>
+</body>
+</html>

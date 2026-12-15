@@ -1,0 +1,70 @@
+{
+  "audit_date": "2026-12-13",
+  "repositories_found": 1,
+  "note": "One Git repository holds two project areas. No second repository, submodule or worktree checkout of a second project was found.",
+  "repository": {
+    "name": "freebuff-study-and-encyclopedia",
+    "path": "/workspace/chats/85ebc9324b1bade1c808de38",
+    "git_root": "/workspace/chats/85ebc9324b1bade1c808de38",
+    "branch": "freebuff/85ebc9324b1bade1c808de38",
+    "head": "3cd708d9c5ab23bc96b736ae58b6b4f2f376e147",
+    "head_short": "3cd708d",
+    "head_utc": "2026-12-13 07:37:28 +0000",
+    "head_author": "Buffy",
+    "tracked_files": 411,
+    "working_tree": "?? audit/2026-12-13/",
+    "tags": [
+      {
+        "name": "audit-baseline-2026-12-12",
+        "target": "8cadd702fb1edd06474fda18ba7c36ba32329369"
+      },
+      {
+        "name": "closure-start-2026-12-12",
+        "target": "f12fbf8b51ebb237d613a7fcaa8d67b1851de906"
+      }
+    ],
+    "branches": [
+      "freebuff-base e9cefd7",
+      "freebuff/85ebc9324b1bade1c808de38 3cd708d"
+    ],
+    "remotes": [],
+    "submodules": [],
+    "worktrees": [
+      "worktree /workspace/repo.git",
+      "bare",
+      "",
+      "worktree /workspace/chats/85ebc9324b1bade1c808de38",
+      "HEAD 3cd708d9c5ab23bc96b736ae58b6b4f2f376e147",
+      "branch refs/heads/freebuff/85ebc9324b1bade1c808de38",
+      ""
+    ],
+    "commits_total": 20,
+    "size": "8.3 MiB working tree; 6.73 MiB loose Git objects",
+    "project_areas": {
+      "FreeBuff research study": [
+        "research/architecture/ (protocol, marker packet, control pack, reviews)",
+        "prototype/ (two screens, harness, score core, stamp tool)",
+        "audit/2026-12-12/ (defect register, repairs, verdicts)"
+      ],
+      "Encyclopedia of Existence": [
+        "integration/ (42-cell field, generators, reports)",
+        "recovery/ (architectural recovery set)",
+        "registry/ (principalities and matrix)",
+        "framework/, src/framework/, content/principalities/"
+      ],
+      "shared": [
+        "audit/, corpus/, verified-corpus/, root scratch files"
+      ]
+    }
+  },
+  "identity_basis": [
+    "A single .git directory at the repository root; no nested .git.",
+    "One linear history: every commit except the root has exactly one parent.",
+    "README.md describes the whole work; research/ and integration/ do not carry separate version-control metadata.",
+    "The two areas use different baselines in their reports but share this HEAD."
+  ],
+  "cannot_determine": [
+    "Whether a separate copy of either project exists outside this workspace.",
+    "Whether earlier work existed before the first import commit e9cefd7."
+  ]
+}

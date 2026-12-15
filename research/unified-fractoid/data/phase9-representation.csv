@@ -1,0 +1,7 @@
+"id","domain","vehicle","content","referent","convention","interpreter","context","verdict","reason","class"
+"L1","Language","Utterance or written string","Proposition","Object or situation","Grammar and lexicon","Speaker or hearer","Shared situation","preserved","All six roles are filled; the interpreter is a person","ESTABLISHED for the roles; PROPOSAL for the schema"
+"L2","Mathematical notation","Symbol string","Structure or proof","Abstract object","Syntax and semantics","Mathematician","Proof context","preserved","The referent is abstract, and the schema admits it","ESTABLISHED"
+"L3","Maps","Marks on paper or pixels","Spatial layout","Terrain","Cartographic convention","Map reader","Scale and projection","preserved","The context role is explicit as scale and projection","ESTABLISHED"
+"L4","Scientific measurement","Instrument reading","Quantity value","Measurand","Unit and calibration","Operator or metrology community","Environmental conditions","preserved","The convention is the unit, and the interpreter is distributed","ESTABLISHED"
+"L5","Computer data","Bit pattern","Value or record","Modelled entity","Encoding and schema","Program","Machine state","preserved","The interpreter is a program, not a person","ESTABLISHED"
+"L6","Genetic information","DNA sequence","Protein or regulatory content","Organism and environment","Genetic code","Ribosome and cell","Cellular state","weakened","The content is not fixed by the sequence alone; the context role is needed for every domain","ESTABLISHED for the biology; PROPOSAL for the context role"

@@ -1,0 +1,31 @@
+id,structure,probe,claimed_held,audit_generous,audit_strict,agrees,class
+W01,two distinct atoms with a discrete topology,false,R01,R01,R01,true,TESTED
+W02,a three-element chain 0 < 1 < 2,false,R01 R02,R01 R02,R01 R02,true,TESTED
+W03,two closed intervals that touch at one point,false,R01 R04,R01 R04,R01 R04,true,TESTED
+W04,an interval and a subinterval,false,R01 R02 R03 R04,R01 R02 R03 R04,R01 R02 R03 R04,true,TESTED
+W05,a colour quality and the surface that bears it,false,R01 R06,R01 R06,R01 R06,true,TESTED
+W06,two sets with a bijection,false,R01 R09,R01 R09,R01 R09,true,TESTED
+W07,a set and its quotient by a partition,false,R01 R09 R11,R01 R09 R11,R01 R09 R11,true,TESTED
+W08,a finite group and its automorphism group,false,R01 R09 R10,R01 R09 R10,R01 R09 R10,true,TESTED
+W09,a statue and the clay that constitutes it,false,R01 R15,R01 R15,R01 R15,true,TESTED
+W10,an instance and its type,false,R01 R09 R16,R01 R09 R16,R01 R09 R16,true,TESTED
+W11,a thermostat and the heater it controls,false,R01 R09 R17,R01 R09 R17,R01 R09 R17,true,TESTED
+W12,a thermometer record and the body it measures,false,R01 R09 R18,R01 R09 R18,R01 R09 R18,true,TESTED
+W13,two ordered events with no causal link,false,R01 R19,R01 R19,R01 R19,true,TESTED
+W14,a bone lamella under load,false,R01 R06 R09 R12 R20,R01 R06 R09 R12 R20,R01 R06 R09 R12 R20,true,TESTED
+W15,two crystals with the same lattice type,false,R01 R21,R01 R21,R01 R21,true,TESTED
+W16,a switch and a lamp,false,R01 R07 R09,R01 R07 R09,R01 R07 R09,true,TESTED
+W17,a pipe with an inlet and an outlet,false,R01 R04 R08 R09,R01 R04 R08 R09,R01 R04 R08 R09,true,TESTED
+W18,a fibre bundle under equal load sharing,false,R01 R02 R05 R09 R11 R13,R01 R02 R05 R09 R11 R13,R01 R02 R05 R09 R11 R13,true,TESTED
+W19,a book on a shelf,false,R01 R14,R01 R14,R01 R14,true,TESTED
+W20,two blocks glued into one block with no new property,false,R01 R02 R05 R09,R01 R02 R05 R09,R01 R02 R05 R09,true,TESTED
+W21,a reservoir with a stored potential and no assigned function,false,R01 R06 R09 R12,R01 R06 R09 R12,R01 R06 R09 R12,true,TESTED
+W22,a spin system at its critical temperature,false,R01 R09 R11 R13,R01 R09 R11 R13,R01 R09 R11 R13,true,TESTED
+W23,a knife with a cutting function and no change of state,false,R01 R06 R20,R01 R06 R20,R01 R06 R20,true,TESTED
+W24,a record produced by a random generator and labelled as a measurement of a source,true,-,R01 R09 R18,R01 R09 R18,n/a,TESTED
+W25,"three lattices a, b, c with a similar to b and b similar to c but a not similar to c",true,-,R01 R21,R01 R21,n/a,TESTED
+W26,three blocks in contact in a heap,true,-,R01 R04,R01 R04,n/a,TESTED
+W27,"a thermostat that switches a heater on and off, with no target determination",true,-,R01 R07 R09,R01 R07 R09,n/a,TESTED
+W28,"a bare membership fact: a is an instance of T, with no determination",true,-,R01 R16,R01 R16,n/a,TESTED
+W29,"a set contained in a larger set, with no spatial boundary and no connection",true,-,R01 R02 R03,R01 R02,n/a,TESTED
+W30,"a mere sum of two blocks, with no determination from the parts to the whole",true,-,R01 R02 R05,R01 R02,n/a,TESTED

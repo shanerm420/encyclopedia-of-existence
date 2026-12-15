@@ -1,0 +1,7 @@
+"id","reading","example","category","temporal","identity","class"
+"O1","Mathematical operation","addition on the real numbers","abstract","atemporal","fixed by the definition","ESTABLISHED"
+"O2","Abstract computational operation","the transition function of a Turing machine","abstract","atemporal","fixed by the machine table","ESTABLISHED"
+"O3","Transformation rule","a rewrite rule in a term-rewriting system","abstract","atemporal","fixed by the rule schema","ESTABLISHED"
+"O4","Execution of an operation","one run of a program on one machine","occurrent","located in time","fixed by the run","ESTABLISHED"
+"O5","Measurement procedure","the procedure in one calibration","mixed","the procedure is atemporal; the measurement is located","the procedure by its specification; the measurement by its record","ESTABLISHED"
+"O6","Biological operation","transcription of one gene in one cell","occurrent","located in time","fixed by the molecular event","ESTABLISHED"

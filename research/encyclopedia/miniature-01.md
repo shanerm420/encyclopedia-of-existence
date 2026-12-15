@@ -79,9 +79,11 @@ The single most useful idea in this domain is not "energy" but **energy quality*
 η_max = 1 − Tc / Th        (temperatures in kelvin)
 ```
 
-**This is a hard limit, not an engineering shortfall.** A steam plant at 600 K exhausting at 300 K cannot exceed 50%, however well it is built. **In the United States in 2019 the conversion from fuel to electricity ran at about 37%**: 38 quads of energy went in and 14 quads of electricity came out, the rest leaving as waste heat. **Measured plant efficiency is 3,412 Btu per kWh divided by the plant's heat rate**; a heat rate of 10,500 Btu per kWh is 33%, and 7,500 is 45%.
+**This is a hard limit, not an engineering shortfall.** An illustrative plant with a hot reservoir at **800 K** and a cold reservoir at **300 K** cannot exceed `1 − 300/800 = 62.5%`, however well it is built. **Those are illustrative reservoir temperatures, not the measured temperatures of any real plant.** A real comparison must name the actual hot and cold reservoirs, their temperatures, and the thermodynamic model used.
 
-**Worked check:** `1 − 300/600 = 0.5`. A plant exhausting at 300 K from 900 K would be capped at `1 − 300/900 = 0.667`. **Class: MATHEMATICAL.** The arithmetic is mine; the ceiling is a theorem, not a calculation.
+**In the United States in 2019 the conversion from fuel to electricity ran at about 37%** (`C-ENERGY-007`, EIA, fleet-wide). That figure is **25.5 percentage points below the illustrative 62.5% ceiling**. **The 37% is a fleet-wide, fuel-to-electricity average, and the ceiling describes a hypothetical 800 K / 300 K plant.** The 25.5 points are therefore an arithmetic difference between two different objects. **They are not a measured plant-specific efficiency gap, and no single installation is being described.** The 37% comes from 38 quads of energy in and 14 quads of electricity out, the rest leaving as waste heat.
+
+**Worked check:** `1 − 300/800 = 0.625` for the illustrative pair, and `1 − 300/900 = 0.667` for a hotter source. **Class: ANALYTIC.** The arithmetic is mine; the ceiling is a theorem, not a calculation. **Revision 5 replaced a 600 K example, which gave 50%, because readers took it for plant data.**
 
 **4. Quality degrades, quantity does not.** Every real conversion turns some high-quality energy into low-quality heat. That heat still exists. It can no longer do the work.
 
@@ -97,7 +99,7 @@ The single most useful idea in this domain is not "energy" but **energy quality*
 | Net efficiency of human walking | roughly 20 to 25% | ESTABLISHED EXTERNAL — source not opened |
 | Photosynthetic conversion of sunlight to biomass | **ceiling 4.6% (C3) and 6.0% (C4)** at 30 °C and 380 ppm. **Achieved: about 2.4% and 3.7%** over a season, and 3.5% and 4.3% briefly. **The ceiling is 1.92 times the C3 yield and 1.62 times the C4 yield** | **CEILING ESTABLISHED; ACHIEVED VALUES ESTABLISHED EXTERNAL — source not opened** |
 
-**The ATP figure is the kind of number this project must not repeat carelessly.** It is quoted everywhere, it is probably in the right order, and **no one has measured it directly.**
+**The ATP figure is the kind of number this project must not repeat carelessly.** It is widely copied, it is probably in the right order, and **no source inspected for this chapter reports a direct measurement of it.** *(Revision 5: "quoted everywhere" is withdrawn, because no corpus and no frequency analysis support it. The negative is narrowed to the literature inspected.)*
 
 **The ATP yield per glucose is the fragile input.** Approximately **29 to 32** is the commonly cited range, and **it is a convention rather than a universal constant**: a 2017 treatment with different mechanistic assumptions reached **33.45**, and older texts print 36 or 38. **The yield depends on the organism, the ATP synthase structure, the proton shuttle used and the accounting assumptions.** So the mass estimate carries a range, and anyone who quotes a single kilogram figure has hidden a choice.
 

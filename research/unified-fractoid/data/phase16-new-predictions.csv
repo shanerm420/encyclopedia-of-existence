@@ -1,0 +1,5 @@
+"id","claim","cutoff","test","outcome","status"
+"N1","an integrated reading that adds only coverage scores a tie","2026-12-14","apply the frozen rule to a seventh system chosen before scoring","not yet run","open"
+"N2","a system with no physical scale has an empty scale part in the level field","2026-12-14","apply the level field to a mathematical or computational system not yet used","not yet run","open"
+"N3","no system among the six needs a fifth explanatory function","2026-12-14","score a seventh system on the four functions and record any function it needs","not yet run","open"
+"N4","mechanism and prediction stay below a correlation of 0.5 on new data","2026-12-14","score a new set of at least six systems and compute the six pairs","not yet run","open"

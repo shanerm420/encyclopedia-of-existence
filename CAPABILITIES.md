@@ -277,3 +277,16 @@ Every item in section 11 marked **Yes** waits for your explicit approval. I will
 | --- | --- | --- | --- |
 | 1 | `a968cc6` era | 12 December 2026 | First report: the GitHub connection, hosting, documents, file limits, the recommended workflow, and what was not done. |
 | 2 | this commit | 12 December 2026 | Adds sections 8 to 12: Freebuff skills and agents, project tooling and its gaps, the limits of auditing another system, the ranked recommendations, and the approval boundary. Sections 1 to 7 unchanged. |
+| 3 | this commit | 15 December 2026 | Appends section 14 status update: public repository, merged research history, tooling present, and unchanged limits. Sections 1 to 13 remain as written. |
+
+## 14. Status update — 15 December 2026
+
+By owner direction, the repository is now **public**. Sections 1 to 13 describe the verified state on 12 December 2026; this section records what changed and does not rewrite them.
+
+- Visibility changed from private to public on 15 December 2026. The repository description now names Shane Marshall as originating creator and principal architect.
+- `main` now merges the remote `framework/unintentional-consequences` history with the local research history. Neither history was discarded.
+- The tree now includes the framework records, cannabis research package, unified-fractoid research package, forensic audits, consistency checker and verification script, and the 15 December 2026 reconciliation record in `research/reconciliation-2026-12-15/`.
+- `scripts/verify.sh` and `scripts/consistency_check.py` now exist. Section 9 described the 12 December state and is superseded on this point.
+- Still absent or undecided: a licence, a public website, a dated edition, GitHub Pages, branch protection, and a repository-wide CI workflow. No chapter text exists.
+- The connected GitHub tools remain read-only for GitHub Actions. No tool in this connection starts a workflow run. This status update does not change that.
+

@@ -1,0 +1,7 @@
+"id","sense","question","relata","scale_type","one_place","derived","adds_value","covered_by","verdict","class"
+"L1","Physical scale","How large, long, massive or energetic is the item?","a quantity and a unit","ratio","yes","none","yes","none","Keep as a separate magnitude","ESTABLISHED"
+"L2","Mereological level","How many composition steps separate the item from a chosen base?","item; base; parthood","partial order","no","parthood and a base","no","mereology","Derived ordering; no new primitive","ESTABLISHED"
+"L3","Organizational level","Is the item an organized system whose parts are themselves organized systems?","system; constituents; organization","partial order","no","none","yes","none","Keep as a relation with a base","INFERENCE"
+"L4","Hierarchical level","Which item constrains or controls which?","governor; governed","directed graph","no","R17 regulation; P4 dependence","no","relation register","Directed relation, not a level","ESTABLISHED"
+"L5","Abstraction level","How much detail does this description keep?","description; target; detail set","ordinal","no","D4 representation schema","no","D4","Property of a representation","PROPOSAL"
+"L6","Emergent level","Does the whole have a property that the parts lack or do not determine?","property of the whole; properties of the parts; dependence","predicate","no","P5 determination and property novelty","claim","explanatory role","Explanatory claim, not an ordering","INFERENCE"

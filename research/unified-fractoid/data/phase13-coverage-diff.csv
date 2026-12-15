@@ -1,0 +1,5 @@
+"id","system","cell","phase12","phase13","reason","disposition"
+"D1","water molecule","emergent","partial","filled","the audit rule asks whether the model accounts for the whole-level property. The bent geometry and the dipole follow from the electronic structure with no remainder. Phase Twelve marked it partial because the property is derived and not strongly emergent. That is a theoretical preference, not a coverage gap.","accepted"
+"D2","water molecule","cross_level","partial","filled","the chain from electronic structure to geometry to bulk properties is stated with a mechanism and a number for each step. Phase Twelve called it partial without saying what was missing.","accepted"
+"D3","RSA","emergent","partial","filled","correctness follows from Euler's theorem in one step. Nothing at the whole level is left unexplained. Phase Twelve marked it partial, again under the strong-emergence reading.","accepted"
+"D4","the Sun","cross_level","partial","filled","the chain from the fusion rate to T_c to L is stated, but the quantitative link from the rate to T_c sits inside the structure model. A reader cannot check it without the model. Kept open.","open"

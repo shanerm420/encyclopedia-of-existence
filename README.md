@@ -2,16 +2,18 @@
 
 The master workspace for The Encyclopedia of Existence, and the eventual source of its public publication.
 
-**Status: private development. Nothing is published.** No licence is granted yet. There is no public site.
+**Status: public research repository.** Public visibility was directed by Shane Marshall on 15 December 2026. No licence is granted yet. No dated edition and no public site are published.
 
 | Fact | Value |
 | --- | --- |
 | Originating creator and principal architect | Shane Marshall |
-| Repository visibility | Private during the initial development phase |
+| Repository visibility | Public, as directed by Shane Marshall on 15 December 2026 |
 | Authoritative branch | `main` |
 | Licence | Not decided yet. No licence file exists on purpose. |
 | Published editions | None |
 | Public website | None |
+| Latest research record | `research/reconciliation-2026-12-15/` — research reconciliation, not a framework definition |
+| Audit records | `audit/2026-12-13/forensic/` and `audit/2026-12-12/` |
 | Chapters written | None |
 | Framework records | 4, in `framework/`: `F-001` `unintentional-consequences.md`, `F-002` `thirteenth-principality.md`, `F-003` `information-as-transformation.md`, `F-004` `life-as-exploration.md` |
 | Master architecture reference | `framework/master-architecture-of-existence.md`, **structure only**, revision 2 |
@@ -36,7 +38,7 @@ The three records are kept apart:
 
 1. **Project history**: everything developed in the collaboration. Atlas cannot see it, so it is reported as unknown, never as zero.
 2. **Repository history**: what is committed here.
-3. **Publication status**: what Shane Marshall has approved for release. Nothing is approved.
+3. **Publication status**: what Shane Marshall has approved for release. The repository itself became public on 15 December 2026. No licence, no dated edition and no public website have been approved.
 
 An empty folder is not an empty idea. `framework/record-statuses.md` holds the rules. `framework/corrections.md` holds what was reported, what was found later, and what changed.
 
@@ -124,7 +126,7 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 5. `main` is the authoritative branch. Nothing substantial reaches `main` without Shane Marshall's approval.
 6. History is never rewritten. Any earlier version must stay restorable.
 7. No duplication. A file lives in one place; other places link to it.
-8. No licence, no public site, and no published edition until Shane Marshall decides.
+8. No licence, no public site, and no published edition have been approved; each needs Shane Marshall's decision.
 9. A framework record never defines an architecture element that its author has not supplied. It records the gap instead.
 10. Atlas records and maintains. It does not invent, redefine, renumber or restructure the architecture.
 
@@ -141,10 +143,14 @@ Every folder that has no file yet holds a `.gitkeep` file. Git cannot store an e
 1. The licence for original text, separate from the licence of any quoted source.
 2. The project name as it will appear on the cover and the site address.
 3. The chapter order, and the definition of "approved" for a finished chapter.
-4. When the repository becomes public, and what the first dated edition contains.
+4. When the first dated edition is published, and what it contains. The repository became public on 15 December 2026 by owner direction.
 5. **The conceptual content**: the names and statements of the six processes, the seven dimensions and the first twelve principalities, and what one of the forty-two cells records.
 6. Whether 91 and 365 take a structural position, or stay mathematical.
 7. Whether the four transformation names take `T-01` to `T-04`, and in what order.
 8. Whether the geometry is structural or symbolic, item by item.
 9. Whether subordinate identifiers are needed under `NA-01`.
 10. How the reference states its own position inside the framework.
+
+## History note
+
+On 15 December 2026 the local research history and the remote `framework/unintentional-consequences` branch were merged into `main`. The merge preserved both histories; earlier records and the audit and unified-fractoid work were not discarded. The owner-authorized research reconciliation for that date is in `research/reconciliation-2026-12-15/`.

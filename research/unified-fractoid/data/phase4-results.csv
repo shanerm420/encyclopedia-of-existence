@@ -1,0 +1,74 @@
+experiment,case,metric,value,unit,status
+14-crystal,lattice,fine_nodes,12,count,TESTED
+14-crystal,lattice,coarse_nodes,4,count,TESTED
+14-crystal,lattice,sheets,3,count,TESTED
+14-crystal,ideal,covering_failures,0,count,TESTED
+14-crystal,ideal,failed_coarse_edges,0,count,TESTED
+14-crystal,ideal,is_covering,True,bool,TESTED
+14-crystal,one vacancy,covering_failures,2,count,TESTED
+14-crystal,one vacancy,failed_coarse_edges,2,count,TESTED
+14-crystal,one vacancy,failure_is_local,True,bool,TESTED
+14-crystal,supercell choice,supercell_is_relabelling,True,bool,DEFINITION
+14-crystal,grain boundary,mismatched_edges,2,count,TESTED
+14-crystal,grain boundary,defect_is_classified,True,bool,TESTED
+15-polymer,chain family,chains,127,count,TESTED
+15-polymer,quotient,chains_with_terminal_failure,126,count,TESTED
+15-polymer,quotient,failures_per_chain,1,count,TESTED
+15-polymer,end join,pairs,16129,count,TESTED
+15-polymer,end join,commuting_pairs,16129,count,TESTED
+15-polymer,end join,operational_invariance,True,bool,TESTED
+15-polymer,interior join,pairs,15624,count,TESTED
+15-polymer,interior join,commuting_pairs,1260,count,TESTED
+15-polymer,interior join,operational_invariance,False,bool,TESTED
+15-polymer,profile,generation_is_join_with_monomer,True,definition,DEFINITION
+16-bundle,flat n=1,strength,0.5,count,TESTED
+16-bundle,flat n=1,mean_fibre_strength,0.5,count,TESTED
+16-bundle,flat n=1,emergence_gap,0.0,count,TESTED
+16-bundle,flat n=2,strength,0.375,count,TESTED
+16-bundle,flat n=2,mean_fibre_strength,0.5,count,TESTED
+16-bundle,flat n=2,emergence_gap,0.125,count,TESTED
+16-bundle,flat n=5,strength,0.3,count,TESTED
+16-bundle,flat n=5,mean_fibre_strength,0.5,count,TESTED
+16-bundle,flat n=5,emergence_gap,0.2,count,TESTED
+16-bundle,flat n=10,strength,0.275,count,TESTED
+16-bundle,flat n=10,mean_fibre_strength,0.5,count,TESTED
+16-bundle,flat n=10,emergence_gap,0.225,count,TESTED
+16-bundle,flat n=20,strength,0.2625,count,TESTED
+16-bundle,flat n=20,mean_fibre_strength,0.5,count,TESTED
+16-bundle,flat n=20,emergence_gap,0.2375,count,TESTED
+16-bundle,flat n=50,strength,0.255,count,TESTED
+16-bundle,flat n=50,mean_fibre_strength,0.5,count,TESTED
+16-bundle,flat n=50,emergence_gap,0.245,count,TESTED
+16-bundle,flat n=100,strength,0.2525,count,TESTED
+16-bundle,flat n=100,mean_fibre_strength,0.5,count,TESTED
+16-bundle,flat n=100,emergence_gap,0.2475,count,TESTED
+16-bundle,two-level 10x10,inner_strengths_min,0.0275,count,TESTED
+16-bundle,two-level 10x10,inner_strengths_max,0.905,count,TESTED
+16-bundle,two-level 10x10,hierarchical_strength,0.2525,count,TESTED
+16-bundle,two-level 10x10,flat_strength,0.2525,count,TESTED
+16-bundle,two-level 10x10,inner_strength_spread,0.8775,count,TESTED
+16-bundle,two-level 10x10,hierarchy_changes_strength,False,bool,TESTED
+16-bundle,two-level 10x10,consecutive_hierarchy_equals_flat,True,bool,TESTED
+17-lumpability,enumeration,chains,10000,count,TESTED
+17-lumpability,enumeration,partitions,7,count,TESTED
+17-lumpability,enumeration,pairs,70000,count,TESTED
+17-lumpability,enumeration,exact_pairs,13228,count,TESTED
+17-lumpability,enumeration,exact_fraction,0.188971,count,TESTED
+17-lumpability,enumeration,chains_with_an_exact_partition,8032,count,TESTED
+17-lumpability,enumeration,most_coarse_grainings_are_inexact,True,bool,TESTED
+18-decimation,configurations,fine_spins,8,count,TESTED
+18-decimation,configurations,coarse_spins,4,count,TESTED
+18-decimation,configurations,fine_configurations,256,count,TESTED
+18-decimation,configurations,coarse_configurations,16,count,TESTED
+18-decimation,configurations,preimages_per_coarse,16,count,TESTED
+18-decimation,configurations,blocking_invertible,False,bool,TESTED
+18-decimation,coupling flow,grid_points,3001,count,TESTED
+18-decimation,coupling flow,distinct_images,3001,count,TESTED
+18-decimation,coupling flow,injective_on_K_ge_0,True,bool,TESTED
+18-decimation,coupling flow,inverse_at_K_prime_half,0.828727,count,TESTED
+18-decimation,coupling flow,forward_of_inverse,0.5,count,TESTED
+18-decimation,fixed points,count,1,count,TESTED
+18-decimation,fixed points,finite_fixed_point,0.0,count,TESTED
+18-decimation,critical point,derivative_at_K_3,0.999988,count,TESTED
+18-decimation,tangent map,max_abs_error,1.110e-16,error,DERIVED
+18-decimation,tangent map,tanh_RR_equals_tanh_fourth,True,bool,DERIVED

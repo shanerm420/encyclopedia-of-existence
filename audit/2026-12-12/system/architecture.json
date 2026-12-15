@@ -1,0 +1,47 @@
+{
+  "schema": "freebuff-architecture-map/1",
+  "measured_at_utc": "2026-12-12T19:36:20Z",
+  "commit": "528c41e4dd0c5b89b0914d29d0606fdcec95b189",
+  "baseline_commit": "8cadd702fb1edd06474fda18ba7c36ba32329369",
+  "baseline_tag": "audit-baseline-2026-12-12",
+  "tracked_files": 288,
+  "subsystems": [
+    {"id": "S1", "name": "framework-prose", "paths": ["src/framework/", "framework/", "content/"], "state": "prose-only", "verified": false, "note": "content/principalities/ is empty; 12 of 13 names undefined"},
+    {"id": "S2", "name": "corpus", "paths": ["corpus/", "verified-corpus/", "research/encyclopedia/"], "state": "22 claims, 8 statuses", "verified": "partial", "note": "4 unsourced, 2 overstated, 5 need recheck"},
+    {"id": "S3", "name": "study-protocol", "paths": ["research/architecture/learner-test-protocol.md"], "state": "v3, frozen", "verified": "document-only"},
+    {"id": "S4", "name": "marker-packet", "paths": ["research/architecture/marker-packet.md"], "state": "v3, never used", "verified": "document-only"},
+    {"id": "S5", "name": "control-pack", "paths": ["research/architecture/control-pack.md"], "state": "never run", "verified": "document-only"},
+    {"id": "S6", "name": "recruitment-pack", "paths": ["research/architecture/learner-recruitment-pack.md"], "state": "v2 with a v3 note", "verified": "document-only"},
+    {"id": "S7", "name": "screens", "paths": ["prototype/reconstruction.html", "prototype/reconstruction-diamond.html"], "state": "implemented", "verified": "component + one browser run"},
+    {"id": "S8", "name": "screen-harness", "paths": ["prototype/screen-tests.js"], "state": "41 assertions", "verified": true},
+    {"id": "S9", "name": "audit", "paths": ["audit/2026-12-12/"], "state": "reports plus this set", "verified": "self-produced"},
+    {"id": "S10", "name": "corpus-checker", "paths": ["scripts/consistency_check.py", "repository-validation-spec.md"], "state": "exists, spec says unbuilt", "verified": false},
+    {"id": "S11", "name": "version-control", "paths": [".git"], "state": "clean, tagged", "verified": true},
+    {"id": "S12", "name": "output-surfaces", "paths": ["publications/", "website/"], "state": "empty", "verified": false}
+  ],
+  "flows": [
+    {"from": "participant", "to": "screen", "carries": ["prediction", "text"], "recorded": true},
+    {"from": "screen", "to": "coordinator", "carries": ["record", "hash", "route"], "recorded": true},
+    {"from": "coordinator", "to": "marker", "carries": ["transcript", "evidence", "rubric"], "recorded": false, "note": "no packet index or copy log"},
+    {"from": "marker", "to": "count", "carries": ["one value per session"], "recorded": "on paper only"},
+    {"from": "count", "to": "report", "carries": ["per-scenario passes"], "recorded": false, "note": "no analysis script"},
+    {"from": "report", "to": "verdict", "carries": ["claim about learning"], "recorded": "prose"}
+  ],
+  "gaps": [
+    {"id": "G1", "type": "disconnected", "component": "content/principalities/", "detail": "empty directory"},
+    {"id": "G2", "type": "unverified", "component": "claim-register external sources", "detail": "no URLs for 6 sources"},
+    {"id": "G3", "type": "unrecorded", "component": "analysis", "detail": "3-of-5 rule has no script"},
+    {"id": "G4", "type": "conflict", "component": "record checking", "detail": "three checkers, no governing spec"},
+    {"id": "G5", "type": "duplicate", "component": "basenames", "detail": "42 duplicated, 32 identical, no canonical marker"},
+    {"id": "G6", "type": "information-loss", "component": "screen version", "detail": "literal string identifies no bytes"},
+    {"id": "G7", "type": "no-dependency", "component": "framework and study", "detail": "neither cites the other"}
+  ],
+  "thirteen_principalities": {
+    "named": 13,
+    "defined": 0,
+    "clarified": 1,
+    "validated": 0,
+    "highest_status": "TESTED",
+    "note": "no principality reaches VALIDATED; see 03-thirteen-principalities.md"
+  }
+}

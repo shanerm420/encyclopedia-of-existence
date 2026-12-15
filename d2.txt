@@ -1,0 +1,32 @@
+--- baseline-vs.md	2026-12-12 07:00:19.122915900 +0000
++++ after-vs2.md	2026-12-12 07:03:04.013287732 +0000
+@@ -10 +10 @@
+-| Revision | 1 |
++| Revision | 2 |
+@@ -162 +162 @@
+-### 7.6 `V-06` — engineering, partially replicated
++### 7.6 `V-06` — engineering, **ILLUSTRATION, not a verification**
+@@ -167,3 +167,8 @@
+-| Method | Reproduction of the calculation, then comparison with the stated rule |
+-| Result | **`PARTIAL`** — capacity alone does not guarantee the drop limit, and the design must check both |
+-| Limitations | Applies to the stated load and length, not in general |
++| Method | **None performed.** Reproduction of the calculation would be the method |
++| Procedure | **Not performed.** No calculation was run |
++| Evidence used | **None.** No table, standard or design document was opened |
++| Result | **None. No result was produced.** Revision 1 showed `PARTIAL`, and that value was not computed |
++| What it illustrates | The shape of a `PARTIAL` record, and how a limitation is stated |
++| Limitations | **It is not evidence about cables.** It must not be counted among performed verifications |
++
++**A plausible result is not a measured result.** Revision 1 broke that rule here; the record is corrected rather than deleted, so the mistake stays visible.
+@@ -180 +185 @@
+-  +-- V-06  reproduction      -> PARTIAL
++  +-- V-06  ILLUSTRATION      -> no result, not counted
+@@ -201 +205,0 @@
+-- The 42 correction is still not applied.
+@@ -203,0 +208,2 @@
++**Stale note replaced, not removed.** Revision 1 said here that the 42 correction was still not applied. That was true when written and is now false: the correction was applied at commit `dbf92a6`, blob `d57dd6e6`, two changed lines verified against baseline `3c437d22`.
++
+@@ -208 +214,2 @@
+-| 1 | this commit | 12 December 2026 | First specification under authorization: three record types, the field set, four independence fields, ten proposed result values, the three negative distinctions, and six worked records including one failed verification and one failed source search |
++| 1 | `e0c0b0b` | 12 December 2026 | First specification under authorization: three record types, the field set, four independence fields, ten proposed result values, the three negative distinctions, and six worked records including one failed verification and one failed source search |
++| 2 | this commit | 12 December 2026 | `V-06` corrected from a claimed `PARTIAL` verification to `ILLUSTRATION` with no result; the §8 model and the stale 42 note updated to match |

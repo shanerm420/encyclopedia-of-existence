@@ -1,0 +1,72 @@
+{
+  "run_date": "2026-12-13",
+  "head": "3cd708d9c5ab23bc96b736ae58b6b4f2f376e147",
+  "note": "Commands ran in this session before 16:41Z. Exact per-command clock times were not captured; ordering is the order below.",
+  "results": [
+    {
+      "id": "T01",
+      "exit": 0,
+      "summary": "PASS 76 of 76"
+    },
+    {
+      "id": "T02",
+      "exit": 0,
+      "summary": "checks 1681, failed 0"
+    },
+    {
+      "id": "T03",
+      "exit": 0,
+      "summary": "checks 88, failed 0"
+    },
+    {
+      "id": "T04",
+      "exit": 0,
+      "summary": "2 stamps match"
+    },
+    {
+      "id": "T05",
+      "exit": 2,
+      "summary": "36 invariants, 1 failed (R13 ethics gate)"
+    },
+    {
+      "id": "T06",
+      "exit": 0,
+      "summary": "20 of 20 mutations caught"
+    },
+    {
+      "id": "T07",
+      "exit": 0,
+      "summary": "283/283; 0 modified; 0 missing"
+    },
+    {
+      "id": "T08",
+      "exit": 0,
+      "summary": "matrix rebuild identical, 42 rows"
+    },
+    {
+      "id": "T09",
+      "exit": 0,
+      "summary": "register rebuild identical, 42 rows"
+    },
+    {
+      "id": "T14",
+      "exit": 0,
+      "summary": "package 1664/0 at 4632b6b"
+    },
+    {
+      "id": "T15",
+      "exit": 0,
+      "summary": "screen 41/41 at 528c41e; 53/53 at 358f5f3"
+    }
+  ],
+  "failures_preserved": [
+    "T05 fails on purpose: the ethics basis file is absent. This is a closed gate, not a pass and not a regression.",
+    "No other command returned non-zero."
+  ],
+  "not_run": [
+    "T10",
+    "T11",
+    "T12",
+    "T13"
+  ]
+}

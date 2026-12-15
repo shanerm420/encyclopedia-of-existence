@@ -1,0 +1,276 @@
+{
+  "note": "Structural models for the Phase Six audit. Each model is a finite structure with facts. The audit lab normalises the facts and evaluates the twenty-one relation predicates from the definitions, not from the Phase Six held labels. Facts: part, conn, dep, contain, compose, levels, potential, func, cause, types, meas, reg, loc, const, sim, prec, io, emerge, intervene. A fact of a composite type adds the facts that the declared entailments require (for example compose adds a parthood fact and a determination). Probes marked probe=true may violate a declared entailment; a violation is a finding, not a model error.",
+  "models": [
+    {
+      "id": "W01",
+      "structure": "two distinct atoms with a discrete topology",
+      "note": "no order, no connection, no map",
+      "U": ["a", "b"],
+      "probe": false
+    },
+    {
+      "id": "W02",
+      "structure": "a three-element chain 0 < 1 < 2",
+      "note": "parthood without connection",
+      "U": ["0", "1", "2"],
+      "part": [["0", "1"], ["1", "2"]],
+      "probe": false
+    },
+    {
+      "id": "W03",
+      "structure": "two closed intervals that touch at one point",
+      "note": "connection without parthood",
+      "U": ["i01", "i12"],
+      "conn": [["i01", "i12"]],
+      "probe": false
+    },
+    {
+      "id": "W04",
+      "structure": "an interval and a subinterval",
+      "note": "containment with a boundary",
+      "U": ["outer", "inner", "b1", "b2"],
+      "contain": [["inner", "outer"]],
+      "boundary": ["b1", "b2"],
+      "conn": [["b1", "inner"], ["b1", "outer"], ["b2", "inner"], ["b2", "outer"]],
+      "probe": false
+    },
+    {
+      "id": "W05",
+      "structure": "a colour quality and the surface that bears it",
+      "note": "dependence without parthood",
+      "U": ["colour", "surface"],
+      "dep": [["colour", "surface"]],
+      "probe": false
+    },
+    {
+      "id": "W06",
+      "structure": "two sets with a bijection",
+      "note": "determination without dependence or parthood",
+      "U": ["A", "B"],
+      "maps": [
+        {"id": "m", "dom": ["A"], "cod": ["B"], "preserves": "cardinality", "inj": true, "surj": true, "inverse": true, "automorphism": false, "similarity": false}
+      ],
+      "probe": false
+    },
+    {
+      "id": "W07",
+      "structure": "a set and its quotient by a partition",
+      "note": "scale without symmetry and without emergence",
+      "U": ["S", "Q"],
+      "levels": [{"fine": "S", "coarse": "Q", "inj": false, "preserves": "block membership"}],
+      "probe": false
+    },
+    {
+      "id": "W08",
+      "structure": "a finite group and its automorphism group",
+      "note": "symmetry without scale and without parthood",
+      "U": ["Z4", "Aut"],
+      "maps": [
+        {"id": "a", "dom": ["Z4"], "cod": ["Z4"], "preserves": "group", "inj": true, "surj": true, "inverse": true, "automorphism": true, "similarity": false},
+        {"id": "conj", "dom": ["Z4"], "cod": ["Aut"], "preserves": "group action", "inj": true, "surj": true, "inverse": false, "automorphism": false, "similarity": false}
+      ],
+      "probe": false
+    },
+    {
+      "id": "W09",
+      "structure": "a statue and the clay that constitutes it",
+      "note": "constitution with coincidence, without identity and without parthood",
+      "U": ["statue", "clay", "room"],
+      "const": [["statue", "clay"]],
+      "coincide": [["statue", "clay"]],
+      "probe": false
+    },
+    {
+      "id": "W10",
+      "structure": "an instance and its type",
+      "note": "instantiation without parthood; the type is not an element of the domain",
+      "U": ["a"],
+      "types": [{"instance": "a", "type": "T", "map": true}],
+      "probe": false
+    },
+    {
+      "id": "W11",
+      "structure": "a thermostat and the heater it controls",
+      "note": "regulation of a target determination",
+      "U": ["thermostat", "heater", "setpoint"],
+      "maps": [
+        {"id": "heat", "dom": ["setpoint"], "cod": ["heater"], "preserves": "heater state", "inj": false, "surj": true, "inverse": false, "automorphism": false, "similarity": false}
+      ],
+      "reg": [["thermostat", "heat"]],
+      "probe": false
+    },
+    {
+      "id": "W12",
+      "structure": "a thermometer record and the body it measures",
+      "note": "measurement with observer and instrument; no dependence fact is declared",
+      "U": ["body", "thermometer", "record", "observer"],
+      "meas": [{"source": "body", "instrument": "thermometer", "record": "record", "observer": "observer", "preserves": "temperature"}],
+      "probe": false
+    },
+    {
+      "id": "W13",
+      "structure": "two ordered events with no causal link",
+      "note": "precedence without cause",
+      "U": ["e1", "e2"],
+      "prec": [["e1", "e2"]],
+      "probe": false
+    },
+    {
+      "id": "W14",
+      "structure": "a bone lamella under load",
+      "note": "potential and function on one bearer",
+      "U": ["lamella", "load", "remodelling", "role"],
+      "dep": [["role", "lamella"]],
+      "potential": [{"bearer": "lamella", "manifestation": "remodelling", "map": true}],
+      "func": [{"bearer": "lamella", "function": "role"}],
+      "probe": false
+    },
+    {
+      "id": "W15",
+      "structure": "two crystals with the same lattice type",
+      "note": "similarity as a non-injective structure-preserving map",
+      "U": ["c1", "c2"],
+      "sim": [["c1", "c2"]],
+      "sim_maps": [
+        {"id": "s", "dom": ["c1", "c2"], "cod": ["c2"], "preserves": "lattice type", "inj": false, "surj": true, "inverse": false, "automorphism": false, "similarity": true}
+      ],
+      "probe": false
+    },
+    {
+      "id": "W16",
+      "structure": "a switch and a lamp",
+      "note": "cause with an intervention",
+      "U": ["switch", "lamp"],
+      "cause": [["switch", "lamp"]],
+      "intervene": [["switch", "lamp"]],
+      "probe": false
+    },
+    {
+      "id": "W17",
+      "structure": "a pipe with an inlet and an outlet",
+      "note": "input and output across an open boundary",
+      "U": ["pipe", "inlet", "outlet"],
+      "conn": [["pipe", "inlet"], ["pipe", "outlet"]],
+      "io": [{"thing": "pipe", "in": "inlet", "out": "outlet", "map": true}],
+      "open": true,
+      "probe": false
+    },
+    {
+      "id": "W18",
+      "structure": "a fibre bundle under equal load sharing",
+      "note": "six fibres in the model, not one hundred; composition, level and emergence",
+      "U": ["f1", "f2", "f3", "f4", "f5", "f6", "bundle", "strength"],
+      "part": [["f1", "bundle"], ["f2", "bundle"], ["f3", "bundle"], ["f4", "bundle"], ["f5", "bundle"], ["f6", "bundle"]],
+      "compose": [{"parts": ["f1", "f2", "f3", "f4", "f5", "f6"], "whole": "bundle", "map": true}],
+      "levels": [{"fine": "bundle", "coarse": "strength", "inj": false, "preserves": "load state"}],
+      "emerge": [{"whole": "strength", "property": "bundle strength exceeds the mean", "novel": true}],
+      "probe": false
+    },
+    {
+      "id": "W19",
+      "structure": "a book on a shelf",
+      "note": "location without containment",
+      "U": ["book", "shelf"],
+      "loc": [["book", "shelf"]],
+      "probe": false
+    },
+    {
+      "id": "W20",
+      "structure": "two blocks glued into one block with no new property",
+      "note": "composition without emergence",
+      "U": ["b1", "b2", "whole"],
+      "part": [["b1", "whole"], ["b2", "whole"]],
+      "compose": [{"parts": ["b1", "b2"], "whole": "whole", "map": true}],
+      "probe": false
+    },
+    {
+      "id": "W21",
+      "structure": "a reservoir with a stored potential and no assigned function",
+      "note": "potential without function",
+      "U": ["reservoir", "outflow"],
+      "potential": [{"bearer": "reservoir", "manifestation": "outflow", "map": true}],
+      "probe": false
+    },
+    {
+      "id": "W22",
+      "structure": "a spin system at its critical temperature",
+      "note": "emergence without a composition map from parts",
+      "U": ["lattice", "block", "order"],
+      "levels": [{"fine": "lattice", "coarse": "block", "inj": false, "preserves": "block magnetisation"}],
+      "emerge": [{"whole": "block", "property": "long-range order", "novel": true}],
+      "probe": false
+    },
+    {
+      "id": "W23",
+      "structure": "a knife with a cutting function and no change of state",
+      "note": "function without potential",
+      "U": ["knife", "cutting"],
+      "dep": [["cutting", "knife"]],
+      "func": [{"bearer": "knife", "function": "cutting"}],
+      "probe": false
+    },
+    {
+      "id": "W24",
+      "structure": "a record produced by a random generator and labelled as a measurement of a source",
+      "note": "probe: measurement with no dependence and no cause",
+      "U": ["source", "instrument", "record", "observer"],
+      "meas": [{"source": "source", "instrument": "instrument", "record": "record", "observer": "observer", "preserves": "labelled value"}],
+      "probe": true
+    },
+    {
+      "id": "W25",
+      "structure": "three lattices a, b, c with a similar to b and b similar to c but a not similar to c",
+      "note": "probe: similarity is not transitive",
+      "U": ["a", "b", "c"],
+      "sim": [["a", "b"], ["b", "c"]],
+      "sim_maps": [
+        {"id": "sab", "dom": ["a", "b"], "cod": ["b"], "preserves": "lattice type", "inj": false, "surj": true, "inverse": false, "automorphism": false, "similarity": true},
+        {"id": "sbc", "dom": ["b", "c"], "cod": ["c"], "preserves": "lattice type", "inj": false, "surj": true, "inverse": false, "automorphism": false, "similarity": true}
+      ],
+      "probe": true
+    },
+    {
+      "id": "W26",
+      "structure": "three blocks in contact in a heap",
+      "note": "probe: connection without composition or parthood",
+      "U": ["b1", "b2", "b3"],
+      "conn": [["b1", "b2"], ["b2", "b3"]],
+      "probe": true
+    },
+    {
+      "id": "W27",
+      "structure": "a thermostat that switches a heater on and off, with no target determination",
+      "note": "probe: cause without regulation",
+      "U": ["thermostat", "heater"],
+      "cause": [["thermostat", "heater"]],
+      "intervene": [["thermostat", "heater"]],
+      "probe": true
+    },
+    {
+      "id": "W28",
+      "structure": "a bare membership fact: a is an instance of T, with no determination",
+      "note": "probe: instantiation with no map, against entailment X17",
+      "U": ["a"],
+      "types": [{"instance": "a", "type": "T", "map": false}],
+      "probe": true
+    },
+    {
+      "id": "W29",
+      "structure": "a set contained in a larger set, with no spatial boundary and no connection",
+      "note": "probe: containment without connection, against entailment X23",
+      "U": ["inner", "outer"],
+      "contain": [["inner", "outer"]],
+      "boundary": [],
+      "probe": true
+    },
+    {
+      "id": "W30",
+      "structure": "a mere sum of two blocks, with no determination from the parts to the whole",
+      "note": "probe: composition without a map, against entailment X05",
+      "U": ["b1", "b2", "whole"],
+      "part": [["b1", "whole"], ["b2", "whole"]],
+      "compose": [{"parts": ["b1", "b2"], "whole": "whole", "map": false}],
+      "probe": true
+    }
+  ]
+}

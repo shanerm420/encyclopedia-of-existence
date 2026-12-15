@@ -1,0 +1,43 @@
+system,slot,entry,source,class,confidence
+S1,A1,atoms on a periodic lattice,N §3.1; E §2,ESTABLISHED,high
+S1,A2,translation and bonds,N §3.1,ESTABLISHED,high
+S1,A3,translation rule,N §3.1,ESTABLISHED,high
+S1,A4,phonons and strain,N §3.3; standard solid-state physics,INFERENCE,low
+S1,A5,supercell relabelling,N §3.2; lab experiment 14,TESTED,high
+S1,A6,no new level; collective modes,N §3.3; Q §6,OBSERVATION,low
+S2,A1,atoms minus one,N §3.3; X-1,ESTABLISHED,high
+S2,A2,bonds; two broken at the vacancy,N §3.3; X-1,ESTABLISHED,high
+S2,A3,translation except at the defect,N §3.3,INFERENCE,medium
+S2,A4,local strain,N §3.3,INFERENCE,low
+S2,A5,no covering at the defect,N §3.3; lab experiment 14,TESTED,high
+S2,A6,defect states,N §3.3; X-1,OBSERVATION,medium
+S3,A1,monomers,N §4.1,ESTABLISHED,high
+S3,A2,chain bonds,N §4.1,ESTABLISHED,high
+S3,A3,propagation at the active end,N §4.1,ESTABLISHED,high
+S3,A4,end join and interior join,N §4.2; lab experiment 15,TESTED,high
+S3,A5,quotient fails at the terminus,N §4.1; lab experiment 15,TESTED,high
+S3,A6,chain-end boundary,N §4.1; X-4,OBSERVATION,medium
+S4,A1,collagen and mineral and water,N §5.1; C-90,ESTABLISHED,high
+S4,A2,interfaces and staggered platelets,N §5.2; C-89,ESTABLISHED,high
+S4,A3,self-assembly and mineralisation and apposition and remodelling,Q §5; lab experiment 19,HYPOTHESIS,low
+S4,A4,remodelling and load transfer,Q §5; lab experiment 19,HYPOTHESIS,low
+S4,A5,no single transformation,P §4.3; Q §5,OBSERVATION,medium
+S4,A6,toughness,N §5.4; C-90,ESTABLISHED,medium
+S5,A1,nodes,I §1,TESTED,high
+S5,A2,edges,I §1,TESTED,high
+S5,A3,cell refinement,I §1,TESTED,high
+S5,A4,disjoint composition,I §2,TESTED,high
+S5,A5,relabelling,I §2,TESTED,high
+S5,A6,quotient,I §2,TESTED,high
+S6,A1,strings,I §5,TESTED,high
+S6,A2,rewrite rules,I §5,TESTED,high
+S6,A3,rule application,I §5,TESTED,high
+S6,A4,normal form,I §5,TESTED,high
+S6,A5,measure change,I §5,TESTED,high
+S6,A6,no self-certification,I §5; Q §6,TESTED,high
+S7,A1,fibres,N §5.4,ESTABLISHED,high
+S7,A2,equal load sharing and partition topology,Q §4; C-103,TESTED,high
+S7,A3,hierarchical grouping,Q §4,TESTED,high
+S7,A4,load redistribution,N §5.4,TESTED,high
+S7,A5,partition change,Q §4,TESTED,high
+S7,A6,strength,N §5.4; C-106,TESTED,high

@@ -1,0 +1,163 @@
+experiment,case,metric,value,unit,status
+1-two-scale,"A free composition, identity labels",structural,pass,boolean,MEASURED
+1-two-scale,"A free composition, identity labels",operational,pass,boolean,MEASURED
+1-two-scale,"A free composition, identity labels",generative,pass,boolean,MEASURED
+1-two-scale,"B free composition, scale-dependent labels",structural,pass,boolean,MEASURED
+1-two-scale,"B free composition, scale-dependent labels",operational,pass,boolean,MEASURED
+1-two-scale,"B free composition, scale-dependent labels",generative,fail,boolean,MEASURED
+1-two-scale,C identifying composition,structural,pass,boolean,MEASURED
+1-two-scale,C identifying composition,operational,pass,boolean,MEASURED
+1-two-scale,C identifying composition,generative,pass,boolean,MEASURED
+1-two-scale,D twisted port wiring,structural,fail,boolean,MEASURED
+1-two-scale,D twisted port wiring,operational,fail,boolean,MEASURED
+1-two-scale,D twisted port wiring,generative,pass,boolean,MEASURED
+1-two-scale,witnesses,generative_without_operational,1,cases,MEASURED
+1-two-scale,witnesses,operational_without_generative,1,cases,MEASURED
+1-two-scale,witnesses,generative_without_structural,1,cases,MEASURED
+1-two-scale,witnesses,operational_without_structural,0,cases,MEASURED
+2-dimension,H=0.2,hurst_measured,0.282,exponent,MEASURED
+2-dimension,H=0.2,two_minus_hurst,1.718,dimension,MEASURED
+2-dimension,H=0.2,box_dimension,1.603,dimension,MEASURED
+2-dimension,H=0.4,hurst_measured,0.463,exponent,MEASURED
+2-dimension,H=0.4,two_minus_hurst,1.537,dimension,MEASURED
+2-dimension,H=0.4,box_dimension,1.459,dimension,MEASURED
+2-dimension,H=0.6,hurst_measured,0.638,exponent,MEASURED
+2-dimension,H=0.6,two_minus_hurst,1.362,dimension,MEASURED
+2-dimension,H=0.6,box_dimension,1.305,dimension,MEASURED
+2-dimension,H=0.8,hurst_measured,0.798,exponent,MEASURED
+2-dimension,H=0.8,two_minus_hurst,1.202,dimension,MEASURED
+2-dimension,H=0.8,box_dimension,1.156,dimension,MEASURED
+2-dimension,H=1.0,hurst_measured,0.915,exponent,MEASURED
+2-dimension,H=1.0,two_minus_hurst,1.085,dimension,MEASURED
+2-dimension,H=1.0,box_dimension,1.076,dimension,MEASURED
+2-dimension,control straight line,box_dimension,1.0,dimension,MEASURED
+2-dimension,control fine sawtooth,box_dimension,1.975,dimension,MEASURED
+2-dimension,truncation N=6,two_minus_hurst,1.197,dimension,MEASURED
+2-dimension,truncation N=8,two_minus_hurst,1.358,dimension,MEASURED
+2-dimension,truncation N=10,two_minus_hurst,1.471,dimension,MEASURED
+2-dimension,truncation N=12,two_minus_hurst,1.488,dimension,MEASURED
+2-dimension,boundary r=1/2,hurst_measured,0.915,exponent,MEASURED
+2-dimension,boundary r=1/2,two_minus_hurst,1.085,dimension,MEASURED
+3-process,sound decomposition,found,10110,artifact,MEASURED
+3-process,sound decomposition,steps,39,candidates,MEASURED
+3-process,unsound decomposition,found,None,artifact,MEASURED
+3-process,unsound decomposition,steps,8,candidates,MEASURED
+3-process,cycle 2 unconstrained,found,01100,artifact,MEASURED
+3-process,cycle 2 unconstrained,preserves_cycle_1,False,boolean,MEASURED
+3-process,cycle 2 constrained,found,None,artifact,MEASURED
+3-process,cycle 2 constrained,preserves_cycle_1,False,boolean,MEASURED
+4-meta,level 0 under m0,certificate_accepted,True,boolean,MEASURED
+4-meta,level 0 rewrite,normal_form,ab,string,MEASURED
+4-meta,level 0 rewrite,steps,5,steps,MEASURED
+4-meta,rule change ab->ba,accepted_under_m0,False,boolean,MEASURED
+4-meta,old rules under m1,accepted_under_m1,False,boolean,MEASURED
+4-meta,old rules under m1,rejected_count,1,rules,MEASURED
+4-meta,old rules under m2,accepted,False,boolean,MEASURED
+4-meta,old rules under m2,rejected_count,3,rules,MEASURED
+4-meta,self-certification,possible_at_same_level,False,boolean,MEASURED
+4-meta,certification levels,levels_needed,1,levels,INFERENCE
+5-unification,profile 111,structural,True,boolean,MEASURED
+5-unification,profile 111,operational,True,boolean,MEASURED
+5-unification,profile 111,generative,True,boolean,MEASURED
+5-unification,profile 110,structural,True,boolean,MEASURED
+5-unification,profile 110,operational,True,boolean,MEASURED
+5-unification,profile 110,generative,False,boolean,MEASURED
+5-unification,profile 101,structural,True,boolean,MEASURED
+5-unification,profile 101,operational,False,boolean,MEASURED
+5-unification,profile 101,generative,True,boolean,MEASURED
+5-unification,profile 001,structural,False,boolean,MEASURED
+5-unification,profile 001,operational,False,boolean,MEASURED
+5-unification,profile 001,generative,True,boolean,MEASURED
+5-unification,profile 010,structural,False,boolean,MEASURED
+5-unification,profile 010,operational,True,boolean,MEASURED
+5-unification,profile 010,generative,False,boolean,MEASURED
+5-unification,profile 011,structural,False,boolean,MEASURED
+5-unification,profile 011,operational,True,boolean,MEASURED
+5-unification,profile 011,generative,True,boolean,MEASURED
+5-unification,profile 100,structural,True,boolean,MEASURED
+5-unification,profile 100,operational,False,boolean,MEASURED
+5-unification,profile 100,generative,False,boolean,MEASURED
+5-unification,profile 000,structural,False,boolean,MEASURED
+5-unification,profile 000,operational,False,boolean,MEASURED
+5-unification,profile 000,generative,False,boolean,MEASURED
+5-unification,summary,distinct_profiles,8,profiles,MEASURED
+5-unification,summary,all_eight_realized,True,boolean,MEASURED
+6-composition,disjoint,profile,111,profile,MEASURED
+6-composition,ports,profile,111,profile,MEASURED
+6-composition,cores,profile,101,profile,MEASURED
+6-composition,identify,profile,111,profile,MEASURED
+6-composition,mixed pair,matches_originals,False,boolean,MEASURED
+7-generation,no adjacent 1s,valid_states,21,states,MEASURED
+7-generation,no adjacent 1s,one_shot_false_accepts,3,states,MEASURED
+7-generation,no adjacent 1s,unbounded_runs,18,states,MEASURED
+7-generation,no adjacent 1s,longest_finite_run,1,cycles,MEASURED
+7-generation,no adjacent 1s,invariant,False,boolean,MEASURED
+7-generation,even parity,valid_states,32,states,MEASURED
+7-generation,even parity,one_shot_false_accepts,0,states,MEASURED
+7-generation,even parity,unbounded_runs,32,states,MEASURED
+7-generation,even parity,longest_finite_run,0,cycles,MEASURED
+7-generation,even parity,invariant,True,boolean,MEASURED
+7-generation,criterion,reverify_necessary_iff_not_invariant,True,boolean,PROVED
+8-transcendence,pairs,ordered_distinct,20,pairs,MEASURED
+8-transcendence,conservative changes,count,1,pairs,MEASURED
+8-transcendence,conservative changes,certificates_transferred,1,pairs,MEASURED
+8-transcendence,conservative changes,transfer_is_complete,True,boolean,MEASURED
+8-transcendence,radical changes,lucky_certificates,11,pairs,MEASURED
+8-transcendence,boundary,hierarchy_ends_iff_conservative,True,boolean,PROVED
+9-existence,quantum field -> particle,structural,True,boolean,ASSESSMENT
+9-existence,quantum field -> particle,operational_strict,False,boolean,ASSESSMENT
+9-existence,quantum field -> particle,operational_loose,False,boolean,ASSESSMENT
+9-existence,quantum field -> particle,generative,False,boolean,ASSESSMENT
+9-existence,quark -> hadron,structural,True,boolean,ASSESSMENT
+9-existence,quark -> hadron,operational_strict,False,boolean,ASSESSMENT
+9-existence,quark -> hadron,operational_loose,True,boolean,ASSESSMENT
+9-existence,quark -> hadron,generative,False,boolean,ASSESSMENT
+9-existence,nucleon -> nucleus,structural,True,boolean,ASSESSMENT
+9-existence,nucleon -> nucleus,operational_strict,False,boolean,ASSESSMENT
+9-existence,nucleon -> nucleus,operational_loose,True,boolean,ASSESSMENT
+9-existence,nucleon -> nucleus,generative,False,boolean,ASSESSMENT
+9-existence,atom -> molecule,structural,True,boolean,ASSESSMENT
+9-existence,atom -> molecule,operational_strict,False,boolean,ASSESSMENT
+9-existence,atom -> molecule,operational_loose,True,boolean,ASSESSMENT
+9-existence,atom -> molecule,generative,False,boolean,ASSESSMENT
+9-existence,molecule -> macromolecule,structural,True,boolean,ASSESSMENT
+9-existence,molecule -> macromolecule,operational_strict,True,boolean,ASSESSMENT
+9-existence,molecule -> macromolecule,operational_loose,True,boolean,ASSESSMENT
+9-existence,molecule -> macromolecule,generative,True,boolean,ASSESSMENT
+9-existence,macromolecule -> organelle,structural,True,boolean,ASSESSMENT
+9-existence,macromolecule -> organelle,operational_strict,False,boolean,ASSESSMENT
+9-existence,macromolecule -> organelle,operational_loose,False,boolean,ASSESSMENT
+9-existence,macromolecule -> organelle,generative,False,boolean,ASSESSMENT
+9-existence,organelle -> cell,structural,True,boolean,ASSESSMENT
+9-existence,organelle -> cell,operational_strict,False,boolean,ASSESSMENT
+9-existence,organelle -> cell,operational_loose,False,boolean,ASSESSMENT
+9-existence,organelle -> cell,generative,False,boolean,ASSESSMENT
+9-existence,cell -> tissue,structural,True,boolean,ASSESSMENT
+9-existence,cell -> tissue,operational_strict,False,boolean,ASSESSMENT
+9-existence,cell -> tissue,operational_loose,True,boolean,ASSESSMENT
+9-existence,cell -> tissue,generative,False,boolean,ASSESSMENT
+9-existence,organism -> population,structural,True,boolean,ASSESSMENT
+9-existence,organism -> population,operational_strict,False,boolean,ASSESSMENT
+9-existence,organism -> population,operational_loose,False,boolean,ASSESSMENT
+9-existence,organism -> population,generative,True,boolean,ASSESSMENT
+9-existence,unit cell -> crystal,structural,True,boolean,ASSESSMENT
+9-existence,unit cell -> crystal,operational_strict,True,boolean,ASSESSMENT
+9-existence,unit cell -> crystal,operational_loose,True,boolean,ASSESSMENT
+9-existence,unit cell -> crystal,generative,True,boolean,ASSESSMENT
+9-existence,star -> galaxy,structural,True,boolean,ASSESSMENT
+9-existence,star -> galaxy,operational_strict,False,boolean,ASSESSMENT
+9-existence,star -> galaxy,operational_loose,False,boolean,ASSESSMENT
+9-existence,star -> galaxy,generative,False,boolean,ASSESSMENT
+9-existence,galaxy -> cluster,structural,True,boolean,ASSESSMENT
+9-existence,galaxy -> cluster,operational_strict,False,boolean,ASSESSMENT
+9-existence,galaxy -> cluster,operational_loose,False,boolean,ASSESSMENT
+9-existence,galaxy -> cluster,generative,False,boolean,ASSESSMENT
+9-existence,totals,structural,12,transitions,ASSESSMENT
+9-existence,totals,operational_strict,2,transitions,ASSESSMENT
+9-existence,totals,operational_loose,6,transitions,ASSESSMENT
+9-existence,totals,generative,3,transitions,ASSESSMENT
+9-existence,totals,all_three_strict,2,transitions,ASSESSMENT
+9-existence,totals,all_three_loose,2,transitions,ASSESSMENT
+9-existence,totals,operational_margin,4,transitions,ASSESSMENT
+9-existence,totals,structural_discriminates,False,boolean,ASSESSMENT
+9-existence,totals,conjunction_is_stable,True,boolean,ASSESSMENT

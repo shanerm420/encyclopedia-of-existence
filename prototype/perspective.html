@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective: one sheet, three views</title>
+<link rel="icon" href="data:,">
+<style>
+  :root { --ink:#1c1c1c; --muted:#5b5b5b; --line:#c9c9c9; --bg:#faf8f4; --accent:#7a3b12; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  main { max-width:860px; margin:0 auto; padding:28px 20px 60px; }
+  h1 { font-size:1.5rem; margin:0 0 4px; }
+  p.lede { color:var(--muted); margin:0 0 20px; }
+  .stage { perspective:900px; background:#fff; border:1px solid var(--line);
+           border-radius:10px; padding:28px; display:flex; justify-content:center; }
+  .sheet { width:min(100%,520px); padding:32px 18px; border:2px solid var(--accent);
+           background:rgba(255,255,255,.72); border-radius:6px;
+           transition:transform .5s ease; transform-style:preserve-3d; }
+  .sheet span { display:block; text-align:center; font:700 34px/1.2 ui-monospace, Menlo, monospace;
+                letter-spacing:.06em; color:var(--accent); }
+  .sheet small { display:block; text-align:center; color:var(--muted); margin-top:10px; font-size:13px; }
+  .stage.flip .sheet { transform:scaleX(-1); }
+  .stage.turn .sheet { transform:rotateY(180deg); }
+  /* Both at once. The two rules above set the same property, so without this rule the
+     later one wins and only the turn is applied. The caption claims both, so both must
+     be applied: turn to see the back, then mirror to read it again. */
+  .stage.flip.turn .sheet { transform:scaleX(-1) rotateY(180deg); }
+  .controls { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0 6px; }
+  button { font:inherit; padding:9px 14px; border-radius:8px; border:1px solid var(--ink);
+           background:#fff; color:var(--ink); cursor:pointer; }
+  button[aria-pressed="true"] { background:var(--ink); color:#fff; }
+  #caption { min-height:3em; margin:10px 0 0; padding:12px 14px; background:#fff;
+             border-left:3px solid var(--accent); }
+  table { width:100%; border-collapse:collapse; margin-top:22px; font-size:15px; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); }
+  .muted { color:var(--muted); }
+  .claim { margin-top:22px; padding:14px 16px; background:#fff; border:1px solid var(--line); border-radius:8px; }
+  .claim h2 { font-size:1rem; margin:0 0 8px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>One sheet, three views</h1>
+  <p class="lede">A demonstration of perspective, not of physics. The sheet does not change. What changes is
+  the path from the sheet to your eye.</p>
+
+  <div class="stage" id="stage">
+    <div class="sheet" id="sheet">
+      <span>TIME, PLACE, NOW</span>
+      <small>written on one side of a clear sheet</small>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button id="flip" aria-pressed="false">Mirror the footage</button>
+    <button id="turn" aria-pressed="false">Look from the back</button>
+    <button id="reset">Reset</button>
+  </div>
+  <p id="caption" aria-live="polite">The camera sees the writing as it was written. Nothing is reversed.</p>
+
+  <table>
+    <thead><tr><th>View</th><th>What happens</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td>As filmed</td><td>Letters read left to right</td><td>A recording from one side</td></tr>
+      <tr><td>Footage mirrored</td><td>Letters read right to left and look reversed</td><td>A transformation of the image, after recording</td></tr>
+      <tr><td>Seen from the back</td><td>Letters look reversed, because you see them through the sheet</td><td>A change of viewpoint, with no change to the object</td></tr>
+      <tr><td>On the retina (not shown here)</td><td>The lens forms an inverted image; the brain accounts for it</td><td>An optical event in the eye, before any interpretation</td></tr>
+    </tbody>
+  </table>
+
+  <div class="claim">
+    <h2>One sheet, two descriptions</h2>
+    <p>The sheet is the same object in every row. The <strong>object</strong> is what a second observer can
+    measure: the letters, their order, the ink. The <strong>subject</strong> is the view from a position. A
+    description that gives only one of the two is incomplete, not wrong.</p>
+    <p>Moving from one description to the other is coordination, not change: the object is not edited, the
+    records are brought into agreement. In the architecture of this project that operation is
+    <strong>Transalignment</strong>. The change of position that produces a new view is not a transformation
+    of the sheet.</p>
+  </div>
+
+  <div class="claim">
+    <h2>What this shows, and what it does not</h2>
+    <p><strong>Established:</strong> a mirror reverses the axis across which it reflects, not "left and right"
+    in general. A camera records from a position. A digital flip is a transformation of pixels. The eye forms
+    an inverted image on the retina, and the brain accounts for it. These are four different events, and this
+    page demonstrates only the first three as images. The retina is described, not shown.</p>
+    <p><strong>Proposed:</strong> that a change of perspective can change what a viewer reads without changing
+    what is there. That is true of the image on this page. It is a model of interpretation, not a claim that
+    physical reality depends on an observer.</p>
+    <p class="muted">This is a simulation of the demonstration, not a recording of one. A real version needs a
+    clear sheet, a marker, a camera, and one edit: reverse the clip.</p>
+  </div>
+</main>
+<script>
+const stage = document.getElementById("stage");
+const flip = document.getElementById("flip");
+const turn = document.getElementById("turn");
+const caption = document.getElementById("caption");
+const BASE = "The camera sees the writing as it was written. Nothing is reversed.";
+
+function say(mirror, back) {
+  stage.classList.toggle("flip", mirror);
+  stage.classList.toggle("turn", back);
+  flip.setAttribute("aria-pressed", String(mirror));
+  turn.setAttribute("aria-pressed", String(back));
+  if (mirror && back) caption.textContent = "Both at once: the image is mirrored and you are behind the sheet. The writing is readable again, and the object never moved.";
+  else if (mirror) caption.textContent = "The footage is mirrored in editing. The sheet is unchanged; the image path is not. Read the letters: they are reversed.";
+  else if (back) caption.textContent = "You are behind the sheet, looking through it. The object is unchanged; your position is not. The writing looks reversed.";
+  else caption.textContent = BASE;
+}
+
+flip.onclick = () => say(!stage.classList.contains("flip"), stage.classList.contains("turn"));
+turn.onclick = () => say(stage.classList.contains("flip"), !stage.classList.contains("turn"));
+document.getElementById("reset").onclick = () => say(false, false);
+</script>
+</body>
+</html>

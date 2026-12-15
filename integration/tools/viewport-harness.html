@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Viewport harness</title>
+<!--
+  A test harness, not a product page.
+  It loads one screen in an iframe of an exact width, because the cloud browser
+  here offers no viewport control. The iframe has its own viewport, so layout
+  inside it is the layout at that width.
+
+  Use: /integration/tools/viewport-harness.html?w=1440&h=900&p=/prototype/perspective.html&auto=1
+  With auto=1 the harness waits for the screen, clicks both controls, waits for
+  the transition, measures the result and writes it as JSON into #result.
+  Read that element. The harness does not change the screen and does not score it.
+-->
+<style>
+  html, body { margin: 0; padding: 0; background: #111; }
+  #host { display: block; border: 0; background: #fff; }
+  #label { font: 12px monospace; background: #000; color: #0f0; padding: 2px 6px; margin: 0; }
+  #result { font: 11px monospace; color: #ddd; background: #000; margin: 0; padding: 4px 6px;
+            white-space: pre-wrap; max-width: 1600px; }
+</style>
+</head>
+<body>
+<p id="label">loading</p>
+<pre id="result">{}</pre>
+<iframe id="host" title="screen under test"></iframe>
+<script>
+  const q = new URLSearchParams(location.search);
+  const w = Math.max(240, Math.min(2560, parseInt(q.get("w") || "1440", 10)));
+  const h = Math.max(320, Math.min(2000, parseInt(q.get("h") || "900", 10)));
+  const p = q.get("p") || "/prototype/perspective.html";
+  const auto = q.get("auto") === "1";
+  const frame = document.getElementById("host");
+  const label = document.getElementById("label");
+  const out = document.getElementById("result");
+  frame.width = w;
+  frame.height = h;
+  label.textContent = w + " x " + h + "  " + p;
+  frame.src = p;
+
+  let tries = 0;
+  const wait = setInterval(() => {
+    tries++;
+    let d = null, win = null;
+    try { d = frame.contentDocument; win = frame.contentWindow; } catch (e) { d = null; }
+    if (!d || !d.querySelector || !d.querySelector("#caption")) {
+      if (tries > 40) { clearInterval(wait); out.textContent = JSON.stringify({width: w, error: "screen did not load"}); }
+      return;
+    }
+    clearInterval(wait);
+    document.title = "harness " + w + "x" + h + " ready";
+    if (!auto) return;
+    try {
+      const flip = d.querySelector("#flip"), turn = d.querySelector("#turn");
+      if (flip) flip.click();
+      if (turn) turn.click();
+      setTimeout(() => {
+        try {
+          const sheet = d.querySelector(".sheet");
+          const data = {
+            width: w, height: h, innerWidth: win.innerWidth, title: d.title,
+            transform: win.getComputedStyle(sheet).transform,
+            sheetWidth: Math.round(sheet.getBoundingClientRect().width),
+            scrollWidth: d.documentElement.scrollWidth,
+            overflow: d.documentElement.scrollWidth > win.innerWidth,
+            flipPressed: flip ? flip.getAttribute("aria-pressed") : null,
+            turnPressed: turn ? turn.getAttribute("aria-pressed") : null,
+            caption: d.querySelector("#caption") ? d.querySelector("#caption").textContent : null,
+            visibleText: sheet.innerText.replace(/\s+/g, " ").trim().slice(0, 60)
+          };
+          out.textContent = JSON.stringify(data, null, 2);
+          document.title = "harness " + w + "x" + h + " measured";
+        } catch (e2) {
+          out.textContent = JSON.stringify({width: w, error: String(e2)});
+        }
+      }, 950);
+    } catch (e) {
+      out.textContent = JSON.stringify({width: w, error: String(e)});
+    }
+  }, 200);
+</script>
+</body>
+</html>

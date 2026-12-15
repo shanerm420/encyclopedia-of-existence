@@ -1,0 +1,5 @@
+"id","item","reading","category","role","dynamic","mode","verdict","reason","class"
+"S1","Actual state","A configuration of attributes and relations at a time","configuration","bearer of the configuration","configuration","actual","configuration, not a simple kind","It is composed of particulars, attributes and relations, and adds no primitive","PROPOSAL"
+"S2","Possible state","A point in a state space or a model of a configuration","abstract","content","configuration (represented)","possible","representation, not an actual configuration","A possible state is a description, not a state of the world","PROPOSAL"
+"S3","Transition","A change from one configuration to another","occurrent","transformer","transition","actual","occurrent","A transition is an event, not a state","ESTABLISHED"
+"S4","Potentiality","A disposition to manifest in a state or an event","attribute (realizable)","governor","disposition","actual as disposition; possible in manifestation","disposition, not a state","A disposition is actual as a property and possible in its manifestation","ESTABLISHED"

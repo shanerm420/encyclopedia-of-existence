@@ -1,0 +1,7 @@
+"id","dimension","question","values","value_count","primary","class"
+"D1","Ontological category","What exists, and what depends on what?","particular attribute relation occurrent configuration abstract","6","yes","PROPOSAL"
+"D2","Explanatory role","What part does an item play in an explanation?","bearer attribute connector transformer governor vehicle content interpreter","8","yes","PROPOSAL"
+"D3","Dynamic status","Does it persist, occur, hold, change or remain potential?","continuant occurrent configuration transition disposition","5","yes","PROPOSAL"
+"D4","Representational role","How does something stand for something else?","vehicle content referent convention interpreter context","6","yes","PROPOSAL"
+"D5","Mode","Under what mode does it hold?","actual possible necessary deontic teleological","5","no","PROPOSAL"
+"D6","Provenance","Where does it come from?","discovered stipulated instituted measured","4","no","PROPOSAL"

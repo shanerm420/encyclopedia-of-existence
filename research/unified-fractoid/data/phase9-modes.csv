@@ -1,0 +1,7 @@
+"id","distinction","dimension","carrier","new_kind","reason","class"
+"Z1","Actual versus possible","mode and dynamic status","configuration or representation","no","The distinction is a mode and a dynamic status, not a new category","PROPOSAL"
+"Z2","True versus false","mode and representational role","content","no","Truth is a semantic mode of a content","ESTABLISHED"
+"Z3","Valid versus invalid","mode and relation","logical consequence","no","Validity is a mode of an argument, not a kind of object","ESTABLISHED"
+"Z4","Conforming versus nonconforming","mode and explanatory role","governor","no","Conformance is a mode of a constraint","ESTABLISHED"
+"Z5","Functional versus dysfunctional","mode and attribute","disposition","no","Function is a teleological mode of a disposition","PROPOSAL"
+"Z6","Intended versus unintended","provenance and mode","particular or occurrent","no","Intention is a provenance and a mode, not a kind","PROPOSAL"

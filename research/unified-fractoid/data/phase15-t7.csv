@@ -1,0 +1,6 @@
+"id","profile","T_c_K","ratio_to_reference","what_it_tests"
+"T7-0","uniform","1.147e7","0.73","the analytic uniform value. A code check, not a stellar model"
+"T7-1","linear, n=1","9.563e6","0.61","mild central concentration"
+"T7-2","quadratic, n=2","9.945e6","0.63","stronger concentration"
+"T7-3","cubic, n=3","1.082e7","0.69","the most concentrated profile in the family"
+"T7-R","reference","1.570e7","1.00","the solar model value"

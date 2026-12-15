@@ -45,7 +45,7 @@ The order of magnitude survives. **The number I published does not**, and it was
 | --- | --- |
 | Claim in the corpus | "Diamond is metastable. It converts to graphite, extremely slowly at room conditions" |
 | Sources inspected | IUPAC Gold Book, entry *diamond* (D01671), text read; White et al., *Angew Chem* 2021, abstract read; *Phys Chem Chem Phys* 2019, abstract read |
-| What they establish | IUPAC: diamond is **"thermodynamically stable at pressures above [a threshold] at room temperature and metastable at atmospheric pressure"**. White 2021: **for T < 400 K, graphite is always more stable than diamond at ambient pressure.** The gap is about **2 kJ/mol** — they are quasi-degenerate |
+| What they establish | IUPAC: diamond is **"thermodynamically stable at pressures above 6 GPa at room temperature and metastable at atmospheric pressure"** (Gold Book, entry `D01671`). White 2021: **for T < 400 K, graphite is always more stable than diamond at ambient pressure.** The gap is about **2 kJ/mol** — they are quasi-degenerate |
 | What they do not establish | A rate. **Thermodynamics says which way; it says nothing about how fast.** The slowness is kinetic, and I have no source for its magnitude |
 | Status | **`VERIFIED`** for the claim, with the rate marked `NOT ESTABLISHED` |
 | Correction needed | None to the claim. **The chapter should say the two are quasi-degenerate, roughly 2 kJ/mol apart**, because "metastable" alone suggests a large energy penalty and there is not one |

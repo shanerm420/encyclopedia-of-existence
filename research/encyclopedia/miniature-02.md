@@ -15,14 +15,24 @@
 
 | Claim | Source, and whether opened | What it actually establishes | What it does not |
 | --- | --- | --- | --- |
-| The body turns over about 60 kg of ATP a day | BioNumbers `BNID 105606`, citing Buono and Kolkhorst, *Adv Physiol Educ* 25:70–71, 2001. **Excerpt read; the article itself not opened** | An **estimate**: 0.136 kg of ATP per litre of oxygen consumed; 438 L of oxygen for a marathon gives about 60 kg | **Not a measurement of ATP.** It is a derivation from an assumed stoichiometry, and the assumption was 36 ATP per glucose |
+| The body turns over about **48 to 53 kg** of ATP a day | BioNumbers `BNID 105606`, citing Buono and Kolkhorst, *Adv Physiol Educ* 25:70–71, 2001. **Excerpt read; the article itself not opened** | The source reports 0.136 kg of ATP per litre of oxygen consumed, applied to 438 L. **That is the withdrawn basis: it assumes 36 ATP per glucose, and it yields about 59.5–60 kg, not 48–53 kg** | **Not a measurement of ATP.** The corrected range is a separate calculation: 29–32 ATP per glucose at the same oxygen volume gives 0.109–0.121 kg/L, hence 48–53 kg. See `ATP-RETRACTION-001` |
 | The same, from clinical physiology | *StatPearls*, "Physiology, Adenosine Triphosphate", 2023. **Excerpt read** | "100–150 moles of ATP per day" — roughly 50 to 76 kg by molar mass | A different accounting reaching the same order. Neither source measured ATP directly |
 | Maximum photosynthetic efficiency is near 4.6% for C3 and 6% for C4 | Zhu, Long and Ort 2010, **quoted in** *J Exp Bot* 72(17), 2021. The original not opened | The **theoretical maximum** at 30 °C and 380 ppm CO₂ | **Not the achieved value.** Crops reach about 2.4% (C3) and 3.7% (C4) over a season, and 3.5% / 4.3% briefly |
 | The C4 advantage disappears as CO₂ approaches 700 ppm | Same secondary source | A **falsifiable prediction** | Not tested here |
 
 **What this changed, and then changed again.** The ATP figure was marked `UNRESOLVED`, then `ESTABLISHED AS AN ESTIMATE`, and its 60 kg value was later withdrawn when the chemistry audit found the 36 ATP assumption outdated. **The current range is about 48 to 53 kg, in `miniature-01` revision 4.** This file keeps the history so the sequence stays visible.
 
-**A theoretical ceiling and an achieved yield differ by a factor of two**, and the popular version of the photosynthesis number silently swaps them.
+```text
+CORRECTION_RECORD
+ID: ATP-RETRACTION-001
+STATUS: WITHDRAWN
+OLD_VALUE: 36 ATP per glucose, giving about 59.5–60 kg of ATP turnover per day
+REASON: Outdated ATP-yield assumption. The conventional range is 29–32 per glucose
+CORRECTED_CLAIMS: C-ENERGY-001, C-ENERGY-002
+END_CORRECTION_RECORD
+```
+
+**A theoretical ceiling and an achieved yield differ by 1.92 for C3 and 1.62 for C4**, and the popular version of the photosynthesis number silently swaps them. *(Revision 3: replaces the superseded two-fold phrasing. See `C-ENERGY-005`.)*
 
 ## 1. `D02` — Matter and chemical change
 
@@ -82,8 +92,8 @@ Chemistry is the study of which rearrangements of atoms are possible, which are 
 
 | Question | The answer at room temperature and atmospheric pressure | Class |
 | --- | --- | --- |
-| **Thermodynamic stability:** which form has the lower free energy? | **Graphite.** IUPAC defines diamond as "thermodynamically stable at pressures above [a threshold] at room temperature and metastable at atmospheric pressure". The 2021 calorimetric study places graphite below diamond for all temperatures under 400 K at ambient pressure | **VERIFIED** — IUPAC Gold Book, *diamond*; White et al., *Angew Chem*, 2021, abstracts read |
-| **Kinetic stability:** why does a diamond not turn grey on the shelf? | Because the rearrangement requires breaking a network of strong bonds throughout the crystal. **The barrier is enormous, so the rate is negligible on any human timescale at room temperature.** Thermodynamics provides no timescale at all — this is a kinetic answer | **ESTABLISHED EXTERNAL for the mechanism; the rate is `NOT ESTABLISHED` here** |
+| **Thermodynamic stability:** which form has the lower free energy? | **Graphite.** IUPAC defines diamond as "thermodynamically stable at pressures above 6 GPa at room temperature and metastable at atmospheric pressure" (Gold Book, entry `D01671`). The 2021 calorimetric study places graphite below diamond for all temperatures under 400 K at ambient pressure | **VERIFIED** — IUPAC Gold Book, *diamond*; White et al., *Angew Chem*, 2021, abstracts read |
+| **Kinetic stability:** why does a diamond not turn grey on the shelf? | Because the rearrangement must nucleate and then advance an interface through the crystal, and low atomic mobility arrests it at room temperature. **The barrier is enormous, so the rate is negligible on any human timescale at room temperature.** Thermodynamics provides no timescale at all — this is a kinetic answer | **ESTABLISHED EXTERNAL for the mechanism; the rate is `NOT ESTABLISHED` here** |
 | **How large is the difference?** | **Small.** The two forms are quasi-degenerate, roughly 2 kJ/mol apart in the commonly cited figures, which is within the range where a modest change of conditions can reverse the ranking | **QUASI-DEGENERATE — the exact value carries uncertainty between sources** |
 
 **Why the third row matters.** Calling diamond "metastable" alone suggests a large energy penalty and a form clinging to existence. There is no large penalty. **Diamond is not far from stable; it is far from *converting*.** Those are different distances, measured in different units — joules per mole for the first, time for the second.
@@ -165,7 +175,7 @@ Life is chemistry that copies itself, with errors that are sometimes inherited. 
 | R20 | `D02` | `D03` | Functional | Water's polarity lets ions move, which is what a nerve impulse is | Says nothing about what a thought is | Established |
 | R21 | `D01` | `D03` | Mathematical | The efficiency ceiling applies to every metabolic step, so no organism escapes it | Does not say how close real organisms get | Established |
 | R22 | `D03` | `D01` | Historical | Photosynthesis rebuilt the atmosphere and filled it with an energy source | The timing is debated | Established, timing contested |
-| R23 | `D02` | `D01` | Functional | Combustion is the same chemistry as respiration, at a different rate | A fire and a cell share the reaction, not the machinery | **Established by mechanism; the analogy is a trap** |
+| R23 | `D02` | `D01` | Functional | Combustion is the same chemistry as respiration, at a different rate | A fire and a cell share the reaction, not the machinery | **Stoichiometry verified (`C-REL-023`); the analogy is not established** |
 | R24 | `D03` | `D02` | Analogical | "Genetic code" borrows the idea of a code | A code needs an encoder and a decoder. **Here they are the same chemistry** | **Analogical. Contested when pushed** |
 | R25 | `D01` | `D02` | Historical | The steam engine came before thermodynamics, and the theory was built to explain it | The direction is not universal: some chemistry led theory | Established |
 | R26 | `D03` | `D03` | Contested | The species concept | Ring species and horizontal transfer break it | **Contested** |

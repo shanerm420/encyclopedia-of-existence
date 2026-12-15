@@ -1,0 +1,298 @@
+{
+  "schema": "encyclopedia-relations/1",
+  "generated": "2026-12-13",
+  "note": "Every relation carries a class and an evidence field. A relation may be weak; it may not be unclassified. Ids match the index in 01-unified-model.md section 10.",
+  "classes": ["ORIGINATED", "MATHEMATICAL", "RECOVERED", "DERIVED", "INFERRED", "CANDIDATE", "WORKING HYPOTHESIS", "OWNER-STATED"],
+  "relations": [
+    {
+      "id": "R-01",
+      "subject": "the five structural levels",
+      "predicate": "are",
+      "object": "6, 7, 13, 4 and 42",
+      "class": "ORIGINATED",
+      "evidence": "src/framework/architecture-working-map.md"
+    },
+    {
+      "id": "R-02",
+      "subject": "6",
+      "predicate": "is the count of",
+      "object": "the process axis",
+      "class": "CANDIDATE",
+      "evidence": "src/framework/architecture-working-map.md",
+      "note": "The record calls this a working hypothesis."
+    },
+    {
+      "id": "R-03",
+      "subject": "7",
+      "predicate": "is the count of",
+      "object": "the aspect axis",
+      "class": "CANDIDATE",
+      "evidence": "src/framework/integrated-architecture.md",
+      "note": "Names supplied as a working scaffold; the count is a working hypothesis."
+    },
+    {
+      "id": "R-04",
+      "subject": "13",
+      "predicate": "equals",
+      "object": "6 + 7",
+      "class": "MATHEMATICAL",
+      "evidence": "COMPUTED integration/tools/check_numbers.py"
+    },
+    {
+      "id": "R-05",
+      "subject": "13",
+      "predicate": "is the culmination and integration of",
+      "object": "6 and 7",
+      "class": "ORIGINATED",
+      "evidence": "src/framework/architecture-working-map.md"
+    },
+    {
+      "id": "R-06",
+      "subject": "42",
+      "predicate": "equals",
+      "object": "6 x 7",
+      "class": "MATHEMATICAL",
+      "evidence": "COMPUTED integration/tools/check_numbers.py"
+    },
+    {
+      "id": "R-07",
+      "subject": "42",
+      "predicate": "is the size of",
+      "object": "the intersection matrix",
+      "class": "INFERRED",
+      "evidence": "src/framework/architecture-working-map.md",
+      "note": "Owner direction; the matrix reading is an inference from the product."
+    },
+    {
+      "id": "R-08",
+      "subject": "4",
+      "predicate": "is the count of",
+      "object": "the transformations",
+      "class": "ORIGINATED",
+      "evidence": "src/framework/architecture-working-map.md"
+    },
+    {
+      "id": "R-09",
+      "subject": "the four transformations",
+      "predicate": "describe",
+      "object": "how change occurs across the architecture",
+      "class": "ORIGINATED",
+      "evidence": "src/framework/architecture-working-map.md"
+    },
+    {
+      "id": "R-10",
+      "subject": "the four transformations",
+      "predicate": "form",
+      "object": "a repeatable sequence",
+      "class": "INFERRED",
+      "evidence": "src/framework/architecture-working-map.md",
+      "note": "The record calls this the owner's inference."
+    },
+    {
+      "id": "R-11",
+      "subject": "6",
+      "predicate": "associates with",
+      "object": "negative / bad; and 7 with positive / good",
+      "class": "ORIGINATED",
+      "evidence": "src/framework/architecture-working-map.md"
+    },
+    {
+      "id": "R-12",
+      "subject": "the seven aspects",
+      "predicate": "are",
+      "object": "three polar pairs and one medium",
+      "class": "INFERRED",
+      "evidence": "src/framework/integrated-architecture.md",
+      "note": "Depends on the order the owner wrote and the record's note that two pairs are written as pairs."
+    },
+    {
+      "id": "R-13",
+      "subject": "the six operations",
+      "predicate": "are",
+      "object": "three polar pairs",
+      "class": "INFERRED",
+      "evidence": "COMPUTED 6 = 7 - 1 under the pairing model",
+      "note": "Prediction P-1; refuted by six names that do not pair."
+    },
+    {
+      "id": "R-14",
+      "subject": "13",
+      "predicate": "is",
+      "object": "six pairs plus one medium",
+      "class": "DERIVED",
+      "evidence": "DERIVED from R-12, R-13 and R-04"
+    },
+    {
+      "id": "R-15",
+      "subject": "the Thirteenth Principality",
+      "predicate": "is",
+      "object": "the medium at principality level",
+      "class": "INFERRED",
+      "evidence": "src/framework/thirteenth-principality.md",
+      "note": "Prediction P-3; corroborated by the stated cross-cutting role, not proved by it."
+    },
+    {
+      "id": "R-16",
+      "subject": "the Thirteenth Principality",
+      "predicate": "cross-cuts",
+      "object": "the whole architecture",
+      "class": "ORIGINATED",
+      "evidence": "src/framework/thirteenth-principality.md"
+    },
+    {
+      "id": "R-17",
+      "subject": "0",
+      "predicate": "is potential; infinity is continuation; the cycle returns to 0",
+      "object": "the regenerative cycle",
+      "class": "OWNER-STATED",
+      "evidence": "OWNER-INSTRUCTION cycle 1"
+    },
+    {
+      "id": "R-18",
+      "subject": "the cycle",
+      "predicate": "is",
+      "object": "a spiral that carries a record",
+      "class": "INFERRED",
+      "evidence": "01-unified-model.md",
+      "note": "A circle would return to an identical zero and lose the traversal."
+    },
+    {
+      "id": "R-19",
+      "subject": "42",
+      "predicate": "is not divisible by",
+      "object": "12",
+      "class": "MATHEMATICAL",
+      "evidence": "COMPUTED integration/tools/check_numbers.py",
+      "note": "42 / 12 = 3.5, so no equal twelve-way partition of the field exists."
+    },
+    {
+      "id": "R-20",
+      "subject": "the twelve principalities",
+      "predicate": "are",
+      "object": "profiles over the field, not cells",
+      "class": "INFERRED",
+      "evidence": "01-unified-model.md",
+      "note": "Prediction P-4."
+    },
+    {
+      "id": "R-21",
+      "subject": "Transformance",
+      "predicate": "is",
+      "object": "potential becoming actual",
+      "class": "DERIVED",
+      "evidence": "src/framework/architecture-working-map.md",
+      "note": "The owner's statement read against FD-05 and FD-06."
+    },
+    {
+      "id": "R-22",
+      "subject": "Transformation",
+      "predicate": "is",
+      "object": "reconfiguration within actuality",
+      "class": "DERIVED",
+      "evidence": "src/framework/architecture-working-map.md"
+    },
+    {
+      "id": "R-23",
+      "subject": "Transcendence",
+      "predicate": "is",
+      "object": "expansion of the describable space",
+      "class": "INFERRED",
+      "evidence": "src/framework/architecture-working-map.md",
+      "note": "Formal reading of the owner's statement; the test is non-expressibility in the prior vocabulary."
+    },
+    {
+      "id": "R-24",
+      "subject": "Transalignment",
+      "predicate": "is",
+      "object": "a consistency map between records",
+      "class": "DERIVED",
+      "evidence": "src/framework/architecture-working-map.md",
+      "note": "Coordination, verification, integration and reconnection, read as an operation on records."
+    },
+    {
+      "id": "R-25",
+      "subject": "the four transformations",
+      "predicate": "compose in",
+      "object": "the order the owner wrote",
+      "class": "INFERRED",
+      "evidence": "03-transformations-mathematics.md"
+    },
+    {
+      "id": "R-26",
+      "subject": "a borrowed capability",
+      "predicate": "is",
+      "object": "Transformance, not Transcendence",
+      "class": "INFERRED",
+      "evidence": "src/framework/genie-model.md",
+      "note": "Answers D-23 for the owner's ruling; the record's own rating is moderate."
+    },
+    {
+      "id": "R-27",
+      "subject": "91",
+      "predicate": "equals",
+      "object": "T(13) and H(7)",
+      "class": "MATHEMATICAL",
+      "evidence": "COMPUTED integration/tools/check_numbers.py",
+      "note": "Forced by 13 = 2*7 - 1."
+    },
+    {
+      "id": "R-28",
+      "subject": "91",
+      "predicate": "equals",
+      "object": "42 + 49, the field plus the aspect self-pairs",
+      "class": "DERIVED",
+      "evidence": "DERIVED from V4",
+      "note": "A counting reading of 7(6+7). It names no structure."
+    },
+    {
+      "id": "R-29",
+      "subject": "365",
+      "predicate": "equals",
+      "object": "4 x 91 + 1 and 13 squared plus 14 squared",
+      "class": "MATHEMATICAL",
+      "evidence": "COMPUTED integration/tools/check_numbers.py",
+      "note": "4 x 91 and 7 x 52 are one fact, because 4 x 13 = 52."
+    },
+    {
+      "id": "R-30",
+      "subject": "the two sevens",
+      "predicate": "are",
+      "object": "a taxonomy and a checklist, not one system",
+      "class": "RECOVERED",
+      "evidence": "research/architecture/thirteen-part-architecture.md",
+      "note": "No candidate relation among complement, hierarchy, overlap and incompatibility is supported."
+    },
+    {
+      "id": "R-31",
+      "subject": "the five structural levels",
+      "predicate": "are not",
+      "object": "the L1 to L5 access levels",
+      "class": "RECOVERED",
+      "evidence": "02-registers.md"
+    },
+    {
+      "id": "R-32",
+      "subject": "the twelve principality labels",
+      "predicate": "are",
+      "object": "owner labels, not repository names",
+      "class": "RECOVERED",
+      "evidence": "registry/principalities.json"
+    },
+    {
+      "id": "R-33",
+      "subject": "Time, Place and Now",
+      "predicate": "map to",
+      "object": "FD-07; the FD-03/FD-04 pair; the FD-05 to FD-06 actualisation",
+      "class": "INFERRED",
+      "evidence": "06-time-perspective-control.md"
+    },
+    {
+      "id": "R-34",
+      "subject": "the six process names",
+      "predicate": "do not exist in",
+      "object": "any of the nine commits",
+      "class": "RECOVERED",
+      "evidence": "COMPUTED git rev-list --all; git grep FP-01"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+"id","item","state","evidence","what_remains","rule"
+"B1","mechanical citation audit","closed at Phase Twenty","23 rows identified; 19 mechanically confirmed; 4 adjudicated; 20 standards-based identifiers; 3 database keys","nothing mechanical","no further repair is planned without a new source"
+"B2","historical baselines","closed","phase12-sources.csv sha256 595ea389; phase18-audit.csv sha256 0967fc09; neither file changed","nothing","no retroactive alteration of an audit result"
+"B3","S15 publication year","open, with an archival limitation","index year 1927; register year 1926; volume 2 and pages 31-113 agree; Lincei Busta 108, item 513; no catalogue record of the 1926 printing","a catalogue record or a title page of the 1926 printing","the archival locator is not the printed memoir, and a missing record is not evidence of absence"
+"B4","Alberts sixth-edition year","open, catalogue-dependent","Blackwell's gives 2014; UW-Madison gives 2015; the register keeps 2014","a title page of a copy","both years stay recorded; neither replaces the other"
+"B5","three accepted differences","open, provisional","S04, S22 and S23; six reviewer fields are blank","an independent reviewer","author adjudication is not independent verification"
+"B6","Phase Twelve verdicts","reproduced, not independently validated","6 of 6 reproduced; 0 flips; no score input reads a citation","an independent re-score","reproduction is not validation"
+"B7","measured negative and not measured","rule retained","two queries returned no record; one returned an unrelated item; one request timed out","nothing","a missing answer is not evidence of absence"

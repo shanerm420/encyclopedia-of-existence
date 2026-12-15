@@ -1,0 +1,65 @@
+experiment,case,metric,value,unit,status
+10-fibration,uniform cover,weak_quotient,True,bool,TESTED
+10-fibration,uniform cover,fibration_failures,0,pairs,TESTED
+10-fibration,uniform cover,strong_fibration,True,bool,TESTED
+10-fibration,uniform cover,covering_failures,0,pairs,TESTED
+10-fibration,uniform cover,covering,True,bool,TESTED
+10-fibration,twisted cover,weak_quotient,True,bool,TESTED
+10-fibration,twisted cover,fibration_failures,0,pairs,TESTED
+10-fibration,twisted cover,strong_fibration,True,bool,TESTED
+10-fibration,twisted cover,covering_failures,0,pairs,TESTED
+10-fibration,twisted cover,covering,True,bool,TESTED
+10-fibration,branch (two sheets merge),weak_quotient,True,bool,TESTED
+10-fibration,branch (two sheets merge),fibration_failures,0,pairs,TESTED
+10-fibration,branch (two sheets merge),strong_fibration,True,bool,TESTED
+10-fibration,branch (two sheets merge),covering_failures,12,pairs,TESTED
+10-fibration,branch (two sheets merge),covering,False,bool,TESTED
+10-fibration,merge (two lifts from one copy),weak_quotient,True,bool,TESTED
+10-fibration,merge (two lifts from one copy),fibration_failures,12,pairs,TESTED
+10-fibration,merge (two lifts from one copy),strong_fibration,False,bool,TESTED
+10-fibration,merge (two lifts from one copy),covering_failures,12,pairs,TESTED
+10-fibration,merge (two lifts from one copy),covering,False,bool,TESTED
+10-fibration,partial cover (one sheet),weak_quotient,True,bool,TESTED
+10-fibration,partial cover (one sheet),fibration_failures,6,pairs,TESTED
+10-fibration,partial cover (one sheet),strong_fibration,False,bool,TESTED
+10-fibration,partial cover (one sheet),covering_failures,12,pairs,TESTED
+10-fibration,partial cover (one sheet),covering,False,bool,TESTED
+10-fibration,spurious edge,weak_quotient,False,bool,TESTED
+10-fibration,spurious edge,fibration_failures,1,pairs,TESTED
+10-fibration,spurious edge,covering_failures,1,pairs,TESTED
+10-fibration,summary,cases,5,cases,TESTED
+10-fibration,summary,weak_pass,5,cases,TESTED
+10-fibration,summary,strong_pass,3,cases,TESTED
+10-fibration,summary,covering_pass,2,cases,TESTED
+10-fibration,summary,weak_is_vacuous_on_uniform_refinements,True,bool,TESTED
+11-generation,all maps and properties,maps,256,maps,TESTED
+11-generation,all maps and properties,properties,16,properties,TESTED
+11-generation,all maps and properties,pairs,4096,pairs,TESTED
+11-generation,all maps and properties,invariant_pairs,1584,pairs,TESTED
+11-generation,all maps and properties,non_invariant_pairs,2512,pairs,TESTED
+11-generation,all maps and properties,first_step_false_accepts_total,3072,states,TESTED
+11-generation,all maps and properties,sound_iff_invariant,True,bool,TESTED
+11-generation,non-permutation 0->1->2->3->3,false_accepts,1,states,TESTED
+11-generation,non-permutation 0->1->2->3->3,steps_to_failure_from_0,3,steps,TESTED
+11-generation,all maps and properties,repeated_check_rejections,8192,state-checks,TESTED
+12-composition,closed component A,invariant,True,bool,TESTED
+12-composition,"port coupling, unconstrained environment",invariant,False,bool,TESTED
+12-composition,"port coupling, unconstrained environment",counterexample,"(a=1, b=1)",state,TESTED
+12-composition,"port coupling, assumption b=0",invariant,True,bool,TESTED
+12-composition,"interior coupling, A writes B",invariant,False,bool,TESTED
+12-composition,"interior coupling, A writes B",counterexample,"(a=0, b=1)",state,TESTED
+12-composition,disjoint product,invariant,True,bool,TESTED
+13-certification,measure pairs,measures,81,measures,TESTED
+13-certification,measure pairs,rules,24,rules,TESTED
+13-certification,measure pairs,pairs,6480,pairs,TESTED
+13-certification,measure pairs,conservative,540,pairs,TESTED
+13-certification,measure pairs,conservative_transfer,540,pairs,TESTED
+13-certification,measure pairs,conservative_implies_transfer,True,bool,TESTED
+13-certification,measure pairs,radical,5940,pairs,TESTED
+13-certification,measure pairs,radical_transfer,1498,pairs,TESTED
+13-certification,finite self-check,maps_checked,256,maps,TESTED
+13-certification,finite self-check,maps_without_fixed_point,81,maps,TESTED
+13-certification,finite self-check,every_map_decided,True,bool,TESTED
+13-certification,radical chain,changes,3,changes,TESTED
+13-certification,radical chain,fresh_checks,3,checks,TESTED
+13-certification,radical chain,terminates,True,bool,TESTED

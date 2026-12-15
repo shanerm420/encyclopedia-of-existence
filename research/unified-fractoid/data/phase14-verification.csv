@@ -1,0 +1,3 @@
+"id","system","test","route2","method","route2_value","route1_value","agreement","note"
+"T7","the Sun","central temperature","partial","a family of density profiles, integrated hydrostatically","n=0 1.15e+07; n=3 1.08e+07 K","7.706e6 K, ratio 2.04","negative. The family spans 9.6e6 to 1.15e7 K, below 1.57e7, so it does not corroborate the reference","a structural variant that fails. T7 needs a real stellar model"
+"T8","the Sun","main-sequence lifetime","no","none. The fuel fraction is an assumption, not a measurement","7.3 to 13.5 Gyr for fractions 0.07 to 0.13","10.36 Gyr","the 3.6 per cent match holds only at a fraction of 0.10","sensitivity, not a second route"

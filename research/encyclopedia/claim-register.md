@@ -8,7 +8,7 @@
 | Origin | Shane Marshall's sprint order, 12 December 2026 |
 | What it is | The place where a claim's current status lives. **Chapters cite an ID and do not restate a number** |
 | What it is not | Not a summary of the chapters. If this file and a chapter disagree, **this file is right and the chapter is stale** |
-| Revision | 2 |
+| Revision | 3 |
 
 ## 0. What revision 2 fixes
 
@@ -117,13 +117,13 @@ The consistency checker, made to fail closed, **refused to parse this register**
 
 | # | Defect | Disposition | Applied? |
 | --- | --- | --- | --- |
-| 1 | "differ by a factor of two" in `miniature-02` | Correction to `C-ENERGY-005` | **No** |
+| 1 | "differ by a factor of two" in `miniature-02` | Correction to `C-ENERGY-005` | **Applied — commit pending** |
 | 2 | Two status labels for photosynthesis | Correction: `C-ENERGY-003` is `QUOTED`, and no other label is permitted | **No** |
-| 3 | "no one has measured it directly" | Qualification: limited to the literature inspected | **No** |
-| 4 | "It is quoted everywhere" | Withdrawal: no corpus, no frequency analysis | **No** |
-| 5 | IUPAC quoted as "above [a threshold]" | Correction: paraphrase, or quote with the value | **No** |
-| 6 | Diamond mechanism as bulk bond breaking | Correction to `C-CHEM-003` | **No** |
-| 7 | `R23` "Established by mechanism; the analogy is a trap" | Correction to `C-REL-023` | **No** |
+| 3 | "no one has measured it directly" | Qualification: limited to the literature inspected | **Applied — commit pending** |
+| 4 | "It is quoted everywhere" | Withdrawal: no corpus, no frequency analysis | **Applied — commit pending** |
+| 5 | IUPAC quoted as "above [a threshold]" | Correction: paraphrase, or quote with the value | **Applied — commit pending** |
+| 6 | Diamond mechanism as bulk bond breaking | Correction to `C-CHEM-003` | **Applied — commit pending** |
+| 7 | `R23` "Established by mechanism; the analogy is a trap" | Correction to `C-REL-023` | **Applied — commit pending** |
 | 8 | Carnot example at 600 K without justification | Qualification of `C-ENERGY-006` | **No** |
 
 ## 9. The consistency test
@@ -144,3 +144,4 @@ The consistency checker, made to fail closed, **refused to parse this register**
 | --- | --- | --- | --- |
 | 1 | `8c16539` | 12 December 2026 | First register: seven-status vocabulary, frozen baseline, twenty-one claims, two calculation records, eight defect dispositions |
 | 2 | this commit | 12 December 2026 | **Eight-status vocabulary with `ANALYTIC`**, because four claims had been given non-statuses the checker refused; statuses now lead their cells so a parser can read one per claim |
+| 3 | commit pending | 12 December 2026 | **Ten-findings pass applied** in the chapters: the two-fold phrasing replaced with 1.92 / 1.62, the IUPAC quotation given its value (6 GPa), the ATP negatives narrowed and withdrawn, the diamond mechanism corrected to nucleation and interface migration, and `R23` restated as stoichiometry verified with the analogy not established. No claim status was changed |
