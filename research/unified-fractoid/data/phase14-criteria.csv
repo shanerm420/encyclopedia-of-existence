@@ -1,0 +1,8 @@
+"id","function","scale","question","replaces","note"
+"C1","Coverage","0 to 2","Are the relevant constituents, relationships, levels and boundaries named?","structural","A gate, not a gain. More parts do not earn a level."
+"C2","Mechanism","0 to 2","Are the operations named, and does the mechanism account for the observed behaviour?","mechanistic and causal","Causal is a support condition, not a second score."
+"C3","Prediction","0 to 2","Does the reading yield an expectation that was stated before the observation or checked on independent data?","predictive","2 prospective or independently tested; 1 retrospective; 0 none."
+"C4","Reconstruction","0 to 2","Can the state be rebuilt from the stated inputs, constraints and transformations?","reconstruct","2 with a test; 1 with a route; 0 none; ? if unknown."
+"R1","Emergence","retired","Does the reading claim a whole-level property?","emergent","A property of the system, not of the explanation. Reported, not scored."
+"R2","Uncertainty","retired","Does the reading state its own error?","uncertainty","A quality of the claim, not explanatory power. Reported, not scored."
+"R3","Structural completeness","retired","How many items are named?","structural","Merged into coverage. Counting items rewards length."

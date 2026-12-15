@@ -1,0 +1,7 @@
+"id","system","base","gain_coverage","gain_mechanism","gain_prediction","gain_reconstruction","basis","verdict","strength","note"
+"G1","hydrogen atom","constituent","0","0","0","0","none","tie","none","the integrated row adds a level and no function value"
+"G2","water molecule","system","0","+1","0","0","mechanism","win","minimal","the mechanism replaces a rule with an account of why the angle is 104.48"
+"G3","glycolysis","constituent","0","0","0","0","none","tie","none","the yield is derived from steps that were fitted to it. No prospective gain"
+"G4","RSA","constituent","0","0","0","0","none","tie","none","correctness is already complete at one level"
+"G5","hare and lynx","constituent","0","0","0","+1","reconstruction","win","minimal","the interaction lets the cycle be rebuilt; the rates alone do not"
+"G6","the Sun","system","0","0","0","?","unknown","indeterminate","none","the rate to T_c link cannot be checked without the structure model"

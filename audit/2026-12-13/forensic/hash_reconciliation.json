@@ -1,0 +1,34 @@
+{
+  "algorithm": "SHA-256",
+  "manifest": "audit/2026-12-12/baseline-sha256.txt",
+  "baseline": "8cadd70",
+  "command": "python3 audit/2026-12-12/closure/tools/hash_sweep.py",
+  "result": {
+    "baseline_files_at_8cadd70": 284,
+    "manifest_entries": 283,
+    "in_baseline_not_in_manifest": [
+      "audit/2026-12-12/baseline-sha256.txt"
+    ],
+    "in_manifest_not_in_baseline": [],
+    "match": 283,
+    "modified": 0,
+    "missing": 0,
+    "added_since_baseline_at_head": 127,
+    "removed_since_baseline": 0,
+    "changed_since_baseline": 8,
+    "coverage_explained": true,
+    "exit_code": 0
+  },
+  "counts_reconciled": {
+    "284": "tracked files at 8cadd70 (the audited v2 baseline)",
+    "283": "manifest entries; 284 minus the manifest itself, which cannot hash itself",
+    "288": "tracked files at 528c41e (baseline 284 + 4 repair files)",
+    "355": "tracked files at 49937cf (baseline 284 + 71 added; 8 of the 284 modified)",
+    "353": "tracked files at 7e3c383; 284 + 69 added",
+    "69": "files added between 8cadd70 and 7e3c383",
+    "127": "files added between 8cadd70 and 3cd708d (current HEAD)",
+    "411": "tracked files at current HEAD"
+  },
+  "compatibility": "All counts are true at their own commit. They are not five measures of one snapshot. 284 + 69 = 353; 284 + 127 = 411; 284 + 71 = 355; 284 + 4 = 288.",
+  "caveat": "A matching hash proves the bytes equal the manifest. It does not prove the content is correct."
+}

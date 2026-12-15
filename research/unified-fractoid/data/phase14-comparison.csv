@@ -1,0 +1,7 @@
+"id","system","phase12","phase13","phase14","change"
+"C1","hydrogen atom","cross-level ties, constituent wins","constituent","tie","the tie is now reported as a tie"
+"C2","water molecule","cross-level, contested","system","cross-level, minimal","a mechanism gain, one point"
+"C3","glycolysis","cross-level, clear","cross-level","tie","the yield was retrospective, so the clear win does not survive"
+"C4","RSA","cross-level ties, constituent wins","constituent","tie","no function value is added"
+"C5","hare and lynx","cross-level, clear","cross-level","cross-level, minimal","a reconstruction gain, one point"
+"C6","the Sun","system","system","indeterminate","the bridge cannot be checked, so no winner is named"

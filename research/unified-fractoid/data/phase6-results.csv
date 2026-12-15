@@ -1,0 +1,200 @@
+experiment,case,metric,value,unit,status
+22-derivation,primitives,count,5,count,TESTED
+22-derivation,primitives,ids,P1 P2 P3 P4 P5,count,TESTED
+22-derivation,relations,count,21,count,TESTED
+22-derivation,relations,owner,13,count,TESTED
+22-derivation,relations,addition,8,count,TESTED
+22-derivation,table,all_primitives_declared,True,count,TESTED
+22-derivation,table,depth_matches_set,True,count,TESTED
+22-derivation,depth,depth_1,5,count,TESTED
+22-derivation,depth,depth_2,8,count,TESTED
+22-derivation,depth,depth_3,8,count,TESTED
+22-derivation,depth,max_depth,3,count,TESTED
+22-derivation,status,primitive,5,count,TESTED
+22-derivation,status,derived,16,count,TESTED
+22-derivation,owner,primitive_level,5,count,TESTED
+22-derivation,owner,derived,8,count,TESTED
+22-derivation,owner,primitive_pairs,R01 R02 R04 R06 R09,count,TESTED
+22-derivation,owner,derived_pairs,R03 R05 R07 R08 R10 R11 R12 R13,count,TESTED
+22-derivation,primitive P1,relations_using,12,count,TESTED
+22-derivation,primitive P1,sole_basis_of,R01,count,TESTED
+22-derivation,primitive P1,necessary,True,count,TESTED
+22-derivation,primitive P2,relations_using,7,count,TESTED
+22-derivation,primitive P2,sole_basis_of,R02,count,TESTED
+22-derivation,primitive P2,necessary,True,count,TESTED
+22-derivation,primitive P3,relations_using,5,count,TESTED
+22-derivation,primitive P3,sole_basis_of,R04,count,TESTED
+22-derivation,primitive P3,necessary,True,count,TESTED
+22-derivation,primitive P4,relations_using,6,count,TESTED
+22-derivation,primitive P4,sole_basis_of,R06,count,TESTED
+22-derivation,primitive P4,necessary,True,count,TESTED
+22-derivation,primitive P5,relations_using,15,count,TESTED
+22-derivation,primitive P5,sole_basis_of,R09,count,TESTED
+22-derivation,primitive P5,necessary,True,count,TESTED
+22-derivation,minimality,all_five_necessary,True,count,TESTED
+22-derivation,minimality,strong_minimality,untested,count,DEFINITION
+22-derivation,additions,primitives_outside_set,0,count,TESTED
+22-derivation,additions,covered_by_five,True,count,TESTED
+22-derivation,primitive P1,additions_using,5,count,TESTED
+22-derivation,primitive P2,additions_using,2,count,TESTED
+22-derivation,primitive P3,additions_using,2,count,TESTED
+22-derivation,primitive P4,additions_using,3,count,TESTED
+22-derivation,primitive P5,additions_using,7,count,TESTED
+23-separation,relations,count,21,count,TESTED
+23-separation,entailments,declared,25,count,TESTED
+23-separation,entailments,closure,37,count,TESTED
+23-separation,witnesses,count,23,count,TESTED
+23-separation,witnesses,entailment_violations,0,count,TESTED
+23-separation,witnesses,consistent,True,count,TESTED
+23-separation,relation R01,witnesses,23,count,TESTED
+23-separation,relation R02,witnesses,4,count,TESTED
+23-separation,relation R03,witnesses,1,count,TESTED
+23-separation,relation R04,witnesses,3,count,TESTED
+23-separation,relation R05,witnesses,2,count,TESTED
+23-separation,relation R06,witnesses,4,count,TESTED
+23-separation,relation R07,witnesses,1,count,TESTED
+23-separation,relation R08,witnesses,1,count,TESTED
+23-separation,relation R09,witnesses,13,count,TESTED
+23-separation,relation R10,witnesses,1,count,TESTED
+23-separation,relation R11,witnesses,3,count,TESTED
+23-separation,relation R12,witnesses,2,count,TESTED
+23-separation,relation R13,witnesses,2,count,TESTED
+23-separation,relation R14,witnesses,1,count,TESTED
+23-separation,relation R15,witnesses,1,count,TESTED
+23-separation,relation R16,witnesses,1,count,TESTED
+23-separation,relation R17,witnesses,1,count,TESTED
+23-separation,relation R18,witnesses,1,count,TESTED
+23-separation,relation R19,witnesses,1,count,TESTED
+23-separation,relation R20,witnesses,2,count,TESTED
+23-separation,relation R21,witnesses,1,count,TESTED
+23-separation,coverage,unheld_relations,0,count,TESTED
+23-separation,coverage,relation_coverage,21,count,TESTED
+23-separation,matrix,ordered_pairs,420,count,TESTED
+23-separation,matrix,required_separations,383,count,TESTED
+23-separation,matrix,covered,383,count,TESTED
+23-separation,matrix,uncovered,0,count,TESTED
+23-separation,matrix,entailed_pairs,37,count,TESTED
+23-separation,primitives,ordered_pairs,20,count,TESTED
+23-separation,primitives,entailed_pairs,4,count,TESTED
+23-separation,primitives,required,16,count,TESTED
+23-separation,primitives,separated,16,count,TESTED
+23-separation,primitives,all_separated,True,count,TESTED
+24-composition,parthood,elements,5,count,TESTED
+24-composition,parthood,triples,125,count,TESTED
+24-composition,parthood,violations,0,count,TESTED
+24-composition,parthood,closed,True,count,TESTED
+24-composition,determination,maps,256,count,TESTED
+24-composition,determination,pairs,65536,count,TESTED
+24-composition,determination,closure_violations,0,count,TESTED
+24-composition,determination,sample_maps,6,count,TESTED
+24-composition,determination,associativity_violations,0,count,TESTED
+24-composition,determination,associative,True,count,TESTED
+24-composition,determination,closed,True,count,DERIVED
+24-composition,connection,elements,5,count,TESTED
+24-composition,connection,violations,6,count,TESTED
+24-composition,connection,closed,False,count,TESTED
+24-composition,connection,witness,0-1-2,count,TESTED
+24-composition,distinction,elements,2,count,TESTED
+24-composition,distinction,violations,2,count,TESTED
+24-composition,distinction,closed,False,count,TESTED
+24-composition,distinction,witness,0-1-0,count,TESTED
+24-composition,dependence,nodes,3,count,TESTED
+24-composition,dependence,violations,1,count,TESTED
+24-composition,dependence,closed,False,count,DEFINITION
+24-composition,dependence,witness,function->design->designer,count,DEFINITION
+24-composition,summary,relations_tested,5,count,TESTED
+24-composition,summary,closed,2,count,TESTED
+24-composition,summary,closed_list,"parthood,determination",count,TESTED
+24-composition,summary,not_closed,3,count,TESTED
+25-profile,systems,count,7,count,TESTED
+25-profile,systems,relations,21,count,TESTED
+25-profile,cells,count,147,count,TESTED
+25-profile,cells,token_y,92,count,TESTED
+25-profile,cells,token_p,6,count,TESTED
+25-profile,cells,token_f,1,count,TESTED
+25-profile,cells,token_n,48,count,TESTED
+25-profile,cells,token_?,0,count,TESTED
+25-profile,cells,outcomes_used,"f,n,p,y",count,TESTED
+25-profile,relation R01,systems_holding,7,count,TESTED
+25-profile,relation R01,systems_absent,0,count,TESTED
+25-profile,relation R02,systems_holding,7,count,TESTED
+25-profile,relation R02,systems_absent,0,count,TESTED
+25-profile,relation R03,systems_holding,2,count,TESTED
+25-profile,relation R03,systems_absent,5,count,TESTED
+25-profile,relation R04,systems_holding,6,count,TESTED
+25-profile,relation R04,systems_absent,1,count,TESTED
+25-profile,relation R05,systems_holding,7,count,TESTED
+25-profile,relation R05,systems_absent,0,count,TESTED
+25-profile,relation R06,systems_holding,7,count,TESTED
+25-profile,relation R06,systems_absent,0,count,TESTED
+25-profile,relation R07,systems_holding,4,count,TESTED
+25-profile,relation R07,systems_absent,3,count,TESTED
+25-profile,relation R08,systems_holding,4,count,TESTED
+25-profile,relation R08,systems_absent,3,count,TESTED
+25-profile,relation R09,systems_holding,6,count,TESTED
+25-profile,relation R09,systems_absent,0,count,TESTED
+25-profile,relation R10,systems_holding,3,count,TESTED
+25-profile,relation R10,systems_absent,4,count,TESTED
+25-profile,relation R11,systems_holding,5,count,TESTED
+25-profile,relation R11,systems_absent,2,count,TESTED
+25-profile,relation R12,systems_holding,1,count,TESTED
+25-profile,relation R12,systems_absent,6,count,TESTED
+25-profile,relation R13,systems_holding,4,count,TESTED
+25-profile,relation R13,systems_absent,3,count,TESTED
+25-profile,relation R14,systems_holding,6,count,TESTED
+25-profile,relation R14,systems_absent,1,count,TESTED
+25-profile,relation R15,systems_holding,2,count,TESTED
+25-profile,relation R15,systems_absent,5,count,TESTED
+25-profile,relation R16,systems_holding,6,count,TESTED
+25-profile,relation R16,systems_absent,1,count,TESTED
+25-profile,relation R17,systems_holding,2,count,TESTED
+25-profile,relation R17,systems_absent,5,count,TESTED
+25-profile,relation R18,systems_holding,7,count,TESTED
+25-profile,relation R18,systems_absent,0,count,TESTED
+25-profile,relation R19,systems_holding,5,count,TESTED
+25-profile,relation R19,systems_absent,2,count,TESTED
+25-profile,relation R20,systems_holding,1,count,TESTED
+25-profile,relation R20,systems_absent,6,count,TESTED
+25-profile,relation R21,systems_holding,6,count,TESTED
+25-profile,relation R21,systems_absent,1,count,TESTED
+25-profile,coverage,held_by_all,5,count,TESTED
+25-profile,coverage,held_by_all_list,R01 R02 R05 R06 R18,count,TESTED
+25-profile,coverage,held_by_none,0,count,TESTED
+25-profile,coverage,held_by_none_list,,count,TESTED
+25-profile,coverage,owner_cells_present,64,count,TESTED
+25-profile,coverage,addition_cells_present,35,count,TESTED
+25-profile,additions,used,8,count,TESTED
+25-profile,additions,used_list,R14 R15 R16 R17 R18 R19 R20 R21,count,TESTED
+25-profile,additions,unused,0,count,TESTED
+25-profile,system S1,present,13,count,TESTED
+25-profile,system S1,absent,8,count,TESTED
+25-profile,system S2,present,13,count,TESTED
+25-profile,system S2,absent,7,count,TESTED
+25-profile,system S3,present,13,count,TESTED
+25-profile,system S3,absent,8,count,TESTED
+25-profile,system S4,present,20,count,TESTED
+25-profile,system S4,absent,1,count,TESTED
+25-profile,system S5,present,13,count,TESTED
+25-profile,system S5,absent,8,count,TESTED
+25-profile,system S6,present,11,count,TESTED
+25-profile,system S6,absent,10,count,TESTED
+25-profile,system S7,present,15,count,TESTED
+25-profile,system S7,absent,6,count,TESTED
+26-header,fields,count,3,count,TESTED
+26-header,fields,names,boundary observer verification,count,TESTED
+26-header,relations,distinct,4,count,TESTED
+26-header,relations,ids,R03 R04 R09 R18,count,TESTED
+26-header,relations,all_in_architecture,True,count,TESTED
+26-header,field boundary,relations,R03 R04,count,TESTED
+26-header,field boundary,grounded,True,count,TESTED
+26-header,field observer,relations,R18,count,TESTED
+26-header,field observer,grounded,True,count,TESTED
+26-header,field verification,relations,R09 R18,count,TESTED
+26-header,field verification,grounded,True,count,TESTED
+26-header,grounding,fields_grounded,3,count,TESTED
+26-header,grounding,all_grounded,True,count,TESTED
+26-header,slots,count,6,count,DEFINITION
+26-header,slots,header_is_seventh_slot,False,count,DEFINITION
+26-header,regulation,relation,R17,count,DEFINITION
+26-header,regulation,has_slot,False,count,DEFINITION
+26-header,regulation,has_relation,True,count,DEFINITION

@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-12-13",
+  "head": "3cd708d9c5ab23bc96b736ae58b6b4f2f376e147",
+  "projects": [
+    {
+      "name": "FreeBuff research study",
+      "repository": "freebuff-study-and-encyclopedia",
+      "area": "research/architecture, prototype, audit/2026-12-12",
+      "technical_package_verdict": "READY WITH DOCUMENTED LIMITATIONS",
+      "research_release_verdict": "NOT READY",
+      "why": "The instrument builds and 76/76 component tests pass. The ethics basis, identifiability claim, withdrawal recall, storage plan and science reviews are open. No independent reviewer or marker exists.",
+      "study_frozen": true,
+      "participants_contacted": "no evidence of any session; cannot prove absence of contact from the repository alone",
+      "headline_counts": {
+        "screen_tests": "76/76",
+        "v3_invariants": "35/36 (1 intended ethics failure)",
+        "mutations": "20/20"
+      }
+    },
+    {
+      "name": "Encyclopedia of Existence",
+      "repository": "freebuff-study-and-encyclopedia",
+      "area": "integration, recovery, registry, framework, src/framework",
+      "verdict": "READY WITH DOCUMENTED LIMITATIONS",
+      "why": "All package, number, mutation and rebuild gates pass; the field is deterministic at 42 rows. The framework is 0/13 defined and 144/156 relationships unknown, so the next step is conceptual, not technical.",
+      "field_register": {
+        "TESTED": 4,
+        "OBSERVATION": 0,
+        "QUESTION": 38
+      },
+      "deterministic_rebuild": true,
+      "independent_review": "none"
+    }
+  ],
+  "not_a_permission": "Neither verdict authorizes recruitment, a session, or a claim of ethics approval."
+}

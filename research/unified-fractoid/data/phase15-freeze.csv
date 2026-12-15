@@ -1,0 +1,8 @@
+"id","rule","source","guard"
+"F1","Four explanatory functions","AB-phase-fourteen.md","Four functions, each scored 0 to 2"
+"F2","Coverage as an eligibility gate","AB-phase-fourteen.md","Coverage becomes a **gate**, not a reward"
+"F3","Gain must be mechanism, prediction or reconstruction","AB-phase-fourteen.md","A gain in coverage alone is a tie"
+"F4","The one-point threshold","AB-phase-fourteen.md","one point is the smallest possible gain"
+"F5","The 0-2 scale","AB-phase-fourteen.md","scored 0 to 2"
+"F6","Tie and indeterminate outcomes","AB-phase-fourteen.md","Indeterminate: 1"
+"F7","Prospective against retrospective","AB-phase-fourteen.md","Retrospective"

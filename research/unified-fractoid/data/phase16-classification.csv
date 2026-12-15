@@ -1,0 +1,8 @@
+"term","kind","names_operations","is_mechanism","can_score_2","note"
+"calculation","activity","sometimes","no","only if its intermediate quantities are physical","a computation run on a model. Its steps may or may not be the physical operations"
+"operation","activity","yes","no","no","one transformation. It is a constituent of a mechanism, not a mechanism"
+"operation chain","explanatory structure","yes","yes","yes","a sequence of operations that produces the outcome. The paradigm mechanism"
+"mechanism","explanatory structure","yes","yes","yes","the operations plus the reason they produce the observed behaviour"
+"derivation","activity","in its steps","only if the steps are physical","only if it displays the operations","an argument from premises to a result. It can display a mechanism without being one"
+"simulation","activity","no","yes, inside the model","as a model result, not as evidence","a numerical experiment on a model. It is evidence about a mechanism, not the mechanism"
+"prediction","evidence","no","no","no. It scores on the prediction function","a statement about an outcome not yet observed"

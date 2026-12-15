@@ -1,0 +1,42 @@
+experiment,case,metric,value,unit,status
+A1-crystal,ideal,covering_failures,0,count,REPRODUCED
+A1-crystal,one vacancy,covering_failures,2,count,REPRODUCED
+A1-crystal,one vacancy,failure_is_local,True,bool,REPRODUCED
+A1-crystal,lattice,fine_nodes,12,count,REPRODUCED
+A1-crystal,lattice,coarse_nodes,4,count,REPRODUCED
+A1-crystal,lattice,sheets,3,count,REPRODUCED
+A2-polymer,chain family,chains,127,count,REPRODUCED
+A2-polymer,chain family,non_empty,126,count,REPRODUCED
+A2-polymer,quotient,terminal_failures,126,count,REPRODUCED
+A2-polymer,end join,pairs,16129,count,REPRODUCED
+A2-polymer,end join,commuting_pairs,16129,count,REPRODUCED
+A2-polymer,interior join,pairs,15624,count,REPRODUCED
+A2-polymer,interior join,commuting_pairs,1260,count,REPRODUCED
+A2-polymer,profile,generation_is_join_with_monomer,True,definition,REPRODUCED
+A3-bundle,flat n=100,strength,0.2525,count,REPRODUCED
+A3-bundle,flat n=100,mean_fibre_strength,0.5,count,REPRODUCED
+A3-bundle,consecutive 10x10,strength,0.2525,count,REPRODUCED
+A3-bundle,consecutive 10x10,equals_flat,True,bool,REPRODUCED
+A3-bundle,random seed 42,strength,0.2415,count,REPRODUCED
+A3-bundle,random 1000,mean,0.218386,count,REPRODUCED
+A3-bundle,random 1000,min,0.16695,count,REPRODUCED
+A3-bundle,random 1000,max,0.2725,count,REPRODUCED
+A3-bundle,random 1000,equals_flat_in_every_case,False,bool,REPRODUCED
+A4-lumpability,enumeration,chains,10000,count,REPRODUCED
+A4-lumpability,enumeration,partitions,7,count,REPRODUCED
+A4-lumpability,enumeration,pairs,70000,count,REPRODUCED
+A4-lumpability,enumeration,exact_pairs,13228,count,REPRODUCED
+A4-lumpability,enumeration,exact_fraction,0.188971,count,REPRODUCED
+A4-lumpability,enumeration,fraction_is_not_a_probability_about_nature,True,note,REPRODUCED
+A5-ising,configurations,fine_spins,8,count,REPRODUCED
+A5-ising,configurations,coarse_spins,4,count,REPRODUCED
+A5-ising,configurations,preimages_per_coarse,16,count,REPRODUCED
+A5-ising,configurations,blocking_invertible,False,bool,REPRODUCED
+A5-ising,coupling flow,inverse_at_K_prime_half,0.828727,count,REPRODUCED
+A5-ising,coupling flow,forward_of_inverse,0.5,count,REPRODUCED
+A5-ising,tangent map,max_abs_error,1.110e-16,count,REPRODUCED
+A5-ising,tangent map,tanh_RR_equals_tanh_fourth,True,bool,REPRODUCED
+A5-ising,coupling flow,distinct_images,3001,count,REPRODUCED
+A5-ising,coupling flow,injective_on_K_ge_0,True,bool,REPRODUCED
+A5-ising,fixed points,count,1,count,REPRODUCED
+A5-ising,fixed points,finite_fixed_point,0.0,count,REPRODUCED

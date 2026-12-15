@@ -1,0 +1,17 @@
+id,question,project_area,owner,effect
+Q01,Which 13 names are canonical: the register's UNITY.. labels or the brief's Potential.. labels?,ENCYCLOPEDIA,Owner,Blocks any principality audit
+Q02,What are the six process names?,ENCYCLOPEDIA,Owner,Blocks 6 of 42 row labels
+Q03,What are the seven dimension names?,ENCYCLOPEDIA,Owner,Blocks 7 column labels
+Q04,"What is the role of Time: peer, medium, or return?",ENCYCLOPEDIA,Owner,DEFERRED
+Q05,"Does the Inside definition survive the membrane case, or does its scope change?",ENCYCLOPEDIA,Owner,OPEN
+Q06,"May a cell record an observation, and in what form?",ENCYCLOPEDIA,Owner,OPEN
+Q07,What is the ethics basis for adult participation?,STUDY,Ethics authority,D-03
+Q08,Can the retention map recall both marker copies and the name key?,STUDY,Owner,D-14
+Q09,Is the data pseudonymous rather than not identifiable?,STUDY,Owner,D-15
+Q10,"Where are records stored, who can read them, and what is the breach step?",STUDY,Owner,D-16
+Q11,Will the science reviews be re-run against the frozen screens?,STUDY,Reviewer,D-17
+Q12,Does Route C pass a blanket I do not know?,STUDY,Owner,N5
+Q13,Who is the independent reviewer?,STUDY,Owner,R1.8 not met
+Q14,"Who are the two human markers, and what is their kappa?",STUDY,Owner,R2.5/R2.10
+Q15,What are the axes of the 2:1 slope claim?,ENCYCLOPEDIA,Owner,UNRESOLVED
+Q16,"Was there work before e9cefd7, outside this repository?",BOTH,Owner,Cannot be recovered here

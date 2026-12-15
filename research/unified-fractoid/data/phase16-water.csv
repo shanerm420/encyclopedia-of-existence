@@ -1,0 +1,7 @@
+"id","stage","what_the_record_names","mechanism_score","verdict","note"
+"W1","Phase Twelve","the electronic structure fixes the geometry. Seven criteria","1","contested integrated win","no mechanism is named as an operation chain"
+"W2","Phase Thirteen","the same reading, re-scored with causal separated","1","system reading wins","the constituent reading loses a point"
+"W3","Phase Fourteen","the electronic structure explains why the angle is 104.48 degrees","2","minimal integrated win","a first-principles calculation is accepted as a mechanism"
+"W4","Phase Fifteen","the same record, read by the mechanical channel","1","tie","the channel sees a reproduction of the output, not the operations"
+"W5","Phase Sixteen","the electron density and the potential-energy surface, with the minimum","2","minimal integrated win","record completeness decides the cell, not the kind of work"
+"W6","Phase Sixteen","the rule that separates W4 from W5","2 when the operations are named, 1 otherwise","minimal integrated win under a named rule","the two channels are both right about their own record"

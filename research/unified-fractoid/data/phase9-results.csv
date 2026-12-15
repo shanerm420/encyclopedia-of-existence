@@ -1,0 +1,103 @@
+step,case,metric,value,status
+43-dimensions,rows,count,6,TESTED
+43-dimensions,rows,primary,4,TESTED
+43-dimensions,rows,cross_cutting,2,TESTED
+43-dimensions,values,count,34,TESTED
+43-dimensions,D1,values,6,TESTED
+43-dimensions,D2,values,8,TESTED
+43-dimensions,D3,values,5,TESTED
+43-dimensions,D4,values,6,TESTED
+43-dimensions,D5,values,5,TESTED
+43-dimensions,D6,values,4,TESTED
+43-dimensions,questions,distinct,6,TESTED
+44-registers,categories,count,6,TESTED
+44-registers,categories,simple,5,TESTED
+44-registers,categories,derived,1,TESTED
+44-registers,roles,count,8,TESTED
+44-registers,roles,single_category,4,TESTED
+44-registers,roles,cross_categorical,4,TESTED
+44-registers,dynamic,count,5,TESTED
+45-kinds,rows,count,5,TESTED
+45-kinds,verdict,category_and_role,4,TESTED
+45-kinds,verdict,role_only,1,TESTED
+45-kinds,verdict,no_category,1,TESTED
+45-kinds,dimensions,values_used,19,TESTED
+45-kinds,dimensions,average_per_kind,3.8,TESTED
+45-kinds,mode,non_descriptive,1,TESTED
+46-state,items,count,4,TESTED
+46-state,category,configuration,1,TESTED
+46-state,category,abstract,1,TESTED
+46-state,category,occurrent,1,TESTED
+46-state,category,attribute (realizable),1,TESTED
+46-state,verdict,simple_state_kind,0,DEFINITION
+46-state,mode,actual,2,TESTED
+46-state,mode,possible,1,TESTED
+46-state,mode,mixed,1,TESTED
+46-state,conclusion,state_is_configuration,True,DEFINITION
+46-state,conclusion,potentiality_is_disposition,True,DEFINITION
+47-representation,domains,count,6,TESTED
+47-representation,verdict,preserved,5,TESTED
+47-representation,verdict,weakened,1,TESTED
+47-representation,verdict,lost,0,TESTED
+47-representation,roles,count,7,TESTED
+47-representation,roles,list,vehicle content referent convention interpreter context,TESTED
+47-representation,roles,cells_filled,42,TESTED
+47-representation,roles,cells_insufficient,1,TESTED
+47-representation,roles,context_needed,6,TESTED
+48-frameworks,rows,count,8,TESTED
+48-frameworks,coverage,total,27,TESTED
+48-frameworks,coverage,of,48,TESTED
+48-frameworks,coverage,share,0.5625,TESTED
+48-frameworks,coverage,average,3.375,TESTED
+48-frameworks,constraint,top_level,0,TESTED
+48-frameworks,relation,top_level,0,TESTED
+48-frameworks,representation,full_triad,1,TESTED
+48-frameworks,dependence,supplied,4,TESTED
+48-frameworks,process,supplied,5,TESTED
+49-compatibility,cells,count,30,TESTED
+49-compatibility,change,role_only,10,TESTED
+49-compatibility,change,category_and_role,20,TESTED
+49-compatibility,change,category_only,0,TESTED
+49-compatibility,change,role_change_any,30,TESTED
+49-compatibility,formal_expressibility,yes,30,TESTED
+49-compatibility,lossless_representation,yes,0,TESTED
+49-compatibility,functional_equivalence,yes,2,TESTED
+49-compatibility,explanatory_equivalence,yes,0,TESTED
+49-compatibility,conditional_equivalence,yes,30,TESTED
+50-systems,rows,count,56,TESTED
+50-systems,domains,count,8,TESTED
+50-systems,questions,count,7,TESTED
+50-systems,verdict,preserved,52,TESTED
+50-systems,verdict,weakened,4,TESTED
+50-systems,verdict,lost,0,TESTED
+50-systems,descriptive,cells,48,TESTED
+50-systems,descriptive,preserved,48,TESTED
+50-systems,emergence,cells,8,TESTED
+50-systems,emergence,preserved,4,TESTED
+50-systems,emergence,weakened,4,TESTED
+50-systems,What changes?,preserved,8,TESTED
+50-systems,What constrains?,preserved,8,TESTED
+50-systems,What emerges?,preserved,4,TESTED
+50-systems,What exists?,preserved,8,TESTED
+50-systems,What persists?,preserved,8,TESTED
+50-systems,What relates?,preserved,8,TESTED
+50-systems,What represents?,preserved,8,TESTED
+51-modes,distinctions,count,6,TESTED
+51-modes,new_kind,no,6,TESTED
+51-modes,new_kind,yes,0,TESTED
+51-modes,dimension,mode,6,TESTED
+51-modes,dimension,provenance,1,TESTED
+52-summary,dimensions,count,6,TESTED
+52-summary,dimensions,values,34,TESTED
+52-summary,kinds,categories,4,TESTED
+52-summary,kinds,role_only,1,TESTED
+52-summary,state,kinds_removed,1,TESTED
+52-summary,representation,kinds_removed,1,TESTED
+52-summary,count,phase8_strict_min,7,TESTED
+52-summary,count,phase9_min,5,TESTED
+52-summary,count,collapsed_by,2,TESTED
+52-summary,count,universal_list,False,DEFINITION
+52-summary,layers,descriptive,1,TESTED
+52-summary,layers,evaluative,1,TESTED
+52-summary,layers,separate_kinds,False,DEFINITION
+52-summary,primitive_count,declared,False,DEFINITION

@@ -1,0 +1,7 @@
+"id","case","simpler","detailed","expected","note"
+"A1","a detailed explanation adds no predictive value","2,2,2,2","2,2,0,2","not detailed","the detailed reading loses prediction and gains nothing"
+"A2","a simple reading covers the case and predicts correctly","1,1,2,2","2,1,2,2","not detailed","a coverage gain only. More complete, not more explanatory"
+"A3","a cross-level reading reveals a hidden mechanism","1,1,2,2","2,2,2,2","detailed","the mechanism gain earns the extra level"
+"A4","a causal explanation is correct but not predictive","2,1,1,2","2,2,1,2","detailed","a mechanism gain wins without prediction"
+"A5","a predictive model succeeds without a mechanism","2,0,2,2","2,0,2,2","tie","prediction is not penalised for the missing mechanism"
+"A6","two readings are indistinguishable on the evidence","2,2,1,2","2,2,1,2","tie","no winner is named"

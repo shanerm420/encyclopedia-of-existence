@@ -1,0 +1,6 @@
+"kind","id","ontological_category","explanatory_role","dynamic_status","representation_role","mode","verdict","reason","class"
+"Entity","K1","particular","bearer","continuant","none","descriptive","category+role","The bearer is a particular, and the role is carried by that category","ESTABLISHED"
+"Property","K2","attribute","attribute","continuant (dependent)","none","descriptive","category+role","A quality inheres in one particular and depends on it","ESTABLISHED"
+"Relation","K3","relation","connector","continuant or occurrent","none","descriptive","category+role","A relation is a category in some frameworks, a formal construct in others, and a relator in UFO","ESTABLISHED"
+"Operation","K4","occurrent","transformer","occurrent or transition","none","descriptive","category+role","An operation is a species of occurrent, not a co-equal category","ESTABLISHED"
+"Constraint","K5","none","governor","configuration or disposition","none","deontic or nomological","role-only","No framework has constraint as a top-level category; it is carried by a rule, a disposition, a relation or a condition","PROPOSAL"

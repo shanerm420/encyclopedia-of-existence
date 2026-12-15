@@ -1,0 +1,4 @@
+"id","threshold","rule","p14_wins","simulated_wins","systems"
+"T1","one point","a gain of 1 on mechanism, prediction or reconstruction","2","1","water and hare-lynx under the Phase Fourteen scores; hare-lynx under the simulated scores"
+"T2","two points","a gain of 2, or a gain on two functions","0","0","none"
+"T3","capability","the simpler reading must score 0 on that function, not 1","0","0","none"

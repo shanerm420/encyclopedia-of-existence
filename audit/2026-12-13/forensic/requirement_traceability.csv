@@ -1,0 +1,21 @@
+requirement_id,requirement,current_status,evidence_after_this_audit
+R01,Diagnosis branches on the learner's own result,VERIFIED,76/76 screen tests; browser B6 historical
+R02,Nothing survived is accepted,VERIFIED,76/76 screen tests; browser B7 historical
+R03,"Record carries evidence, version, time, route, label and hash",VERIFIED,screen record fields; hash is FNV-1a 32-bit; version is a literal
+R04,Copying the reveal does not pass,VERIFIED,screen guard plus rubric D4 cap; markers untested
+R05,Calibrated uncertainty can pass,DOCUMENTED,protocol and packet only; no scripted CAUTIOUS test
+R06,A false surviving claim does not pass,DOCUMENTED,"D3>=2, OVER-KEEP; no marker has applied it"
+R07,Two human markers score independently,DOCUMENTED,text rule; no humans
+R08,One value per session,DOCUMENTED,third-marker rule; no pool
+R09,Denominator defined before data,DOCUMENTED,protocol; no analysis script
+R10,Runnable control arm exists,DOCUMENTED,control-pack.md; never run or reviewed
+R11,Audited tree fixed; hashes verify,VERIFIED,full sweep 283/283 supersedes the 5-file sample
+R12,Screen regression harness exists,VERIFIED,"76/76 now, not 41/41"
+R13,Ethics basis for adults exists,BLOCKED,absent; R13 fails by design
+R14,Withdrawal recalls every copy,BLOCKED,two marker copies; no recall map
+R15,Data is not called not identifiable,FAILED,protocol line 436 still says it
+R16,"Storage, access and incident plan exist",BLOCKED,absent
+R17,Science reviews describe the current screens,FAILED,reviews last changed at 8cadd70; screens changed later
+R18,Every claim carries a supportable status,PARTIAL,"claim register audit: 4 unsourced, 2 overstated, 5 recheck"
+R19,Each named principality has a definition,FAILED,0 of 13 defined; 1 proposed
+R20,Layout shows a whole answer,VERIFIED,"N8 fixed; 138/138 at two viewports, one engine; traceability CSV stale"

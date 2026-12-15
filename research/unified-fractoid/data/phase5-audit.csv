@@ -1,0 +1,16 @@
+id,severity,area,problem,evidence,disposition,class,status
+M1,major,representation,Representation was recorded per system and not per slot,Q §3 says each slot declares a representation; phase5-systems.csv had one representation column,"Added rep_profile with six tokens; 29 single, 8 family, 3 interaction, 0 unknown, 2 not applicable; summary derived",TESTED,FIXED
+M2,major,evidence,The 42 cells had no per-cell source or class,phase5-systems.csv carried one row class for the whole system,"Added 42-row cell evidence with source and class; 12 ESTABLISHED, 21 TESTED, 4 OBSERVATION, 3 INFERENCE, 2 HYPOTHESIS",TESTED,FIXED
+M3,major,outcome,Descriptive slots used test outcomes without a definition,A1 asks what exists; a pass there is a description and not a test,Added outcome_kind; defined pass and fail for descriptive slots,HYPOTHESIS,FIXED
+M4,major,coverage,The six slots drop regulation and observation and verification,N §9.1 has ten categories; Q §2 has six slots,Added boundary and observer and verification header fields; no seventh slot,OBSERVATION,FIXED
+M5,major,boundary,The crosswalk had no system boundary,A1 and A2 are ambiguous without the system boundary,Added a boundary field to every row,OBSERVATION,FIXED
+M6,major,bone,The all-four-maps claim was tested only in the stated order,Phase Five tested subsets in one canonical order,Tested 64 sequences and 384 runs; 24 hits all with four maps; no smaller subset,TESTED,CONFIRMED
+M7,major,order,The monotone order check is definitional,The maps were chosen inflationary in the order; the 2000-pair check cannot fail,Recorded the order row as DERIVED and stated that the maps were chosen monotone,INFERENCE,CORRECTED
+M8,major,topology,The 203-partition range mixed block size and grouping,Partitions differ in block sizes and in assignment,"Grouped by block-size multiset; 11 groups and 9 vary; widest (1,1,4) range 0.166667 to 0.5",TESTED,CONFIRMED
+M9,major,frameworks,Phase Five had no item-by-item comparison with Frameworks A and B,Q §8 asserted no merge but did not compare,Added the comparison; one direct match in each framework; no merge,INFERENCE,FIXED
+M10,major,coverage,A completed 42-cell table can look like a complete explanation,Seven systems under six chosen questions are a sample,Added a coverage statement and per-cell confidence; 5 low-confidence cells,OBSERVATION,CONFIRMED
+m1,minor,status,Three protocol rows were TESTED but are assigned judgments,multi_G and all_three_applicable and representation_limit_reduced are interpretations,Changed them to DEFINITION in the Phase Five lab,INFERENCE,FIXED
+m2,minor,data,The minimal_subset metric sorted names alphabetically,The applied order was lost,The Phase Five lab records the canonical order; the audit covers all orders,TESTED,FIXED
+m3,minor,data,The zero unknown cells are a property of the sample,No cell was forced to unknown,Added a note and five low-confidence cells,OBSERVATION,CONFIRMED
+m4,minor,evidence,The row class was not a cell class,One class covered six cells,Covered by the cell evidence table,TESTED,FIXED
+m5,minor,arithmetic,The mean 0.295975 is above the flat 0.291667,The direction is not fixed,Confirmed the 36 equal and 74 below and 93 above split,TESTED,CONFIRMED

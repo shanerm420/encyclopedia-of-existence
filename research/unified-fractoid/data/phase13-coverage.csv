@@ -1,0 +1,7 @@
+"id","system","constituents","properties","relationships","operations","constraints","actual_states","possible_states","transformations","representations","emergent","scales","organization","cross_level"
+"P1","hydrogen atom","filled","filled","filled","filled","filled","filled","filled","filled","filled","partial","filled","partial","partial"
+"P2","water molecule","filled","filled","filled","filled","filled","filled","filled","filled","filled","filled","filled","filled","filled"
+"P3","glycolysis","filled","filled","filled","filled","filled","filled","partial","filled","filled","filled","filled","filled","filled"
+"P4","RSA","filled","filled","filled","filled","filled","filled","filled","filled","filled","filled","na","filled","partial"
+"P5","hare and lynx","filled","filled","filled","filled","filled","partial","partial","filled","filled","partial","filled","filled","filled"
+"P6","the Sun","filled","filled","filled","filled","filled","filled","partial","filled","filled","partial","filled","filled","filled"

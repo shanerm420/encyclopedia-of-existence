@@ -1,0 +1,7 @@
+"id","source","size","effect_on_lifetime","kind"
+"U1","fuel fraction 0.07 to 0.13","plus or minus 30 per cent","7.25 to 13.47 Gyr","input assumption. Dominant"
+"U2","solar luminosity 3.828e26 W","0.3 per cent","0.03 Gyr","input. Negligible"
+"U3","solar mass 1.989e30 kg","0.01 per cent","0.001 Gyr","input. Negligible"
+"U4","the 0.007 fusion efficiency","a factor of about 1.02","2 per cent","model. Small"
+"U5","numerical","none. The formula is closed","0","numerical. Zero"
+"U6","the 10 Gyr reference is a round number from the same estimate","not a measurement","the 3.6 per cent is measured against it","provenance. Not a measurement"

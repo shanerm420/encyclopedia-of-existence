@@ -1,0 +1,7 @@
+"id","category","definition","depends_on","examples","simple","class"
+"C1","Particular","An individual that exists in its own right and can bear attributes","Nothing","A crystal, a cell, a person","yes","ESTABLISHED for particulars; PROPOSAL for the register"
+"C2","Attribute","A quality that inheres in one particular and can be compared","One particular","Mass, colour, charge, fragility","yes","ESTABLISHED"
+"C3","Relation","A connection or order among two or more relata; it has a truth value, not an output","Its relata","Part-of, located-in, heavier-than","yes","ESTABLISHED"
+"C4","Occurrent","An event, process or action that unfolds in time and has temporal parts","Its participants","A vibration, a rewrite, a measurement","yes","ESTABLISHED"
+"C5","Configuration","A complete assignment of attributes and relations to particulars at a time; a complex, not a simple category","Its particulars, attributes and relations","The temperature field of a body, a machine state","no","PROPOSAL"
+"C6","Abstract","A number, set, type, proposition or structure; no spatial location","No particular; a convention for its symbol","The number 2, the group Z, a proof","yes","ESTABLISHED"

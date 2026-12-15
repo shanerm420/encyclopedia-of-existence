@@ -1,0 +1,8 @@
+system,R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21,y_entity,y_property,y_relation,y_operation,y_constraint,y_representation,y_total,p_total,non_relation_y
+S1,y,y,n,y,y,y,n,n,y,y,y,n,n,y,n,y,n,y,n,n,p,0,2,5,2,1,1,11,1,6
+S2,y,y,y,y,y,y,y,n,p,n,y,n,n,y,n,y,n,y,y,n,p,0,1,8,1,1,1,12,2,4
+S3,y,y,p,y,y,y,p,y,p,n,n,n,p,y,n,y,n,y,y,n,p,0,0,7,1,1,1,10,5,3
+S4,y,y,y,y,y,y,y,y,p,n,y,y,p,y,y,y,y,y,y,y,p,0,3,10,2,1,1,17,3,7
+S5,y,y,n,y,y,y,n,n,y,y,y,n,p,y,n,y,n,y,n,n,p,0,2,5,2,1,1,11,2,6
+S6,y,y,n,n,y,y,y,y,y,n,n,n,n,n,p,n,y,y,y,n,n,0,0,5,3,1,1,10,1,5
+S7,y,y,n,y,y,y,y,y,p,y,y,n,y,y,n,y,n,y,n,n,p,0,2,7,2,1,1,13,2,6

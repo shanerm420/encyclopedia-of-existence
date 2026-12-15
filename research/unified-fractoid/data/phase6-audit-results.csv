@@ -1,0 +1,203 @@
+step,case,metric,value,status
+A1-inventories,inventories,count,11,TESTED
+A1-inventories,inventories,ids,E1 E2 E3 E4 E5 E6 E7 E8 E9 E10 E11,TESTED
+A1-inventories,sources,primitives_total,25,TESTED
+A1-inventories,sources,primitives_mean,2.273,TESTED
+A1-inventories,translation,inventories_with_a_source_primitive_derived,4,TESTED
+A1-inventories,translation,list,E1: instance_of is primitive in RO and derived here as R16; located_in is primitive in RO and derived here as R14; earlier is primitive in RO and derived here as R19; E4: parthood is defined from C in RCC and counted as a separate primitive here; E7: grounding and supervenience are both mapped to P4; E11: constitution is assigned to P1 P2 P5 although the source says it is none of them,TESTED
+A1-inventories,translation,inventories_with_a_conflict,4,TESTED
+A1-inventories,translation,conflict_ids,E4 E7 E9 E11,TESTED
+A1-inventories,translation,inventories_losing_a_distinction,11,TESTED
+A1-inventories,translation,source_primitives_derived_here,6,TESTED
+A1-inventories,falsifier,defined,True,DEFINITION
+A1-inventories,falsifier,types_failing_it,4,DEFINITION
+A1-inventories,falsifier,failing_types,R15 R16 R18 R21,DEFINITION
+A2-derivations,types,count,21,TESTED
+A2-derivations,verdict,CONDITIONAL,7,TESTED
+A2-derivations,verdict,DERIVED,3,TESTED
+A2-derivations,verdict,DERIVED-CORRECTED,1,TESTED
+A2-derivations,verdict,DERIVED-TRIVIAL,1,TESTED
+A2-derivations,verdict,PARTIAL,4,TESTED
+A2-derivations,verdict,PRIMITIVE,4,TESTED
+A2-derivations,verdict,PRIMITIVE-PRECONDITION,1,TESTED
+A2-derivations,verdict,kinds,7,TESTED
+A2-derivations,groups,primitive,5,TESTED
+A2-derivations,groups,derived,5,TESTED
+A2-derivations,groups,conditional,7,TESTED
+A2-derivations,groups,partial,4,TESTED
+A2-derivations,groups,primitive_list,R01 R02 R04 R06 R09,TESTED
+A2-derivations,groups,derived_list,R03 R08 R14 R17 R19,TESTED
+A2-derivations,depth,claimed_1,5,TESTED
+A2-derivations,depth,claimed_2,8,TESTED
+A2-derivations,depth,claimed_3,8,TESTED
+A2-derivations,depth,audit_1,11,TESTED
+A2-derivations,depth,audit_2,8,TESTED
+A2-derivations,depth,audit_3,2,TESTED
+A2-derivations,depth,max_audit,3,TESTED
+A2-derivations,depth,changed,10,TESTED
+A2-derivations,depth,changed_list,R03:3>2 R05:3>2 R07:3>2 R10:2>1 R11:3>1 R13:3>1 R16:2>1 R17:3>2 R19:2>1 R21:2>1,TESTED
+A2-derivations,P1,claimed_in,12,TESTED
+A2-derivations,P1,kept_in,2,TESTED
+A2-derivations,P1,removed_from,10,TESTED
+A2-derivations,P1,removed_list,R03 R05 R07 R10 R11 R13 R16 R17 R19 R21,TESTED
+A2-derivations,owner,claimed_derived,8,TESTED
+A2-derivations,owner,clean,2,TESTED
+A2-derivations,owner,conditional,4,TESTED
+A2-derivations,owner,partial,2,TESTED
+A2-derivations,owner,trivial,0,TESTED
+A2-derivations,owner,clean_list,R03 R08,TESTED
+A2-derivations,extra,axiom,2,TESTED
+A2-derivations,extra,none,9,TESTED
+A2-derivations,extra,parameter,6,TESTED
+A2-derivations,extra,relatum,4,TESTED
+A2-derivations,extra,relatum_types,R15 R16 R18 R21,TESTED
+A3-bases,candidates,count,7,TESTED
+A3-bases,B0,primitives,5,TESTED
+A3-bases,B0,covered,21,TESTED
+A3-bases,B0,clean,9,TESTED
+A3-bases,B0,conditional,12,TESTED
+A3-bases,B0,missing,0,TESTED
+A3-bases,B0,complete,True,TESTED
+A3-bases,B1,primitives,4,TESTED
+A3-bases,B1,covered,15,TESTED
+A3-bases,B1,clean,7,TESTED
+A3-bases,B1,conditional,8,TESTED
+A3-bases,B1,missing,6,TESTED
+A3-bases,B1,missing_list,R06 R07 R12 R17 R18 R20,TESTED
+A3-bases,B1,complete,False,TESTED
+A3-bases,B2,primitives,4,TESTED
+A3-bases,B2,covered,17,TESTED
+A3-bases,B2,clean,7,TESTED
+A3-bases,B2,conditional,10,TESTED
+A3-bases,B2,missing,4,TESTED
+A3-bases,B2,missing_list,R03 R04 R08 R18,TESTED
+A3-bases,B2,complete,False,TESTED
+A3-bases,B3,primitives,4,TESTED
+A3-bases,B3,covered,16,TESTED
+A3-bases,B3,clean,6,TESTED
+A3-bases,B3,conditional,10,TESTED
+A3-bases,B3,missing,5,TESTED
+A3-bases,B3,missing_list,R02 R03 R05 R14 R15,TESTED
+A3-bases,B3,complete,False,TESTED
+A3-bases,B4,primitives,6,TESTED
+A3-bases,B4,covered,21,TESTED
+A3-bases,B4,clean,9,TESTED
+A3-bases,B4,conditional,12,TESTED
+A3-bases,B4,missing,0,TESTED
+A3-bases,B4,complete,True,TESTED
+A3-bases,B5,primitives,6,TESTED
+A3-bases,B5,covered,21,TESTED
+A3-bases,B5,clean,9,TESTED
+A3-bases,B5,conditional,12,TESTED
+A3-bases,B5,missing,0,TESTED
+A3-bases,B5,complete,True,TESTED
+A3-bases,B6,assessed,False,DEFINITION
+A3-bases,necessity,phase6_test,a primitive is necessary if a type has it as its whole set,DEFINITION
+A3-bases,necessity,phase6_test_can_fail,False,DEFINITION
+A3-bases,necessity,audit_test,attempt a definition from the other four,DEFINITION
+A3-bases,necessity,reductions_found,2,DEFINITION
+A3-bases,necessity,reduced_primitives,P2 P4,DEFINITION
+A3-bases,necessity,supported_range_low,4,INFERENCE
+A3-bases,necessity,supported_range_high,6,INFERENCE
+A4-witnesses,models,count,30,TESTED
+A4-witnesses,models,family,23,TESTED
+A4-witnesses,models,probes,7,TESTED
+A4-witnesses,labels,declared_models,23,TESTED
+A4-witnesses,labels,agree_with_structure,23,TESTED
+A4-witnesses,labels,differences,0,TESTED
+A4-witnesses,entailments,family_violations,0,TESTED
+A4-witnesses,entailments,family_consistent,True,TESTED
+A4-witnesses,probes,violations,4,TESTED
+A4-witnesses,probes,violation_list,W28:R16->R09:generous; W28:R16->R09:strict; W29:R03->R04:generous; W30:R05->R09:generous,TESTED
+A4-witnesses,matrix,ordered_pairs,420,TESTED
+A4-witnesses,matrix,entailed_pairs,37,TESTED
+A4-witnesses,matrix,required,383,TESTED
+A4-witnesses,matrix_generous,covered,383,TESTED
+A4-witnesses,matrix_generous,uncovered,0,TESTED
+A4-witnesses,matrix_strict,covered,383,TESTED
+A4-witnesses,matrix_strict,uncovered,0,TESTED
+A4-witnesses,graph,edges,25,TESTED
+A4-witnesses,graph,tautological,8,TESTED
+A4-witnesses,graph,definitional,10,TESTED
+A4-witnesses,graph,substantive,7,TESTED
+A4-witnesses,graph,tautological_list,X01 X03 X06 X10 X20 X22 X24 X25,TESTED
+A4-witnesses,graph,substantive_list,X02 X04 X08 X13 X16 X21 X23,TESTED
+A4-witnesses,graph,pairs_excluded_as_tautology,20,TESTED
+A4-witnesses,graph,substantive_exclusions,17,TESTED
+A4-witnesses,graph,substantive_requirement,403,TESTED
+A5-composition,parthood,violations,0,TESTED
+A5-composition,parthood,closed,True,TESTED
+A5-composition,determination,all_maps,256,TESTED
+A5-composition,determination,pairs,65536,TESTED
+A5-composition,determination,closure_violations,0,TESTED
+A5-composition,determination,associativity_violations,0,TESTED
+A5-composition,determination,closed,True,TESTED
+A5-composition,connection,adjacency_violations,6,TESTED
+A5-composition,connection,adjacency_closed,False,TESTED
+A5-composition,connection,component_violations,0,TESTED
+A5-composition,connection,component_closed,True,TESTED
+A5-composition,distinction,violations,2,TESTED
+A5-composition,distinction,closed,False,TESTED
+A5-composition,dependence,strict_violations,0,TESTED
+A5-composition,dependence,strict_closed,True,TESTED
+A5-composition,dependence,generic_violations,1,TESTED
+A5-composition,dependence,generic_closed,False,TESTED
+A5-composition,similarity,violations,1,TESTED
+A5-composition,similarity,closed,False,TESTED
+A5-composition,summary,relations_tested,4,TESTED
+A5-composition,summary,closed_under_every_reading,2,TESTED
+A5-composition,summary,reading_dependent,2,TESTED
+A5-composition,summary,never_closed,1,TESTED
+A6-profile,cells,count,147,TESTED
+A6-profile,claimed,token_y,92,TESTED
+A6-profile,audit,token_y,84,TESTED
+A6-profile,claimed,token_p,6,TESTED
+A6-profile,audit,token_p,16,TESTED
+A6-profile,claimed,token_f,1,TESTED
+A6-profile,audit,token_f,0,TESTED
+A6-profile,claimed,token_n,48,TESTED
+A6-profile,audit,token_n,47,TESTED
+A6-profile,claimed,token_?,0,TESTED
+A6-profile,audit,token_?,0,TESTED
+A6-profile,cells,changed,11,TESTED
+A6-profile,cells,changed_list,S1.R19:y>n S1.R21:y>p S2.R09:f>p S2.R21:y>p S3.R03:n>p S3.R07:n>p S3.R21:y>p S4.R21:y>p S5.R21:y>p S6.R15:y>p S7.R21:y>p,TESTED
+A6-profile,universality,held_by_all,6,TESTED
+A6-profile,universality,held_by_all_list,R01 R02 R05 R06 R09 R18,TESTED
+A6-profile,universality,held_by_all_internal_relata,5,TESTED
+A6-profile,universality,held_by_all_internal_list,R01 R02 R05 R06 R09,TESTED
+A6-profile,universality,substantive,4,TESTED
+A6-profile,universality,substantive_list,R02 R05 R06 R09,TESTED
+A6-profile,relatum R16,external_relatum,type,DEFINITION
+A6-profile,relatum R16,systems_holding,6,TESTED
+A6-profile,relatum R18,external_relatum,observer,DEFINITION
+A6-profile,relatum R18,systems_holding,7,TESTED
+A6-profile,relatum R19,external_relatum,events,DEFINITION
+A6-profile,relatum R19,systems_holding,4,TESTED
+A6-profile,relatum R21,external_relatum,comparator,DEFINITION
+A6-profile,relatum R21,systems_holding,6,TESTED
+A6-profile,absence,cells,47,TESTED
+A6-profile,absence,relations_with_most_absences,R12:6 R20:6 R15:5 R17:5 R03:4 R10:4,TESTED
+A6-profile,absence,absence_of_a_relatum,11,TESTED
+A6-profile,absence,absence_of_the_relation,36,TESTED
+A7-observer,items,count,4,TESTED
+A7-observer,observation,places,3,TESTED
+A7-observer,observation,categories,relation + operation + epistemic process,TESTED
+A7-observer,observation,single_category,False,DEFINITION
+A7-observer,measurement,places,4,TESTED
+A7-observer,measurement,categories,relation + operation + property of a model + epistemic process,TESTED
+A7-observer,measurement,single_category,False,DEFINITION
+A7-observer,verification,places,2,TESTED
+A7-observer,verification,categories,operation + epistemic process,TESTED
+A7-observer,verification,single_category,False,DEFINITION
+A7-observer,regulation,places,2,TESTED
+A7-observer,regulation,categories,relation + operation,TESTED
+A7-observer,regulation,single_category,False,DEFINITION
+A7-observer,category,relation,3,TESTED
+A7-observer,category,operation,4,TESTED
+A7-observer,category,property of a model,1,TESTED
+A7-observer,category,epistemic process,3,TESTED
+A7-observer,result,items_with_one_place,0,TESTED
+A7-observer,result,items_with_several_places,4,TESTED
+A7-observer,result,one_place_is_sufficient,False,INFERENCE
+A7-observer,header,fields,3,DEFINITION
+A7-observer,header,fields_with_several_places,3,INFERENCE

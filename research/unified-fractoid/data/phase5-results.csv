@@ -1,0 +1,56 @@
+experiment,case,metric,value,unit,status
+19-multi-operation,schedule,rounds,3,count,TESTED
+19-multi-operation,schedule,final_state,"(90, 100, 0, 4)",count,TESTED
+19-multi-operation,single self-assembly,state_after,"(0, 100, 60, 1)",count,TESTED
+19-multi-operation,single mineralisation,state_after,"(75, 0, 30, 1)",count,TESTED
+19-multi-operation,single apposition,state_after,"(0, 0, 30, 4)",count,TESTED
+19-multi-operation,single remodelling,state_after,"(15, 30, 0, 1)",count,TESTED
+19-multi-operation,single operations,tested,4,count,TESTED
+19-multi-operation,single operations,reaching_final,0,count,TESTED
+19-multi-operation,subsets,tested,15,count,TESTED
+19-multi-operation,subsets,reaching_final,1,count,TESTED
+19-multi-operation,subsets,minimal_size,4,count,TESTED
+19-multi-operation,subsets,minimal_subset,self-assembly; mineralisation; apposition; remodelling,count,TESTED
+19-multi-operation,order,states,500,count,TESTED
+19-multi-operation,order,pairs_checked,2000,count,DERIVED
+19-multi-operation,order,violations,0,count,DERIVED
+19-multi-operation,order,initial_le_final,True,count,DERIVED
+19-multi-operation,protocol,single_S_star,not_applicable,count,DEFINITION
+19-multi-operation,protocol,single_O,not_applicable,count,DEFINITION
+19-multi-operation,protocol,single_G,not_applicable,count,DEFINITION
+19-multi-operation,protocol,multi_S_star,not_applicable,count,DEFINITION
+19-multi-operation,protocol,multi_O,not_applicable,count,DEFINITION
+19-multi-operation,protocol,multi_G,partial,count,DEFINITION
+19-multi-operation,protocol,multi_order_invariant,True,count,DERIVED
+19-multi-operation,protocol,all_three_applicable,False,count,DEFINITION
+19-multi-operation,protocol,representation_limit_reduced,True,count,DEFINITION
+20-topology,fibres,count,6,count,TESTED
+20-topology,partitions,count,203,count,TESTED
+20-topology,flat,strength,0.291667,count,TESTED
+20-topology,partitions,min_strength,0.166667,count,TESTED
+20-topology,partitions,max_strength,0.5,count,TESTED
+20-topology,partitions,mean_strength,0.295975,count,TESTED
+20-topology,partitions,equal_to_flat,36,count,TESTED
+20-topology,partitions,below_flat,74,count,TESTED
+20-topology,partitions,above_flat,93,count,TESTED
+20-topology,partitions,direction_not_fixed,True,count,TESTED
+20-topology,max,partition,"0,1,2,3|4|5",count,TESTED
+20-topology,max,strength,0.5,count,TESTED
+20-topology,min,partition,"0|1|2,3,4,5",count,TESTED
+20-topology,min,strength,0.166667,count,TESTED
+20-topology,control,constituents_same,True,count,TESTED
+20-topology,control,local_law_same,True,count,TESTED
+20-topology,control,topology_changes_strength,True,count,TESTED
+21-architecture,systems,count,7,count,TESTED
+21-architecture,slots,count,6,count,TESTED
+21-architecture,cells,filled,42,count,TESTED
+21-architecture,representation,single,4,count,TESTED
+21-architecture,representation,multi,3,count,TESTED
+21-architecture,profile,pass_cells,27,count,TESTED
+21-architecture,profile,fail_cells,1,count,TESTED
+21-architecture,profile,partial_cells,12,count,TESTED
+21-architecture,profile,not_applicable_cells,2,count,TESTED
+21-architecture,profile,unknown_cells,0,count,TESTED
+21-architecture,profile,outcomes_used,"0,1,n,p",count,TESTED
+21-architecture,record,all_profiles_well_formed,True,count,TESTED
+21-architecture,record,plurality,True,count,TESTED

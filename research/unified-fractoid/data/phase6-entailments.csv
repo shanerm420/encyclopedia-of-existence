@@ -1,0 +1,26 @@
+id,from,to,basis
+X01,R02,R01,"R01 is the weakest relation type: parthood relates two relata, which are either the same or distinct"
+X02,R03,R02,Containment is parthood restricted to a region
+X03,R04,R01,"R01 is the weakest relation type: connection relates two relata"
+X04,R05,R02,Composition takes parts to a whole
+X05,R05,R09,Composition is a determination from the part family to the whole
+X06,R06,R01,"R01 is the weakest relation type: dependence relates two relata"
+X07,R07,R09,Cause is an asymmetric determination on states
+X08,R08,R04,An input or output crossing meets a boundary
+X09,R08,R09,Input and output are determinations
+X10,R09,R01,"R01 is the weakest relation type: a determination relates a domain to a codomain"
+X11,R10,R09,A symmetry is an invertible determination
+X12,R11,R09,A coarse-graining is a determination
+X13,R12,R06,A disposition is a dependence on its bearer and its conditions
+X14,R12,R09,A manifestation is a determination
+X15,R13,R09,Emergence is defined against a proposed reducing determination
+X16,R13,R11,Emergence is relative to a declared level
+X17,R16,R09,Instantiation is a determination from a type to an instance
+X18,R17,R09,Regulation is an asymmetric determination of a target determination
+X19,R18,R09,Measurement is a determination from a system to a record
+X20,R19,R01,"R01 is the weakest relation type: precedence relates two relata"
+X21,R20,R06,A function depends on its bearer
+X22,R21,R01,"R01 is the weakest relation type: similarity relates two relata"
+X23,R03,R04,"A contained region is connected to the containing region: in RCC-8 both proper-part relations imply connectedness"
+X24,R14,R01,"R01 is the weakest relation type: location relates a thing to a region"
+X25,R15,R01,"R01 is the weakest relation type: constitution relates two relata"

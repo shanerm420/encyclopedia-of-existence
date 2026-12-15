@@ -1,0 +1,7 @@
+"id","system","simpler_reading","simpler_levels","simpler_assumptions","simpler_unsupported","simpler_mechanisms","integrated_levels","integrated_assumptions","integrated_unsupported","integrated_mechanisms","note"
+"X1","hydrogen atom","constituent","1","1","0","1","2","2","0","2","one Coulomb law, one added classical limit"
+"X2","water molecule","system","1","2","0","2","2","3","0","3","VSEPR has one rule; the electronic account adds a structure calculation"
+"X3","glycolysis","constituent","1","1","0","2","2","2","0","3","the pathway adds one level, no new assumption"
+"X4","RSA","constituent","1","2","0","2","2","3","0","3","the protocol adds a layer of use, not of correctness"
+"X5","hare and lynx","constituent","1","1","0","2","2","2","0","3","the interaction is one added mechanism"
+"X6","the Sun","system","1","2","0","3","2","3","0","4","the bridge adds one level and one mechanism"

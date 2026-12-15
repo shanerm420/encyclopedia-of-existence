@@ -1,0 +1,8 @@
+id,system,class,R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15,R16,R17,R18,R19,R20,R21
+S1,ideal crystal,OBSERVATION,y,y,n,y,y,y,n,n,y,y,y,n,n,y,n,y,n,y,y,n,y
+S2,crystal with one vacancy,OBSERVATION,y,y,y,y,y,y,y,n,f,n,y,n,n,y,n,y,n,y,y,n,y
+S3,polymer chain,OBSERVATION,y,y,n,y,y,y,n,y,p,n,n,n,p,y,n,y,n,y,y,n,y
+S4,bone,OBSERVATION,y,y,y,y,y,y,y,y,p,n,y,y,p,y,y,y,y,y,y,y,y
+S5,two-scale graph,TESTED,y,y,n,y,y,y,n,n,y,y,y,n,p,y,n,y,n,y,n,n,y
+S6,rewrite system,TESTED,y,y,n,n,y,y,y,y,y,n,n,n,n,n,y,n,y,y,y,n,n
+S7,fibre bundle,TESTED,y,y,n,y,y,y,y,y,p,y,y,n,y,y,n,y,n,y,n,n,y
